@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETP GAMES - Edytor Pytań</title>
+    <link rel="stylesheet" href="admin.css">
+    <style>
+        .editor-container {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border: 3px solid var(--border-dim);
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .editor-container label {
+            display: block;
+            margin-top: 25px;
+            margin-bottom: 8px;
+            font-weight: 900;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+
+        .dynamic-section {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 5px solid var(--accent);
+            box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        .dynamic-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .answer-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+
+        .radio-btn {
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            background: #1a1a1a;
+            border: 2px solid var(--border-dim);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .radio-btn:checked {
+            border-color: var(--accent);
+            background: var(--accent);
+        }
+
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            background: #111;
+            border: 2px solid var(--border-dim);
+            color: #fff;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        input[type="text"]:focus, input[type="number"]:focus, select:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        .mode-switch {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .mode-switch label {
+            margin: 0;
+            color: #fff;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="top-nav">
+        <div class="top-nav-left">
+            <img src="/Images/logo.png" alt="ETP" onerror="this.src='/Images/favicon.png'; this.onerror=null;">
+            <h1>ETP GAMES <span>EDYTOR</span></h1>
+        </div>
+        <div class="top-nav-right">
+            <a href="/admin.html" class="nav-btn">ADMIN GRACZY</a>
+            <a href="/grid-admin.html" class="nav-btn">GRID</a>
+            <a href="/familiada-admin.html" class="nav-btn">FAMILIADA</a>
+            <a href="/editor.html" class="nav-btn active" style="color:#ffcc00; border-color:#ffcc00;">EDYTOR PYTAŃ</a>
+        </div>
+    </nav>
+
+    <div class="main">
+        <h2 style="text-align:center; color:#ffcc00; text-shadow: 2px 2px 0 #000; font-size:40px;">KREATOR BAZY JSON</h2>
+        <p style="text-align:center; color:#aaa; margin-bottom:40px; font-size: 16px;">
+            Wybierz gatunek i stwórz merytoryczne zaplecze do turnieju. Pytania zostaną wyizolowane od rdzennych plików.
+        </p>
+
+        <div class="editor-container">
+            <label style="font-size:18px; color:#fff;">KROK 1: Wybierz Formułę Pytania</label>
+            <select id="gameMode" onchange="switchMode()" style="border-color:#ffcc00; border-width:3px; background:#000;">
+                <option value="classic">★ KLASYCZNE (Wyświetlane na Środku Ekranu)</option>
+                <option value="grid">▦ GRID (Ukryte na interaktywnej siatce)</option>
+                <option value="familiada">👪 FAMILIADA (Gra zespołowa z ankietą)</option>
+            </select>
+
+            <!-- Cześć dla Klasyka -->
+            <div id="section-classic" class="dynamic-section active">
+                <label>Treść Pytania</label>
+                <input type="text" id="c-question" placeholder="Zadaj pytanie graczom...">
+                
+                <div style="display:flex; gap:20px;">
+                    <div style="flex:1;">
+                        <label>Trudność / Tematyka (Do filtrowania)</label>
+                        <select id="c-difficulty">
+                            <option value="latwe">Łatwe</option>
+                            <option value="srednie">Średnie</option>
+                            <option value="trudne">Trudne</option>
+                        </select>
+                    </div>
+                    <div style="flex:1;">
+                        <label>Kategoria Klasyczna</label>
+                        <input type="text" id="c-category" value="Wiedza Ogólna">
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+
+                <div class="mode-switch">
+                    <label><input type="radio" name="c-type" class="radio-btn" value="abcd" checked onchange="toggleClassicType()"> Pytanie Zamknięte (Warianty ABCD)</label>
+                    <label><input type="radio" name="c-type" class="radio-btn" value="open" onchange="toggleClassicType()"> Pytanie Otwarte (Bez wariantów)</label>
+                </div>
+
+                <div id="classic-abcd-wrapper">
+                    <label style="color:#ffcc00;">Zdefiniuj Warianty (Zaznacz poprawne lub zostaw puste by ukryć)</label>
+                    <div class="answer-row">
+                        <input type="radio" name="c-correct" class="radio-btn" value="A" checked> <b style="font-size:24px;">A</b> <input type="text" id="c-optA" placeholder="Odpowiedź A">
+                    </div>
+                    <div class="answer-row">
+                        <input type="radio" name="c-correct" class="radio-btn" value="B"> <b style="font-size:24px;">B</b> <input type="text" id="c-optB" placeholder="Odpowiedź B">
+                    </div>
+                    <div class="answer-row">
+                        <input type="radio" name="c-correct" class="radio-btn" value="C"> <b style="font-size:24px;">C</b> <input type="text" id="c-optC" placeholder="Odpowiedź C">
+                    </div>
+                    <div class="answer-row">
+                        <input type="radio" name="c-correct" class="radio-btn" value="D"> <b style="font-size:24px;">D</b> <input type="text" id="c-optD" placeholder="Odpowiedź D">
+                    </div>
+                </div>
+
+                <div id="classic-open-wrapper" style="display:none;">
+                    <label style="color:#00ffcc;">Poprawna Odpowiedź (Wyświetli się WYŁĄCZNIE dla Hosta jako ściąga)</label>
+                    <input type="text" id="c-openAns" placeholder="Wpisz definitywną odpowiedź na to pytanie...">
+                </div>
+            </div>
+
+            <!-- Cześć dla Grid -->
+            <div id="section-grid" class="dynamic-section" style="border-left-color: var(--blue);">
+                <label>Pytanie Z Ukrytego Kafelka</label>
+                <input type="text" id="g-question" placeholder="Zadaj krótkie pytanie...">
+                
+                <label style="color:var(--blue)">Prawidłowa Odpowiedź (Tylko do podglądu Hosta)</label>
+                <input type="text" id="g-answer" placeholder="Zdefiniuj odpowiedź by szybko weryfikować gracza...">
+                
+                <div style="display:flex; gap:20px;">
+                    <div style="flex:1;">
+                        <label>Nagłówek Kategorii Siatki</label>
+                        <input type="text" id="g-category" placeholder="Np. Biologia">
+                    </div>
+                    <div style="flex:1;">
+                        <label>Rząd Punktowy Kafelka</label>
+                        <select id="g-difficulty">
+                            <option value="latwe">Górne 2 kafelki (- łatwe)</option>
+                            <option value="srednie">Środkowe 2 kafelki (- średnie)</option>
+                            <option value="trudne">Najniższy kafelek (- trudne)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cześć dla Familiada -->
+            <div id="section-familiada" class="dynamic-section" style="border-left-color: var(--red);">
+                <label>Pytanie / Hasło Familiady, Które Przeczyta Host</label>
+                <input type="text" id="f-question" placeholder="Np. Wymień coś, czego nie robisz w windzie...">
+                
+                <label>Mnożnik Punktów Finałowych (Zazwyczaj Runda 1-3 = x1, Czwarta x2 itd.)</label>
+                <input type="number" id="f-multiplier" value="1" min="1" max="10" style="width:150px;">
+
+                <label style="color:var(--red); margin-top:30px;">Pozycje Ankietowanych (Od Najwyżej Ocenianych)</label>
+                <div id="f-answers-container">
+                    <!-- Javascript wstawi odpowiedź 1 do 6 -->
+                </div>
+                <button class="btn btn-black" style="margin-top:15px;" onclick="addFamiliadaRow()">+ Dodaj Kolejne Maskowane Hasło</button>
+            </div>
+
+            <div style="margin-top: 40px; text-align: center; border-top: 3px dashed var(--border-dim); padding-top: 30px;">
+                <button class="btn btn-success" style="font-size: 24px; padding: 20px 60px;" onclick="saveJson()">ZAPISZ OBIEKT DO BAZY 💾</button>
+                <div id="saveStatus" style="margin-top: 20px; font-size: 18px; font-weight: bold;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="editor.js"></script>
+</body>
+
+</html>

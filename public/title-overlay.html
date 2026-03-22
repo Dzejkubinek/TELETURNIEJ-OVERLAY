@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBS - Tytuł ETPELIADA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="/Images/faviconlow.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: transparent;
+            overflow: hidden;
+            font-family: 'Space Grotesk', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            pointer-events: none;
+        }
+
+        .title-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            padding: 10px 28px 10px 18px;
+            margin-top: 10px;
+
+            /* === PALETA ETP BRUTALIST === */
+            background: rgba(5, 5, 5, 0.95);
+            border: 4px solid #fff;
+            box-shadow: 8px 8px 0 #000;
+
+            /* Diagonalna tekstura jak w grid */
+            background-image: linear-gradient(45deg,
+                    rgba(255, 255, 255, 0.03) 25%, transparent 25%,
+                    transparent 50%, rgba(255, 255, 255, 0.03) 50%,
+                    rgba(255, 255, 255, 0.03) 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+            background-color: rgba(5, 5, 5, 0.95);
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Dashed bottom accent — identyczny jak grid-header */
+        .title-bar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            height: 0;
+            border-bottom: 3px dashed #444;
+        }
+
+        .etp-logo {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            filter: drop-shadow(2px 2px 0 #000);
+            position: relative;
+            z-index: 2;
+            animation: logoFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-2px);
+            }
+        }
+
+        .title-text {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .title-etp {
+            font-size: 32px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0 #000;
+        }
+
+        .title-eliada {
+            font-size: 32px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0 #000;
+            opacity: 0.55;
+        }
+
+        /* Subtelna animacja wejścia — identyczny ruch jak powered-by */
+        .title-bar {
+            transform: translateY(-30px);
+            opacity: 0;
+            animation: dropIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s forwards;
+        }
+
+        @keyframes dropIn {
+            0% {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="title-bar">
+        <img src="/Images/favicon.png" alt="ETP" class="etp-logo"
+            onerror="this.src='/Images/faviconlow.png'; this.onerror=null;">
+        <div class="title-text">
+            <span class="title-etp">ETP</span>""<span class="title-eliada">GAMES</span>
+        </div>
+    </div>
+
+</body>
+
+</html>

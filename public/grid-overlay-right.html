@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBS - Siatka DruĹĽyn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="grid-overlay.css">
+</head>
+
+<body class="transparent-bg">
+
+    <div class="obs-grid-wrapper">
+
+        <!-- ĹšRODEK - PLANSZA JEOPARDY -->
+        <div class="main-jeopardy-board">
+            <div class="jeopardy-grid" id="jeopardyGridOBS">
+                <!-- Tu wygeneruje sie siatka -->
+            </div>
+
+            <!-- NAKĹADKA PYTANIA -->
+            <div id="activeQuestionOverlay">
+                <div class="big-q-text" id="overlayQText">TU POJAWI SIÄ PYTANIE CZYTANE PRZEZ PROWADZÄ„CEGO</div>
+                
+                <!-- Opcjonalne zdjÄ™cie pomocnicze -->
+                <img id="overlayQImage" src="" style="display:none; max-width:80%; max-height:40vh; border:4px solid #fff; box-shadow:8px 8px 0 #000; margin-bottom: 30px; object-fit: contain;">
+                
+                <div id="overlayQAnswers" class="q-ans-box"></div>
+            </div>
+        </div>
+
+        <!-- PRAWA STRONA DRUĹ»YN -->
+        <div class="teams-container" style="display:flex; flex-direction:column; gap:20px; justify-content:center;">
+            <!-- LEWA DRUĹ»YNA -->
+            <div class="team-side">
+                <div class="team-box red">
+                    <div class="team-header" id="team1Name">DRUĹ»YNA CZERWONA</div>
+                    <div class="team-score" id="team1Score">0</div>
+                </div>
+                <div class="team-players-list" id="redTeamPlayers"></div>
+            </div>
+
+            <!-- PRAWA DRUĹ»YNA -->
+            <div class="team-side">
+                <div class="team-box blue">
+                    <div class="team-header" id="team2Name">DRUĹ»YNA NIEBIESKA</div>
+                    <div class="team-score" id="team2Score">0</div>
+                </div>
+                <div class="team-players-list" id="blueTeamPlayers"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        
+        socket.on('connect', () => {
+            socket.emit('requestState');
+        });
+
+        const jeopardyGridOBS = document.getElementById('jeopardyGridOBS');
+        const team1Name = document.getElementById('team1Name');
+        const team2Name = document.getElementById('team2Name');
+        const team1Score = document.getElementById('team1Score');
+        const team2Score = document.getElementById('team2Score');
+        
+        const activeQuestionOverlay = document.getElementById('activeQuestionOverlay');
+        const overlayQText = document.getElementById('overlayQText');
+        const overlayQAnswers = document.getElementById('overlayQAnswers');
+
+        const redTeamPlayers = document.getElementById('redTeamPlayers');
+        const blueTeamPlayers = document.getElementById('blueTeamPlayers');
+
+        let lastTeam1Score = 0;
+        let lastTeam2Score = 0;
+
+        // Odbior graczy do listy druĹĽyn
+        socket.on('stateUpdate', (players) => {
+            redTeamPlayers.innerHTML = '';
+            blueTeamPlayers.innerHTML = '';
+
+            Object.values(players).forEach(p => {
+                if (p.team === 1) {
+                    let div = document.createElement('div');
+                    div.className = 'team-player red';
+                    div.textContent = p.name;
+                    redTeamPlayers.appendChild(div);
+                } else if (p.team === 2) {
+                    let div = document.createElement('div');
+                    div.className = 'team-player blue';
+                    div.textContent = p.name;
+                    blueTeamPlayers.appendChild(div);
+                }
+            });
+        });
+
+        // Odbior planszy gĹ‚Ăłwnej
+        socket.on('gridStateUpdate', (state) => {
+            if(!state) return;
+            
+            // DruĹĽyny
+            team1Name.textContent = state.teams[1].name;
+            team2Name.textContent = state.teams[2].name;
+
+            // Animacja punktĂłw jeĹ›li dodano
+            if(state.teams[1].score !== lastTeam1Score) {
+                lastTeam1Score = state.teams[1].score;
+                team1Score.textContent = lastTeam1Score;
+                team1Score.classList.add('pop');
+                setTimeout(() => team1Score.classList.remove('pop'), 300);
+            }
+            if(state.teams[2].score !== lastTeam2Score) {
+                lastTeam2Score = state.teams[2].score;
+                team2Score.textContent = lastTeam2Score;
+                team2Score.classList.add('pop');
+                setTimeout(() => team2Score.classList.remove('pop'), 300);
+            }
+
+            // Siatka
+            renderGridOBS(state.categories);
+        });
+
+        // WyĹ›wietlenie aktywnego pytania nad caĹ‚Ä… siatkÄ…
+        socket.on('displayGridQuestion', (qData) => {
+            overlayQText.textContent = qData.pytanie;
+
+            // Obsluga obrazka
+            const imgEl = document.getElementById('overlayQImage');
+            const podaneZdjecie = qData.zdjecie || qData.img_url;
+
+            if(podaneZdjecie) {
+                imgEl.src = podaneZdjecie;
+                imgEl.style.display = 'block';
+            } else {
+                imgEl.style.display = 'none';
+                imgEl.src = '';
+            }
+
+            activeQuestionOverlay.classList.add('show');
+        });
+
+        socket.on('hideGridQuestion', () => {
+             activeQuestionOverlay.classList.remove('show');
+             // Upewnij sÄ™ ĹĽe jest schowane na resztÄ™ okazji z Gridu
+             setTimeout(() => { overlayQAnswers.classList.remove('show-ans'); overlayQAnswers.innerText = ''; }, 300);
+        });
+
+        socket.on('displayGridCorrectAnswer', (ansText) => {
+             overlayQAnswers.innerText = 'ODP: ' + ansText;
+             overlayQAnswers.classList.add('show-ans');
+        });
+
+        function renderGridOBS(categories) {
+            jeopardyGridOBS.innerHTML = '';
+            if (!categories || categories.length === 0) return;
+
+            // Wypisane nagĹ‚Ăłwki:
+            for(let c = 0; c < 5; c++) {
+                let h = document.createElement('div');
+                h.className = 'grid-header';
+                h.textContent = categories[c]?.name || '';
+                jeopardyGridOBS.appendChild(h);
+            }
+
+            // Teraz klatki w the same order
+            for (let rowIndex = 0; rowIndex < 5; rowIndex++) {
+                for (let colIndex = 0; colIndex < 5; colIndex++) {
+                    let cat = categories[colIndex];
+                    let cell = cat ? cat.cells[rowIndex] : null;
+
+                    let div = document.createElement('div');
+                    
+                    if (cell) {
+                        div.className = `grid-cell cell-${cell.status || 'neutral'}`;
+                        if (cell.status === 'neutral' || cell.status === 'failed' || cell.status === 'red' || cell.status === 'blue') div.textContent = cell.points;
+                        else if (cell.status === 'free') div.textContent = 'FREE';
+                        else div.textContent = ''; // fall-back
+                    } else {
+                        div.className = 'grid-cell';
+                    }
+
+                    jeopardyGridOBS.appendChild(div);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

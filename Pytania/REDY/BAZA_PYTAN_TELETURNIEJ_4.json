@@ -1,0 +1,3033 @@
+[
+  {
+    "id": "drama_001",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak potocznie nazywa sie film, w którym twórca przeprasza za swoje zachowanie po wybuchu skandalu?",
+    "warianty": {
+      "A": "Roast video",
+      "B": "Apology video",
+      "C": "Response video",
+      "D": "Expose video"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_002",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Co oznacza termin call-out w slangu twórców internetowych?",
+    "warianty": {
+      "A": "Zaproszenie do kolaboracji",
+      "B": "Publiczne oskarżenie lub krytyka innej osoby",
+      "C": "Komentarz od sponsora",
+      "D": "Powiadomienie o nowym filmie"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_003",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Drama internetowa moze prowadzic do tymczasowego wzrostu oglądalnosci kanałów zaangazowanych twórcow.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "drama_004",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa sie zjawisko masowego odwracania sie internautów od twórcy po skandalu?",
+    "warianty": {
+      "A": "Unsubbing",
+      "B": "Cancelling",
+      "C": "Shadowban",
+      "D": "Demonetyzacja"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_005",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Czym jest beef w kulturze twórcow internetowych?",
+    "warianty": {
+      "A": "Platna wspolpraca miedzy kanalami",
+      "B": "Trwajacy konflikt lub rywalizacja miedzy tworami",
+      "C": "Typ reakcji na film",
+      "D": "Format challenge z jedzeniem"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_006",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Sponsor moze zerwal wspolprace z tworca po wybuchu skandalu zwiazanego z tym tworca.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "drama_007",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa sie technika celowego prowokowania kontrowersji w celu zwiększenia zasiegow?",
+    "warianty": {
+      "A": "Engagement farming",
+      "B": "Rage baiting",
+      "C": "Clout chasing",
+      "D": "Drama fishing"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_008",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak w slangu internetowym nazywa sie jednorazowy film ujawniajacy kompromitujace informacje o innym twórcy?",
+    "warianty": {},
+    "poprawna": "Expose video"
+  },
+  {
+    "id": "drama_009",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Czym jest parasocial relationship w kontekscie twórców internetowych?",
+    "warianty": {
+      "A": "Platna wspolpraca miedzy youtuberami",
+      "B": "Jednostronna wieź emocjonalna widza z tworca, który nie zna widza",
+      "C": "Prywatny discord dla fanów",
+      "D": "Relacja sponsor-tworca"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_010",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Drama KSI kontra Logan Paul zakonczyla sie realna walka bokserska ogladana przez miliony.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "drama_011",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Czym jest diss track w kontekscie konfliktu twórcow internetowych?",
+    "warianty": {
+      "A": "Filmem z rankingiem najgorszych twórcow",
+      "B": "Piosenka lub rap atakujacy druga strone konfliktu",
+      "C": "Plagiowana sciezka dzwiekowa",
+      "D": "Rodzaj reklamy krytycznej"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_012",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jaka drama z 2019 roku doprowadzila do utraty przez Jamesa Charlesa okolo 3 milionów subskrybentow w ciagu jednego dnia?",
+    "warianty": {
+      "A": "Film Jeffree Star o plagiacie",
+      "B": "Film Tati Westbrook Bye Sister",
+      "C": "Expose od Shane Dawsona",
+      "D": "Oskarżenia od NikkieTutorials"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_013",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co ujawnil wielki wyciek danych Twitcha z pazdziernika 2021 roku?",
+    "warianty": {
+      "A": "Prywatne wiadomosci streamerow",
+      "B": "Zarobki wyplacane przez Twitcha czolowym streamerom",
+      "C": "Listy zbanowanych uzytkownikow",
+      "D": "Algorytm rekomendacji platformy"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_014",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Logan Paul opublikowal film z ciałem zmarlej osoby w japonskim lesie Aokigahara w 2018 roku.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "drama_015",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Czym jest termin milkshake duck w kulturze internetowej?",
+    "warianty": {
+      "A": "Mem o sympatycznym zwierzeciu",
+      "B": "Zjawisko gdy lubiany bohater internetu okazuje sie miec mroczna przeszlosc",
+      "C": "Typ dramowego kanalu YouTube",
+      "D": "Forma internetowego trollingu"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_016",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jaka polska drama okolo 2021 roku dotyczyła zarzutow wobec tworcow z kregów muzycznych i robiła duzo szumu na Twitterze?",
+    "warianty": {
+      "A": "Zarzuty wzgledem rapera Young Multiego o toksyczne zachowanie",
+      "B": "Plagiat w polskim hip hopie miedzy Taco Hemingwayem a Quebonafide",
+      "C": "Konflikt Maty z Ą",
+      "D": "Sprawa zarzutow wobec Sokoła o szantaz"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "drama_017",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co to jest deplatforming w kontekscie twórcow internetowych?",
+    "warianty": {
+      "A": "Usuniecie konta lub zablokowanie twórcy na platformie",
+      "B": "Odejscie twórcy z platformy z wlasnej woli",
+      "C": "Zmiana platformy ze wzgledu na lepsza monetyzacje",
+      "D": "Tymczasowe zawieszenie mozliwosci komentowania"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "drama_018",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "PewDiePie byl objety kontrowersja w 2017 roku po tym jak Wall Street Journal opisal jego rasistowskie zagrania w filmach.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "drama_019",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa sie psychologiczny efekt sprawiajacy, ze satysfakcjonuje nas nieporozumienie lub wstyd innych ludzi?",
+    "warianty": {
+      "A": "FOMO",
+      "B": "Schadenfreude",
+      "C": "Dunning-Kruger",
+      "D": "Halo effect"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_020",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co stało sie z kanalami MatPata (Game Theory, Film Theory) po jego odejsciu w 2024 roku?",
+    "warianty": {
+      "A": "Kanały zostaly usuniete",
+      "B": "Zostaly przejete przez nowych prowadzacych",
+      "C": "Zostaly sprzedane Google",
+      "D": "MatPat wrocil po 3 miesiacach"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_021",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Czym byla tzw. drama z MrBeastem i jego bylymi wspolpracownikami w 2023 roku?",
+    "warianty": {
+      "A": "Oskarżenia o nieuczciwy podzial nagrody w filmach challenge",
+      "B": "Zarzuty dotyczace warunkow pracy i toksycznej kultury w teamie",
+      "C": "Plagiat formatu filmow od Logana Paula",
+      "D": "Wyciek scenariuszy wideo przed premiera"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_022",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa sie efekt, kiedy twórca po powaznym skandalu wraca na platforme i jego widzowie zapomnieli o dramie?",
+    "warianty": {},
+    "poprawna": "Cancel fatigue (lub powrot po cancelu)"
+  },
+  {
+    "id": "drama_023",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ktora polska drama z 2022 roku dotyczyla zarzutow wobec tworcy kulinarnego o propagowanie niezdrowych wzorcow jedzenia?",
+    "warianty": {
+      "A": "Drama z Uwaga Naukowy Bełkot",
+      "B": "Kontrowersje wokol kanalu Fit Lovers",
+      "C": "Skandal z Kuchennym Rewolucjonista",
+      "D": "Sprawa tworcy The Best Chef"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_024",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "W jakim kontekscie pojawil sie termin grooming w dramach polskich tworcow?",
+    "warianty": {
+      "A": "Manipulacja algorytmem YouTube",
+      "B": "Zarzuty dotyczace nieodpowiednich relacji starszych tworcow z nieletnimi fanami",
+      "C": "Kopiowanie stylu mlodszych tworcow",
+      "D": "Platne polecanie produktow bez oznaczenia reklamy"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_025",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Twitch wprowadzil w 2023 roku reguly dotyczace tresci dla doroslych po kontrowersji z kategoria Pools Hot Tubs and Beaches.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "drama_026",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym zakonczyla sie drama Nikocado Avocado i Orlin Home na YouTube?",
+    "warianty": {
+      "A": "Oboje usunieto z YouTube",
+      "B": "Rozstali sie, co stalo sie trescia ich kanałów przez lata",
+      "C": "Zawarli ugode sadowa",
+      "D": "Polaczyli kanaly i tworzą razem"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_027",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jaka polska drama okolo 2020 roku dotyczyła bezposrednio rynku muzycznego i zarzutow o ghostwriting?",
+    "warianty": {
+      "A": "Sprawa Taco Hemingwaya o plagiat tekstu",
+      "B": "Oskarżenia o kupowanie wynikow na listach przebojów",
+      "C": "Ujawnienie ghostwritera przy albumie jednego ze znanych rapow",
+      "D": "Zarzuty wobec wytwórni o zle traktowanie artystow"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "drama_028",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym byl projekt O Music Awards i dlaczego stanal sie przedmiotem dramy w Polsce?",
+    "warianty": {
+      "A": "Nagrody kupowano za pieniadze",
+      "B": "Wyniki glosowania byly manipulowane przez organizatora",
+      "C": "Nominacje dla tworcow byly uprzednio ustalone",
+      "D": "Cała ceremonia okazala sie falszywa"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_029",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Trymasz (polski tworca) byl objety powaznymi zarzutami zwiazanymi z nieodpowiednimi wiadomosciami do nieletnich fanów.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "drama_030",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa sie zjawisko kiedy tworca celowo inscenizuje wlasny cancel zeby nastepnie podniesc sie i zyskac sympatię widowni?",
+    "warianty": {
+      "A": "Manufactured controversy",
+      "B": "Redemption arc",
+      "C": "Faked cancellation",
+      "D": "Clout resurrection"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "drama_031",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ktory mechanizm pozwala platformie YouTube usunac film bez usuniecia calego kanalu?",
+    "warianty": {
+      "A": "Community Guidelines Strike",
+      "B": "Demonetyzacja",
+      "C": "Shadowban",
+      "D": "Age restriction"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "drama_032",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jaka polska drama z 2023 roku dotyczyła tworcy podcastowego i zarzutow o manipulacje goscias jego programu?",
+    "warianty": {
+      "A": "Drama wokol podcastu Imponderabilia",
+      "B": "Sprawa Mateusza Szczepanika i zarzuty od bylych partnerek",
+      "C": "Konflikt w podcascie Businessmen",
+      "D": "Sprawa zarzutow wobec tworcy Uwazam Rze Podcast"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "drama_033",
+    "kategoria": "Dramy (polski YouTube i inne)",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa sie zjawisko gdy tworca wychodzi z cancel culture wzmocniony i z wieksza widownia niz przed skandalem?",
+    "warianty": {},
+    "poprawna": "Cancel backfire lub Streisand effect"
+  },
+  {
+    "id": "newsy_001",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ktory sklep spozywczy w Polsce jako pierwszy wprowadzil samoobslugowe kasy na szeroka skale?",
+    "warianty": {
+      "A": "Lidl",
+      "B": "Biedronka",
+      "C": "Kaufland",
+      "D": "Carrefour"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_002",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Co to jest inflacja w prostym rozumieniu?",
+    "warianty": {
+      "A": "Wzrost wartosci pieniadza",
+      "B": "Ogolny wzrost cen towarow i uslug w czasie",
+      "C": "Spadek bezrobocia",
+      "D": "Zmiana kursu walutowego"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_003",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Polska weszla do strefy euro i płaci walutą euro.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "newsy_004",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa sie swiadczenie wyplacane rodzicom w Polsce na kazde dziecko, znane potocznie jako 500 plus?",
+    "warianty": {
+      "A": "Program Rodzina Plus",
+      "B": "Program 500+",
+      "C": "Zasilek Rodzinny",
+      "D": "Bon Opiekunczy"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_005",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile wynosi aktualny wiek emerytalny dla kobiet w Polsce?",
+    "warianty": {
+      "A": "60 lat",
+      "B": "62 lata",
+      "C": "65 lat",
+      "D": "67 lat"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "newsy_006",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "ChatGPT zostal stworzony przez firme OpenAI.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "newsy_007",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ktory serwis spolecznosciowy zostal przemianowany z Twittera na X?",
+    "warianty": {
+      "A": "Facebook",
+      "B": "Instagram",
+      "C": "Twitter",
+      "D": "TikTok"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "newsy_008",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa sie najbogatsza osoba na swiecie wedlug rankingu Forbes z okolic 2024 roku, wlasciciel Tesli i SpaceX?",
+    "warianty": {},
+    "poprawna": "Elon Musk"
+  },
+  {
+    "id": "newsy_009",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Czym jest Black Friday w kontekscie handlu?",
+    "warianty": {
+      "A": "Dniem wyprzedazy po Swietem Dziekczynienia z duzymi rabatami",
+      "B": "Pierwszym dniem miesiaca z nowymi produktami",
+      "C": "Dniem bojkotu duzych korporacji",
+      "D": "Europejskim dniem zakupow online"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "newsy_010",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "TikTok jest platforma nalezaca do chinskiej firmy ByteDance.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "newsy_011",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Co to jest PKB (Produkt Krajowy Brutto)?",
+    "warianty": {
+      "A": "Laczna wartosc wszystkich towarow i uslug wytworzonych w kraju w danym roku",
+      "B": "Wartosc eksportu minus import",
+      "C": "Budzet panstwa po odjeciu dlugu publicznego",
+      "D": "Sredni dochod obywateli w kraju"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "newsy_012",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co bylo glówna przyczyna kryzysu energetycznego w Europie w 2022 roku?",
+    "warianty": {
+      "A": "Awaria elektrowni atomowych we Francji",
+      "B": "Ograniczenie dostaw rosyjskiego gazu po inwazji na Ukraine",
+      "C": "Susza powodujaca zalamanie energetyki wodnej",
+      "D": "Bankructwo glownych dostawcow energii odnawialnej"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_013",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ktory kraj jako pierwszy oficjalnie uznal Bitcoina za prawny srodek platniczy?",
+    "warianty": {
+      "A": "Panama",
+      "B": "Salwador",
+      "C": "Ekwador",
+      "D": "Wenezuela"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_014",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Unia Europejska wprowadzila od 2035 roku zakaz sprzedazy nowych samochodow spalinowych.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "newsy_015",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jakie wydarzenie z 2023 roku doprowadzilo do upadku banku Silicon Valley Bank (SVB)?",
+    "warianty": {
+      "A": "Oszustwo finansowe zarzadu banku",
+      "B": "Masowa wyplata depozytow przez klientow po utracie zaufania do banku",
+      "C": "Hakerski atak na systemy bankowe",
+      "D": "Decyzja FED o zamknieciu nierentownych bankow"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_016",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co oznacza skrót WIBOR stosowany w kontekscie kredytow hipotecznych?",
+    "warianty": {
+      "A": "Wskaznik Inflacji i Bezrobocia Ogolnopolski Raport",
+      "B": "Warsaw Interbank Offered Rate, czyli stopa procentowa miedzy bankami",
+      "C": "Wskaznik Oprocentowania Banku Hipotecznego",
+      "D": "Wielkosc Indeksu Budownictwa Ogolnopolskiego Rynku"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_017",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Czym jest zjawisko K-shapeowego wyjscia z recesji?",
+    "warianty": {
+      "A": "Szybkim odbiciem wszystkich branż jednoczesnie",
+      "B": "Sytuacja gdy jedne grupy spoleczne wychodzą z kryzysu w gore a inne w dol",
+      "C": "Korejskim modelem wyjscia z inflacji",
+      "D": "Powolnym ale stabilnym wzrostem przez wiele lat"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_018",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Polska wprowadzila podatek od zyskow kapitalowych zwany podatkiem Belki.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "newsy_019",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa sie zjawisko gdy pracownicy masowo rezygnuja z pracy bez nowego miejsca zatrudnienia, ktore bylo popularne w 2021 roku?",
+    "warianty": {
+      "A": "Quiet quitting",
+      "B": "Great Resignation",
+      "C": "Job hopping",
+      "D": "Freelance exodus"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_020",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co to jest stagflacja?",
+    "warianty": {
+      "A": "Szybki wzrost gospodarczy z niską inflacja",
+      "B": "Jednoczesne wystepowanie wysokiej inflacji i stagnacji gospodarczej",
+      "C": "Gwaltowny spadek cen przy rosnacym bezrobociu",
+      "D": "Inflacja powodowana przez wzrost plac"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_021",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ktore panstwo w 2023 roku oglosilo upadlosc lub weszlo w stan bankructwa, bedac jednym z pierwszych tak duzych krajow w ostatnich latach?",
+    "warianty": {
+      "A": "Argentyna",
+      "B": "Sri Lanka (2022)",
+      "C": "Liban",
+      "D": "Wenezuela"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_022",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa sie efekt ekonomiczny polegajacy na tym, ze podwyzka placy minimalnej moze paradoksalnie zmniejszac zatrudnienie w niektorych sektorach?",
+    "warianty": {},
+    "poprawna": "Efekt zatrudnienia (employment effect) lub efekt substytucji"
+  },
+  {
+    "id": "newsy_023",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest wskaznik Gini stosowany w ekonomii?",
+    "warianty": {
+      "A": "Miernikiem wzrostu PKB per capita",
+      "B": "Wskaznikiem nierownosci dochodowej w spoleczenstwie",
+      "C": "Indeksem zadowolenia z zycia obywateli",
+      "D": "Wskaznikiem atrakcyjnosci inwestycyjnej panstwa"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_024",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co to jest quantitative easing (luzowanie ilosciowe) stosowane przez banki centralne?",
+    "warianty": {
+      "A": "Podnoszenie stop procentowych by hamowac inflacje",
+      "B": "Skupowanie aktywow finansowych przez bank centralny w celu zwiekszenia plynnosci",
+      "C": "Drukowanie banknotow na pokrycie dlugu publicznego",
+      "D": "Obniżanie rezerw obowiazkowych bankow komercyjnych"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_025",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Polska jest czlonkiem OECD (Organizacji Wspolpracy Gospodarczej i Rozwoju).",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "newsy_026",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jaki efekt ekonomiczny opisuje sytuacje, gdy wplyw pieniedzy z zewnatrz do kraju powoduje problemy z konkurencyjnoscia innych branż?",
+    "warianty": {
+      "A": "Efekt mnoznikowy",
+      "B": "Choroba holenderska",
+      "C": "Pulapka plac srednich",
+      "D": "Paradoks oszczednosci"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_027",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co to jest CBDC w kontekscie finansow?",
+    "warianty": {
+      "A": "Kryptowaluta zdecentralizowana na blockchainie",
+      "B": "Cyfrowa waluta emitowana bezposrednio przez bank centralny",
+      "C": "Miedzynarodowy standard rozliczen miedzybankoowych",
+      "D": "System oceny zdolnosci kredytowej obywateli"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_028",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest efekt Cantillona w ekonomii?",
+    "warianty": {
+      "A": "Wzrost cen powodowany przez podniesienie VAT",
+      "B": "Nierowny rozklad korzysci z kreacji pieniadza, ktory uprzywilejowuje tych co dostaja pieniadze pierwsi",
+      "C": "Deflacja po przekredytowaniu gospodarki",
+      "D": "Wzrost realnych plac po automatyzacji produkcji"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_029",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Globalny dług publiczny po raz pierwszy w historii przekroczyl 100 procent swiatowego PKB okolo 2020 roku.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "newsy_030",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa sie zjawisko quiet quitting ktore stalo sie popularne po pandemii?",
+    "warianty": {
+      "A": "Masowe zwolnienia w korporacjach",
+      "B": "Wykonywanie wylacznie minimalnych wymagan pracy bez rezygnacji z posady",
+      "C": "Praca na czarno po zwolnieniu",
+      "D": "Zmiana zawodu na mniej stresujacy"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_031",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co to jest paradoks Simpsona w statystykach ekonomicznych?",
+    "warianty": {
+      "A": "Sytuacja gdy trendy w danych grupach sa odwrocone w porownaniu do trendu w zbiorczych danych",
+      "B": "Paradoks polegajacy na tym ze wzrost plac zwieksza bezrobocie",
+      "C": "Efekt gdzie wieksze panstwa maja nizszy wzrost PKB",
+      "D": "Sprzecznosc miedzy inflacja a stopami procentowymi"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "newsy_032",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ktore panstwo w 2023 roku dolaczyl do grupy BRICS jako nowy czlonek?",
+    "warianty": {
+      "A": "Meksyk i Nigeria",
+      "B": "Arabia Saudyjska, Iran, Etiopia, Egipt, UAE i Argentyna",
+      "C": "Turcja i Pakistan",
+      "D": "Indonezja i Wietnam"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "newsy_033",
+    "kategoria": "Newsy dla bezrobotnych",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa sie teoria ekonomiczna mowiaca ze rzad moze dowolnie zwiekszyc wydatki bo emituje wlasna walute i nie moze zbankrutowac we wlasnej walucie?",
+    "warianty": {},
+    "poprawna": "MMT (Modern Monetary Theory, Nowoczesna Teoria Monetarna)"
+  },
+  {
+    "id": "panstwa_001",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jakie jest najliczniejsze panstwo na swiecie pod wzgledem populacji?",
+    "warianty": {
+      "A": "Indie",
+      "B": "Chiny",
+      "C": "USA",
+      "D": "Indonezja"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "panstwa_002",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jakie jest stolica Australii?",
+    "warianty": {
+      "A": "Sydney",
+      "B": "Melbourne",
+      "C": "Brisbane",
+      "D": "Canberra"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "panstwa_003",
+    "kategoria": "Państwa świata",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Watykan jest najmniejszym oficjalnie uznanym panstwem na swiecie.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "panstwa_004",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Na ktorym kontynencie lezy Egipt?",
+    "warianty": {
+      "A": "Wylacznie w Azji",
+      "B": "Wylacznie w Afryce",
+      "C": "Glownie w Afryce, czesc na Polwyspie Synaj w Azji",
+      "D": "Na Bliskim Wschodzie, nie jest czescią zadnego kontynentu"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "panstwa_005",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jakie jest najdluzsze panstwo na swiecie z polnocy na poludnie?",
+    "warianty": {
+      "A": "Brazylia",
+      "B": "Rosja",
+      "C": "Chile",
+      "D": "Argentyna"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "panstwa_006",
+    "kategoria": "Państwa świata",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Nowa Zelandia lezy blizej Australii niz Japonii.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "panstwa_007",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile gwiazdek widnieje na fladze USA?",
+    "warianty": {
+      "A": "48",
+      "B": "50",
+      "C": "52",
+      "D": "51"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "panstwa_008",
+    "kategoria": "Państwa świata",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa sie stolica Japonii?",
+    "warianty": {},
+    "poprawna": "Tokio"
+  },
+  {
+    "id": "panstwa_009",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ktore panstwo jest najwieksze powierzchniowo na swiecie?",
+    "warianty": {
+      "A": "Kanada",
+      "B": "Chiny",
+      "C": "USA",
+      "D": "Rosja"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "panstwa_010",
+    "kategoria": "Państwa świata",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Brazylia jest jedynym krajem Ameryki Poludniowej, w ktorym oficjalnym jezykiem jest portugalski.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "panstwa_011",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Kanalem przez ktore panstwo przeplywa Kanal Panamski?",
+    "warianty": {
+      "A": "Kolumbia",
+      "B": "Meksyk",
+      "C": "Panama",
+      "D": "Kostaryka"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "panstwa_012",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ktore panstwo afrykańskie jest najliczniejsze pod wzgledem populacji?",
+    "warianty": {
+      "A": "Etiopia",
+      "B": "Egipt",
+      "C": "Nigeria",
+      "D": "DRK (Kongo)"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "panstwa_013",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ktore z ponizszych panstw nie ma dostepu do morza i jest otoczone wylacznie innymi krajami bez dostepu do morza (tzw. doubly landlocked)?",
+    "warianty": {
+      "A": "Boliwia",
+      "B": "Uzbekistan",
+      "C": "Mongolia",
+      "D": "Luksemburg"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "panstwa_014",
+    "kategoria": "Państwa świata",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Indonezja sklada sie z ponad 17 000 wysp.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "panstwa_015",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ktore panstwo ma dwie stolice: administracyjna Pretorie i ustawodawcza Kapsztad?",
+    "warianty": {
+      "A": "Kenia",
+      "B": "Tanzania",
+      "C": "Republika Poludniowej Afryki",
+      "D": "Namibia"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "panstwa_016",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jakie panstwo graniczy z najwieksza liczba innych panstw na swiecie?",
+    "warianty": {
+      "A": "Rosja",
+      "B": "Brazylia",
+      "C": "Chiny",
+      "D": "Rosja i Chiny remisuja z 14 sąsiadami"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "panstwa_017",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ktore z ponizszych panstw jest monarchia absolutna (nie konstytucyjna)?",
+    "warianty": {
+      "A": "Arabia Saudyjska",
+      "B": "Wielka Brytania",
+      "C": "Jordania",
+      "D": "Maroko"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "panstwa_018",
+    "kategoria": "Państwa świata",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Kanada jest panstwem federalnym z krolowa Wielkiej Brytanii jako glowa panstwa.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "panstwa_019",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ktore panstwo Ameryki Lacinsiej ma najwiekszy PKB?",
+    "warianty": {
+      "A": "Argentyna",
+      "B": "Meksyk",
+      "C": "Brazylia",
+      "D": "Kolumbia"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "panstwa_020",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa sie najmniejsze panstwo Azji niepoliczone mikropastwa?",
+    "warianty": {
+      "A": "Singapur",
+      "B": "Malediwy",
+      "C": "Bahrajn",
+      "D": "Brunei"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "panstwa_021",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ktore z ponizszych panstw stosuje system Common Law (prawo precedensowe) jako podstawe systemu prawnego?",
+    "warianty": {
+      "A": "Francja",
+      "B": "Niemcy",
+      "C": "Polska",
+      "D": "Australia"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "panstwa_022",
+    "kategoria": "Państwa świata",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa sie jedyne panstwo na swiecie, ktore graniczy zarówno z Indiami jak i z Chinami, a jego stolica to Thimphu?",
+    "warianty": {},
+    "poprawna": "Bhutan"
+  },
+  {
+    "id": "panstwa_023",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ktore panstwo ma trzy oddzielne fragmenty terytorium oddzielone innymi krajami, zwane eksklawami?",
+    "warianty": {
+      "A": "Rosja (Kaliningrad)",
+      "B": "Azerbejdzan (Nachiczewan)",
+      "C": "Angola (Kabinda)",
+      "D": "Wszystkie wymienione maja eksklawę"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "panstwa_024",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ktore panstwo jest jedynym na swiecie, ktore ma kwadratowa flage?",
+    "warianty": {
+      "A": "Liechtenstein",
+      "B": "Szwajcaria",
+      "C": "Watykan",
+      "D": "San Marino"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "panstwa_025",
+    "kategoria": "Państwa świata",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Republika Demokratyczna Konga i Republika Konga to dwa oddzielne panstwa.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "panstwa_026",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ktore panstwo posiada najdluzsza niestrzezana granice ladowa na swiecie?",
+    "warianty": {
+      "A": "USA i Meksyk",
+      "B": "Rosja i Kazachstan",
+      "C": "Kanada i USA",
+      "D": "Chiny i Mongolia"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "panstwa_027",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa sie jedyne panstwo na swiecie, ktore nie ma oficjalnej stolicy (konstytucja nie wyznacza zadnego miasta)?",
+    "warianty": {
+      "A": "Nauru",
+      "B": "Palau",
+      "C": "Tuvalu",
+      "D": "Kosowo"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "panstwa_028",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ktore panstwo miedzy 1991 a 2023 rokiem zmienialo swoja nazwe, flagę i ustroj najwiecej razy?",
+    "warianty": {
+      "A": "Afganistan",
+      "B": "Rosja",
+      "C": "Myanmar (Birma)",
+      "D": "Sudan"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "panstwa_029",
+    "kategoria": "Państwa świata",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Kiribati jest pierwszym panstwem na swiecie, ktore doswiadcza kazdy nowy dzien ze wzgledu na polozenie strefy czasowej.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "panstwa_030",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ktore panstwo ma oficjalnie wpisane w konstytucji dazenie do szczescia obywateli jako glowny cel rzadzenia?",
+    "warianty": {
+      "A": "Finlandia",
+      "B": "Kostaryka",
+      "C": "Bhutan",
+      "D": "Dania"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "panstwa_031",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa sie terytorialne wody miedzynarodowe, ktore zadne panstwo nie moze sobie przypisac, zwane po lacinie?",
+    "warianty": {
+      "A": "Terra nullius",
+      "B": "Mare liberum",
+      "C": "Res communis",
+      "D": "Zona contigua"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "panstwa_032",
+    "kategoria": "Państwa świata",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ktore panstwo europejskie ma federalne landy z wlasna konstytucja, policja i sądem konstytucyjnym?",
+    "warianty": {
+      "A": "Austria",
+      "B": "Szwajcaria",
+      "C": "Belgia",
+      "D": "Niemcy"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "panstwa_033",
+    "kategoria": "Państwa świata",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa sie panstwo polwyspu arabskiego, ktore mimo braku demoratycznych wyborow ma najwyzszy HDI (Wskaznik Rozwoju Spolecznego) w Azji?",
+    "warianty": {},
+    "poprawna": "Singapur (lub Emiraty Arabskie – akceptuj oba)"
+  },
+  {
+    "id": "psych_001",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa sie efekt, gdy pierwsza informacja o czlowieku mocno wplywa na jego dalsza ocene?",
+    "warianty": {
+      "A": "Efekt swiezosci",
+      "B": "Efekt pierwszenstwa",
+      "C": "Efekt halo",
+      "D": "Efekt potwierdzenia"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_002",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Co to jest dysonans poznawczy?",
+    "warianty": {
+      "A": "Stan koncentracji przy rozwiazywaniu trudnych zadan",
+      "B": "Wewnetrzny dyskomfort wynikajacy z posiadania sprzecznych przekonan lub zachowan",
+      "C": "Zaburzenie pamieci krotkotrwalej",
+      "D": "Technika perswazji w reklamie"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_003",
+    "kategoria": "Psychologia",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Piramida Maslowa opisuje hierarchie ludzkich potrzeb.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "psych_004",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Czym jest placebo w kontekscie psychologii i medycyny?",
+    "warianty": {
+      "A": "Lekiem o udowodnionym dzialaniu biologicznym",
+      "B": "Substancja bez aktywnego skladnika, ktora moze wywolac realna poprawe stanu zdrowia",
+      "C": "Technika hipnozy stosowana w terapii",
+      "D": "Rodzaj terapii poznawczej"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_005",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Kto jest autorem teorii psychoanalizy i pojecia id, ego i superego?",
+    "warianty": {
+      "A": "Carl Jung",
+      "B": "B.F. Skinner",
+      "C": "Zygmunt Freud",
+      "D": "Abraham Maslow"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "psych_006",
+    "kategoria": "Psychologia",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Introwertycy czerpia energie z kontaktow z ludźmi, a ekstrawertycy potrzebuja samotnosci.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "psych_007",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa sie efekt, kiedy oceniamy innych przez pryzmat jednej pozytywnej cechy?",
+    "warianty": {
+      "A": "Efekt snobizmu",
+      "B": "Efekt aureoli (halo effect)",
+      "C": "Efekt Pigmaliona",
+      "D": "Efekt Barnuma"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_008",
+    "kategoria": "Psychologia",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa sie mechanizm obronny polegajacy na przypisywaniu wlasnych nieakceptowanych cech lub uczuc innym osobom?",
+    "warianty": {},
+    "poprawna": "Projekcja"
+  },
+  {
+    "id": "psych_009",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Czym jest warunkowanie klasyczne opisane przez Pawlowa?",
+    "warianty": {
+      "A": "Nauka przez nagradzanie pozadanych zachowan",
+      "B": "Laczenie neutralnego bodzca z bodźcem wywolujacym reakcje az do uwarunkowania reakcji",
+      "C": "Technika terapii PTSD",
+      "D": "Model pamięci operacyjnej"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_010",
+    "kategoria": "Psychologia",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Efekt potwierdzenia polega na szukaniu informacji, ktore zaprzeczaja naszym przekonaniom.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "psych_011",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Co to jest empatia w psychologii?",
+    "warianty": {
+      "A": "Zdolnosc do kontrolowania wlasnych emocji",
+      "B": "Umiejetnosc rozumienia i wspolodczuwania stanow emocjonalnych innych",
+      "C": "Technika negocjacyjna",
+      "D": "Rodzaj zaburzenia osobowosci"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_012",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Czym jest efekt Dunninga-Krugera?",
+    "warianty": {
+      "A": "Tendencja do oceniania siebie jako lepszego od sredniej",
+      "B": "Sklon do przeceniania wlasnych kompetencji przez osoby o niskich umiejetnosciach",
+      "C": "Zjawisko gdy eksperci sa mniej pewni siebie niz nowicjusze",
+      "D": "Efekt grupowego myslenia w organizacjach"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_013",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co badal slynny eksperyment wiezienski Zimbardo przeprowadzony w Stanford w 1971 roku?",
+    "warianty": {
+      "A": "Wplyw nagrody finansowej na motywacje",
+      "B": "Jak role spoleczne wplywaja na zachowanie ludzi",
+      "C": "Granice posluszenstwem wobec autorytetu",
+      "D": "Wplyw izolacji spolecznej na psychike"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_014",
+    "kategoria": "Psychologia",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Eksperyment Milgrama wykazal, ze wiekszosc ludzi jest w stanie aplikowac smiertelnie niebezpieczne wstrzasy elektryczne na rozkaz autorytetu.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "psych_015",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa sie zjawisko gdy czlonek grupy nie interweniuje w sytuacji kryzysowej, bo zaklada ze ktos inny juz to zrobi?",
+    "warianty": {
+      "A": "Syndrom grupowego myslenia",
+      "B": "Efekt swiadka (bystander effect)",
+      "C": "Spoleczne lenistwo",
+      "D": "Konformizm normatywny"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_016",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Czym jest teoria przywiazan Bowlby'ego?",
+    "warianty": {
+      "A": "Teoria tlumaczaca jak dzieci ucza sie jezyka",
+      "B": "Koncepcja opisujaca wieź emocjonalna miedzy dzieckiem a opiekunem i jej wplyw na dorosle zycie",
+      "C": "Model rozwoju moralnego dzieci",
+      "D": "Teoria motywacji pracownikow"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_017",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co to jest atrybucja wewnetrzna w kontekscie wyjasniania przyczyn zdarzen?",
+    "warianty": {
+      "A": "Tlumaczenie zachowania czynnikami zewnetrznymi (sytuacja, los)",
+      "B": "Tlumaczenie zachowania cechami osobowosci lub zdolnosciami samej osoby",
+      "C": "Przypisywanie sukcesow innym a poralek sobie",
+      "D": "Mechanizm racjonalizacji w terapii CBT"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_018",
+    "kategoria": "Psychologia",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Syndrom sztokholmski polega na rozwijaniu pozytywnych uczuc wobec wlasnego przetrzymywacza lub oprawcy.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "psych_019",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa sie blad poznawczy polegajacy na ocenianiu przeszlych decyzji przez pryzmat wiedzy, ktora zdobylismy juz po fakcie?",
+    "warianty": {
+      "A": "Efekt zakotwiczenia",
+      "B": "Blad retrospekcji (hindsight bias)",
+      "C": "Efekt ramy",
+      "D": "Konfabulacja"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_020",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Czym jest technika foot-in-the-door w perswazji?",
+    "warianty": {
+      "A": "Agresywna sprzedaz przez wtargniecie do prywatnosci",
+      "B": "Najpierw prosba o male zobowiazanie, a potem o wieksze",
+      "C": "Celowe zastraszenie przed negocjacjami",
+      "D": "Technika oparta na wzajemnosci uprzejmosci"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_021",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co to jest flow w psychologii pozytywnej (Csikszentmihalyi)?",
+    "warianty": {
+      "A": "Stan glębokiej depresji poprzedzajacy wypalenie zawodowe",
+      "B": "Stan calkowitego pochlonienia i satysfakcji z wykonywanej czynnosci",
+      "C": "Teoria platnosci za prace motywujaca do dzialania",
+      "D": "Poziom stresu optymalny do efektywnej nauki"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_022",
+    "kategoria": "Psychologia",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa sie efekt, gdy nasze przekonania wobec czyjejs zdolnosci wpływaja realnie na wyniki tej osoby (np. nauczyciel wierzy w ucznia)?",
+    "warianty": {},
+    "poprawna": "Efekt Pigmaliona (lub samospelniajaca sie przepowiednia)"
+  },
+  {
+    "id": "psych_023",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym rozni sie zaburzenie osobowosci borderline od zaburzenia dwubiegunowego?",
+    "warianty": {
+      "A": "Borderline to inne okreslenie choroby dwubiegunowej",
+      "B": "Borderline charakteryzuje sie niestabilnoscia tozsamosci i relacji, zas choroba dwubiegunowa cyklami nastroju niezaleznymi od otoczenia",
+      "C": "Zaburzenie dwubiegunowe dotyczy wylacznie doroslosci, borderline jest diagnozowane juz u dzieci",
+      "D": "Nie ma roznicy klinicznej, to synonimy w DSM-5"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_024",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co opisuje teoria dysonansu poznawczego Festingera na przykladzie sekt?",
+    "warianty": {
+      "A": "Wyjscie z sekty jest latwe jezeli czlonek jest wystarczajaco inteligentny",
+      "B": "Im wiecej ktos poswiecil dla sekty, tym silniej bedzie bronic jej przekonan by uniknac dysonansu",
+      "C": "Czlonkowie sekty zawsze maja zaburzenia osobowosci",
+      "D": "Dysonans pojawia sie tylko u nowych czlonkow"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_025",
+    "kategoria": "Psychologia",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Teoria poliwagalna Stephena Porgesa opisuje uklad nerwowy autonomiczny jako trojpoziomowy system reagowania na stres.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "psych_026",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest projekcja jako mechanizm obronny w teorii psychoanalitycznej?",
+    "warianty": {
+      "A": "Tlumienie wspomnien traumatycznych",
+      "B": "Przypisywanie wlasnych nieakceptowanych cech lub impulsow innym ludziom",
+      "C": "Regresja do dzieciecego zachowania w sytuacji stresu",
+      "D": "Racjonalizacja niemorlanego zachowania logicznymi argumentami"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_027",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co wykazaly badania Asch'a nad konformizmem?",
+    "warianty": {
+      "A": "Ludzie sa odporni na presje grupy jezeli sa przekonani o slusznosci swojej odpowiedzi",
+      "B": "Znaczna czesc badanych podawala bledne odpowiedzi by dostosowac sie do jednomyslnej grupy",
+      "C": "Konformizm wystepuje wylacznie w kulturach kolektywistycznych",
+      "D": "Obecnosc autorytetu eliminuje konformizm grupowy"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_028",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest gaslighting w kontekscie psychologii manipulacji?",
+    "warianty": {
+      "A": "Technika perswazji oparta na pozytywnych wzmocnieniach",
+      "B": "Manipulacja polegajaca na spraweniu by ofiara zwatpila we wlasna pamiec i postrzeganie rzeczywistosci",
+      "C": "Forma publicznego zawstydzania drugiej osoby",
+      "D": "Zjawisko zbiorowej iluzji w grupach spolecznych"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_029",
+    "kategoria": "Psychologia",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Zgodnie z modelem ACT (Acceptance and Commitment Therapy), celem terapii jest eliminacja trudnych mysli i emocji.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "psych_030",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest efekt zakotwiczenia (anchoring bias)?",
+    "warianty": {
+      "A": "Tendencja do przeceniania informacji uslyeszanych jako ostatnie",
+      "B": "Nadmierne poleganie na pierwszej napotkanej informacji przy podejmowaniu decyzji",
+      "C": "Sklon do szukania potwierdzen wlasnych przekonan",
+      "D": "Iluzja ze rozumiemy zlozony system bo rozumiemy jego czesc"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_031",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa sie blad poznawczy polegajacy na przypisywaniu wlasnych sukcesow wlasnym cechom, a porazek czynnikom zewnetrznym?",
+    "warianty": {
+      "A": "Fundamentalny blad atrybucji",
+      "B": "Samosluzacy blad atrybucji (self-serving bias)",
+      "C": "Blad retrospekcji",
+      "D": "Efekt actor-observer"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "psych_032",
+    "kategoria": "Psychologia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co to jest teoria umyslu (theory of mind) i z jakimi zaburzeniami wiaze sie jej deficyt?",
+    "warianty": {
+      "A": "Zdolnosc do wnioskowania o stanach mentalnych innych, deficyt wiaze sie z autyzmem i schizofrenią",
+      "B": "Model swiadomosci stosowany w filozofii, deficyt zwiazany z amnezja",
+      "C": "Zdolnosc do metapoznania, deficyt wystepuje przy depresji",
+      "D": "Teoria roznicujaca inteligencje emocjonalna od racjonalnej"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "psych_033",
+    "kategoria": "Psychologia",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa sie blad poznawczy polegajacy na tym, ze po tym jak cos sie wydarzylo uwazamy iz bylo to oczywiste do przewidzenia z gory?",
+    "warianty": {},
+    "poprawna": "Hindsight bias (blad retrospekcji lub efekt madrego po szkodzie)"
+  },
+  {
+    "id": "kosmos_001",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile planet naliczymy w Ukladzie Slonecznym wedlug aktualnej definicji IAU?",
+    "warianty": {
+      "A": "7",
+      "B": "8",
+      "C": "9",
+      "D": "10"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "kosmos_002",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ktora planeta jest najblizej Slonca?",
+    "warianty": {
+      "A": "Wenus",
+      "B": "Mars",
+      "C": "Merkury",
+      "D": "Ziemia"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "kosmos_003",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Ksiezyc jest satelita naturalnym Ziemi.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "kosmos_004",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa sie galaktyka, w której znajduje sie nasz Uklad Sloneczny?",
+    "warianty": {
+      "A": "Andromeda",
+      "B": "Droga Mleczna",
+      "C": "Wir",
+      "D": "Trójkat Letni"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "kosmos_005",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ktora planeta Ukladu Slonecznego jest najwieksza?",
+    "warianty": {
+      "A": "Saturn",
+      "B": "Uran",
+      "C": "Neptun",
+      "D": "Jowisz"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "kosmos_006",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Swiatlo sloneczne potrzebuje okolo 8 minut by dotrzec do Ziemi.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "kosmos_007",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak sie nazywa pierwsza kosmonautka, ktora poleciala w kosmos?",
+    "warianty": {
+      "A": "Sally Ride",
+      "B": "Walentyna Tiereszkowa",
+      "C": "Swietlana Sawicka",
+      "D": "Mae Jemison"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "kosmos_008",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak sie nazywa naturalne zjawisko swietlne widoczne na biegunach Ziemi, bedace efektem oddzialywania wiatru slonecznego z magnetosfera?",
+    "warianty": {},
+    "poprawna": "Zorza polarna (Aurora borealis / Aurora australis)"
+  },
+  {
+    "id": "kosmos_009",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Czym jest czarna dziura?",
+    "warianty": {
+      "A": "Obszar przestrzeni o tak silnej grawitacji, ze nic, nawet swiatlo, nie moze go opuscic",
+      "B": "Martwa gwiazda o zerowej sile grawitacji",
+      "C": "Tunel miedzy galaktykami",
+      "D": "Obszar probozni wypelniony ciemna materia"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "kosmos_010",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Mars ma dwa naturalne ksiezyce: Fobos i Dejmos.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "kosmos_011",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ktora agencja kosmiczna jako pierwsza wyslala czlowieka na Ksiezyc?",
+    "warianty": {
+      "A": "ESA",
+      "B": "Roscosmos",
+      "C": "NASA",
+      "D": "JAXA"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "kosmos_012",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co to jest rok swietlny?",
+    "warianty": {
+      "A": "Czas jaki swiatlo potrzebuje by okrazyc Ziemie raz",
+      "B": "Odleglosc jaka swiatlo pokonuje w ciagu jednego roku",
+      "C": "Jednostka czasu stosowana w astronomii rowna 365 latom ziemskim",
+      "D": "Czas obiegu Ziemi wokol Slonca mierzony w sekundach swietlnych"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "kosmos_013",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jaka jest przyblizzona odleglosc od Ziemi do najblizszej gwiazdy poza Sloncem (Proxima Centauri)?",
+    "warianty": {
+      "A": "0,4 roku swietlnego",
+      "B": "4,2 roku swietlnego",
+      "C": "42 lata swietlne",
+      "D": "400 lat swietlnych"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "kosmos_014",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Saturn moze unosic sie na wodzie dzieki swojej srednio niskiej gestosci.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "kosmos_015",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co to jest horyzont zdarzen czarnej dziury?",
+    "warianty": {
+      "A": "Granica za ktora nawet swiatlo nie moze uciec przed grawitacja czarnej dziury",
+      "B": "Zewnetrzna krawedz dysku akrecyjnego czarnej dziury",
+      "C": "Strefa miedzy czarna dziura a blizniacza biala dziura",
+      "D": "Sfera Schwarzschilda otaczajaca pojedyncze gwiazdy neutronowe"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "kosmos_016",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Czym jest paralaksa w astronomii?",
+    "warianty": {
+      "A": "Metoda pomiaru odleglosci do gwiazd oparta na pozornym przesunieciu ich polozenia",
+      "B": "Rodzaj teleskopu uzywany do obserwacji galaktyk spiralnych",
+      "C": "Zjawisko odchylania swiatla przez grawitacje",
+      "D": "Metoda pomiaru jasnosci gwiazd"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "kosmos_017",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa sie efekt rozciagniecia ciala wpadajacego w czarna dziure wzdluz linii sil grawitacyjnych?",
+    "warianty": {
+      "A": "Implozja grawitacyjna",
+      "B": "Spaghettification (makaroniizacja)",
+      "C": "Dyslokacja krawedzi horyzontu",
+      "D": "Kompresja Schwarzschilda"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "kosmos_018",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Wenus obraca sie wokol wlasnej osi wolniej niz krazey wokol Slonca.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "kosmos_019",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co to jest pulsar?",
+    "warianty": {
+      "A": "Gwiazda neutronowa emitujaca regularne impulsy promieniowania",
+      "B": "Rodzaj supernowej emitujacej promieniowanie gamma",
+      "C": "Czarna dziura emitujaca strumienie materii",
+      "D": "Para gwiazd obiegajacych wspolny srodek masy"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "kosmos_020",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ktora misja NASA jako pierwsza dotarla do przestrzeni miedzygwiezdnej poza heliopauzą?",
+    "warianty": {
+      "A": "Pioneer 10",
+      "B": "New Horizons",
+      "C": "Voyager 1",
+      "D": "Cassini"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "kosmos_021",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Czym jest Wielki Wybuch (Big Bang) wedlug wspolczesnej kosmologii?",
+    "warianty": {
+      "A": "Eksplozja primogeniczna gwiazdy-matki",
+      "B": "Szybkie rozszerzenie sie przestrzeni z bardzo gestego i goracego stanu okolo 13,8 miliarda lat temu",
+      "C": "Zderzenie dwoch proto-galaktyk tworzace nasz wszechswiat",
+      "D": "Oscylacyjny skurcz i ekspansja powtarzajaca sie co kilka miliardow lat"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "kosmos_022",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa sie teleskop kosmiczny NASA wystrzelony w 2021 roku, nastepca Teleskopu Hubble'a?",
+    "warianty": {},
+    "poprawna": "Teleskop Jamesa Webba (James Webb Space Telescope, JWST)"
+  },
+  {
+    "id": "kosmos_023",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co to jest promieniowanie Hawkinga?",
+    "warianty": {
+      "A": "Promieniowanie emitowane przez gwiazde neutronowa podczas kolapsowania",
+      "B": "Teoretyczne promieniowanie emitowane przez czarne dziury prowadzace do ich powolnego parowania",
+      "C": "Promieniowanie gamma emitowane przy zderzeniu czarnych dziur",
+      "D": "Promieniowanie reliktowe z poczatku wszechswiata"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "kosmos_024",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest ciemna energia w kosmologii?",
+    "warianty": {
+      "A": "Energia wydzielana przy rozpadzie czarnych dziur",
+      "B": "Nieznana forma energii odpowiedzialna za przyspieszone rozszerzanie sie wszechswiata",
+      "C": "Energia wydzielana przez ciemna materie podczas kolizji",
+      "D": "Niewidoczna plazma wypelniajaca przestrzen miedzy galaktykami"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "kosmos_025",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Teleskop Hubble krazyl na orbicie wokol Ziemi a nie byl wyslany w gleboszy kosmos.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "kosmos_026",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co to jest rejonizacja wszechswiata (cosmic reionization)?",
+    "warianty": {
+      "A": "Etap gdy promieniowanie pierwszych gwiazd i galaktyk ponownie zjonizowalo neutralny wodor wszechswiata",
+      "B": "Proces tworzenia pierwszych atomow po Wielkim Wybuchu",
+      "C": "Rozpad ciezkich pierwiastkow na wodor i hel we wczesnym wszechswiecie",
+      "D": "Emisja promieniowania reliktowego okolo 380 000 lat po Wielkim Wybuchu"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "kosmos_027",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest paradoks Fermiego?",
+    "warianty": {
+      "A": "Sprzecznosc miedzy ogromna liczba potencjalnych cywilizacji we wszechswiecie a brakiem dowodow na ich istnienie",
+      "B": "Niemoznosc pomiaru polozenia i predkosci elektronu jednoczesnie",
+      "C": "Paradoks dotyczacy przyspieszenia obserwowanego przez astronautów wzgledem naziemnych zegarow",
+      "D": "Niemoznosc wyjscia poza horyzont zdarzen czarnej dziury"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "kosmos_028",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa sie hipoteza mowiaca ze stale fizyczne wszechswiata sa dostrojone pod zycie (fine-tuning)?",
+    "warianty": {
+      "A": "Zasada antropiczna",
+      "B": "Hipoteza Gai",
+      "C": "Teoria multiwszechswiata Everetta",
+      "D": "Hipoteza symulacji"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "kosmos_029",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Neutrina maja niezerowa mase spoczynkowa i poruszaja sie wolniej niz swiatlo.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "kosmos_030",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co to jest problem horyzontu w kosmologii inflacyjnej?",
+    "warianty": {
+      "A": "Niemoznosc obserwacji obszarow wszechswiata za horyzontem zdarzen czarnych dziur",
+      "B": "Zagadka dlaczego obszary wszechswiata ktore nigdy nie mialy kontaktu sa niemal identyczne",
+      "C": "Granica predkosci swiatla uniemozliwiajaca kontakt z odleglymi cywilizacjami",
+      "D": "Paradoks zwiazany z rozszerzaniem sie wszechswiata szybciej niz swiatlo"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "kosmos_031",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest koncepcja wieloswiatu (multiverse) w interpretacji wielu swiatow Everetta?",
+    "warianty": {
+      "A": "Twierdzenie ze wszechswiat jest symulacja komputerowa",
+      "B": "Koncepcja ze kazdy pomiar kwantowy rozszczepia rzeczywistosc na wiele rownoleglosci",
+      "C": "Model cyklicznego wszechswiata kurczacego i rozszerzajacego sie naprzemiennie",
+      "D": "Teoria ze czarne dziury tworza nowe wszechswiaty po kolapsie"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "kosmos_032",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa sie granica predkosci ucieczki rowna predkosci swiatla, definiujaca czarna dziure?",
+    "warianty": {
+      "A": "Promien Plancka",
+      "B": "Promien Schwarzschilda",
+      "C": "Horyzont Hubblea",
+      "D": "Sfera Hillsa"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "kosmos_033",
+    "kategoria": "Kosmos i astronomia",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa sie zjawisko kiedy galaktyka aktywna emituje ogromna ilosc energii z centrum z powodu supermasywnej czarnej dziury pochlaniajacej materie?",
+    "warianty": {},
+    "poprawna": "Kwazar (quasar)"
+  },
+  {
+    "id": "zwierz_001",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ktory ssak morski jest zdolny do snu z polowa mozgu aktywna?",
+    "warianty": {
+      "A": "Foka pospolita",
+      "B": "Delfin butlonosy",
+      "C": "Mors",
+      "D": "Manatus"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zwierz_002",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile nog ma pajak?",
+    "warianty": {
+      "A": "6",
+      "B": "8",
+      "C": "10",
+      "D": "12"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zwierz_003",
+    "kategoria": "Zwierzęta",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Niedzwiedzie polarne sa miesozercami.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "zwierz_004",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ktore zwierze jest najszybsze na ladzie?",
+    "warianty": {
+      "A": "Gepard",
+      "B": "Lew",
+      "C": "Gazela Thomsona",
+      "D": "Koń wyścigowy"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "zwierz_005",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa sie najdluzsze zwierze na swiecie?",
+    "warianty": {
+      "A": "Rekin wielorybi",
+      "B": "Waz krolewski",
+      "C": "Płetwigon wielki (fin whale)",
+      "D": "Plesiosaur"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "zwierz_006",
+    "kategoria": "Zwierzęta",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Osmiornica ma trzy serca.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "zwierz_007",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ktore zwierze jest symbolem programu ochrony WWF?",
+    "warianty": {
+      "A": "Tygrys bengalski",
+      "B": "Wielka panda",
+      "C": "Goryl gorski",
+      "D": "Slон azjatycki"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zwierz_008",
+    "kategoria": "Zwierzęta",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak sie nazywa najciezszy owad na swiecie?",
+    "warianty": {},
+    "poprawna": "Goliat (chrząszcz Goliathus goliathus)"
+  },
+  {
+    "id": "zwierz_009",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ktory z ponizszych ptakow nie moze latac?",
+    "warianty": {
+      "A": "Pelikan",
+      "B": "Flaming",
+      "C": "Pingwin",
+      "D": "Dzieciol"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "zwierz_010",
+    "kategoria": "Zwierzęta",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Kameleon zmienia barwe glownie po to by ukryc sie przed drapieznikami.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "zwierz_011",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak dlugo trwa ciaza slonia afrykańskiego?",
+    "warianty": {
+      "A": "Okolo 6 miesiecy",
+      "B": "Okolo 12 miesiecy",
+      "C": "Okolo 22 miesiecy",
+      "D": "Okolo 36 miesiecy"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "zwierz_012",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ktore ze zwierzat ma najdluzszy jezyk w stosunku do ciala?",
+    "warianty": {
+      "A": "Zuraw koroniasty",
+      "B": "Kameleon jaszczurkowy",
+      "C": "Pangolin",
+      "D": "Mrówkojad olbrzymi"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zwierz_013",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co to jest mimikra Batesa w swiecie zwierzat?",
+    "warianty": {
+      "A": "Naladowanie barw otoczenia w celu ukrycia sie",
+      "B": "Upodobnienie sie nieszkodliwego gatunku do jadowitego lub niebezpiecznego w celu ochrony",
+      "C": "Rozwiniercie ubarwienia ostrzegawczego przez jadowite zwierze",
+      "D": "Imitowanie dzwiekow innych gatunkow przez ptaki"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zwierz_014",
+    "kategoria": "Zwierzęta",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Mrowki sa w stanie dzwigac obiekty ponad 50 razy ciezsze od wlasnego ciala.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "zwierz_015",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ktore zwierze posiada najkompleksowszy uklad odpornosciowy zdolny do regeneracji calego ciala z kazdej komorki?",
+    "warianty": {
+      "A": "Aksolotl",
+      "B": "Gąbka (Porifera)",
+      "C": "Plazincze (Planaria)",
+      "D": "Pantera calkajaca"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "zwierz_016",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa sie zjawisko gdy ptaki lataja w formacji klinu?",
+    "warianty": {
+      "A": "Murmuracja",
+      "B": "Drafting (korzystanie z turbulencji)",
+      "C": "Ekhelon migracyjny",
+      "D": "Klucz (V-formation)"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "zwierz_017",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ktore zwierze jest sklasyfikowane jako ryba, ale nie ma lusk i odracza lody przez skore?",
+    "warianty": {
+      "A": "Manta",
+      "B": "Wegorz elektryczny",
+      "C": "Latimeria (Coelacanth)",
+      "D": "Rekin wielorybi"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zwierz_018",
+    "kategoria": "Zwierzęta",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Hipopotamy wydzielaja naturalna substancje przez skore dzialajaca jak filtr UV i srodek przeciwbakteryjny.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "zwierz_019",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ktore zwierze ma najwiecej fotograforecptorow (czopkow do rozrozniania barw) w oku?",
+    "warianty": {
+      "A": "Orzel przedni",
+      "B": "Rак skrzypłosz (mantis shrimp)",
+      "C": "Golebia grzywna",
+      "D": "Mucha domowa"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zwierz_020",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co to jest diapauza u owadow?",
+    "warianty": {
+      "A": "Faza intensywnego wzrostu larwy",
+      "B": "Stan fizjologicznego uśpienia i spowolnienia metabolizmu w odpowiedzi na niekorzystne warunki",
+      "C": "Cykl polifeny obejmujacy dwie generacje w roku",
+      "D": "Forma rozrodu plciowego u mrowek"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zwierz_021",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ktore ssaki sa jedynymi zdolnymi do prawdziwego, napedowego lotu?",
+    "warianty": {
+      "A": "Lecace wiewiorki (Petaurus)",
+      "B": "Zyjace na drzewach lemury",
+      "C": "Niccioryz latajacy (Cynocephalus)",
+      "D": "Nietoperze (Chiroptera)"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "zwierz_022",
+    "kategoria": "Zwierzęta",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak sie nazywa zjawisko gdzie jeden organizm zyje w korysci a drugi nie jest ani szkodzony ani pomagan (np. rekin i ryba-pilot)?",
+    "warianty": {},
+    "poprawna": "Komensalizm"
+  },
+  {
+    "id": "zwierz_023",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest horizontalny transfer genow i ktore zwierze go aktywnie wykorzystuje?",
+    "warianty": {
+      "A": "Dziedziczenie mitochondrialne, glownie u ptakow",
+      "B": "Transfer genow miedzy gatunkami poza rozrodem, czesto obserwowany u wrotków (Bdelloidea)",
+      "C": "Mutageneza UV prowadzaca do nowych alleli u gadów pustynnych",
+      "D": "Ekspresja genow ojcowskich u samców naczelnych"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zwierz_024",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co to jest kryptobioza na przykladzie niedzwiadkow wodnych (tardigrade)?",
+    "warianty": {
+      "A": "Zdolnosc do zmiany plci w zaleznosci od warunkow srodowiskowych",
+      "B": "Stan ekstremalnego uśpienia gdzie metabolizm spada niemal do zera, umozliwiajacy przezycie w kosmos",
+      "C": "Proces regeneracji calego ciala z pojedynczej komorki",
+      "D": "Mozliwosc zycia zarowno w wodzie slodkiej jak i morskiej"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zwierz_025",
+    "kategoria": "Zwierzęta",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Mrówki z gatunku Atta leafcutter (mrówki ogrodniczki) hoduja grzyby jako glowne zrodlo pozywienia.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "zwierz_026",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest bioludescencja a czym fluorescencja u zwierzat?",
+    "warianty": {
+      "A": "To synonimy, oba pojecia opisuja swiecenie zwierzat w ciemnosci",
+      "B": "Bioluminescencja to produkcja wlasnego swiatla przez reakcje chemiczna, fluorescencja to reemisja pochlonitego swiatla UV",
+      "C": "Fluorescencja wystepuje tylko u owadow, bioluminescencja u ssakow morskich",
+      "D": "Bioluminescencja sluzy do kamuflazu, fluorescencja do komunikacji"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zwierz_027",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ktore zwierze posiada rozproszony uklad nerwowy bez centralnego mozgu, ale wykazuje zdolnosc uczenia sie?",
+    "warianty": {
+      "A": "Meduza (Scyphozoa)",
+      "B": "Osmiornica",
+      "C": "Dżdżownica (Lumbricus terrestris)",
+      "D": "Hydra"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "zwierz_028",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co to jest Hamilton's rule (regula Hamiltona) w biologii ewolucyjnej?",
+    "warianty": {
+      "A": "Zaleznosc opisujaca warunki pod ktorymi altruistyczne zachowanie jest ewolucyjnie stabilne (rB > C)",
+      "B": "Prawo dotyczace optymalnego rozmiaru terenu na jednego osobnika",
+      "C": "Model przewidujacy ilosc potomstwa w zaleznosci od dostepnosci zasobow",
+      "D": "Regula opisujaca zwiazek miedzy rozmairem ciala a dlugoscia zycia"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "zwierz_029",
+    "kategoria": "Zwierzęta",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Slonie sa jedynymi poza naczelnymi zwierzetami, ktore zdaja test lustra (rozpoznaja siebie w odbiciu).",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "zwierz_030",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest zjawisko allopatycznego specjacji?",
+    "warianty": {
+      "A": "Powstawanie nowych gatunkow w wyniku izolacji geograficznej populacji",
+      "B": "Specjacja zachodzaca bez izolacji geograficznej w tej samej przestrzeni",
+      "C": "Powstanie gatunku z polaczenia dwoch róznych gatunkow przez hybrydyzacje",
+      "D": "Wymieranie jednego gatunku pod wplywem drugiego"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "zwierz_031",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ktore zwierze moze zmienic plec biologiczna w trakcie zycia w odpowiedzi na zmiane srodowiskowa lub spoleczna?",
+    "warianty": {
+      "A": "Wylacznie ryby z rodziny Labridae (parrotfish)",
+      "B": "Wiele gatunkow ryb np. blueheaded wrasse, klauny (Nemo) i niektorych bezkregowcow",
+      "C": "Tylko weze i niektoré jaszczurki",
+      "D": "Jedynie zwierze wyspiarskie Turritopsis dohrnii"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zwierz_032",
+    "kategoria": "Zwierzęta",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co to jest ektoparazyt a co endoparazyt?",
+    "warianty": {
+      "A": "Ektoparazyt zyje wewnatrz organizmu, endoparazyt na powierzchni",
+      "B": "Ektoparazyt zyje na zewnatrz ciala zywiciela, endoparazyt wewnatrz",
+      "C": "Roznica dotyczy jedynie strategii rozrodczej pasozytow",
+      "D": "Ektoparazyt jest zawsze owademm, endoparazyt zawsze robakiem"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zwierz_033",
+    "kategoria": "Zwierzęta",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak sie nazywa jedyny ssak skladajacy jaja, posiadajacy jadowitą ostroge na tylnej nodze samca?",
+    "warianty": {},
+    "poprawna": "Dziobak (Ornithorhynchus anatinus)"
+  },
+  {
+    "id": "18plus_001",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa sie naturalna substancja produkowana przez cialo odpowiedzialna za uczucie przyjemnosci i przywiazan?",
+    "warianty": {
+      "A": "Serotonina",
+      "B": "Adrenalina",
+      "C": "Oksytocyna",
+      "D": "Dopamina"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "18plus_002",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak potocznie nazywa sie antykoncepcja awaryjna stosowana po stosunku?",
+    "warianty": {
+      "A": "Spirala miedziana",
+      "B": "Tabletka po (morning after pill)",
+      "C": "Implantat antykoncepcyjny",
+      "D": "Tabletka RU-486"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_003",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Prezerwatywa jest jedyna metoda antykoncepcji, ktora chroni jednoczesnie przed ciaza i chorobami przenoszonymi droga plciowa.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "18plus_004",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Co oznacza skrót STI w kontekscie zdrowia seksualnego?",
+    "warianty": {
+      "A": "Sexual Transmission Issue",
+      "B": "Sexually Transmitted Infection",
+      "C": "Standard Testing Index",
+      "D": "Sexual Treatment Indication"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_005",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ktory hormon jest odpowiedzialny za popęd seksualny zarowno u mezczyzn jak i u kobiet?",
+    "warianty": {
+      "A": "Estrogen",
+      "B": "Progesteron",
+      "C": "Testosteron",
+      "D": "Prolaktyna"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "18plus_006",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Alkohol jest stymulantem seksualnym, który zwieksza sprawnosc fizyczna podczas stosunku.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "18plus_007",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Czym jest libido?",
+    "warianty": {
+      "A": "Hormonem wytwarzanym wylacznie przez mezczyzn",
+      "B": "Naturalne popdenie lub apetyt seksualny",
+      "C": "Rodzaj zaburzenia erekcji",
+      "D": "Nazwa leku na dysfunkcje seksualne"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_008",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak sie nazywa najczestszy wirus przenoszony droga plciowa na swiecie, ktory moze prowadzic do raka szyjki macicy?",
+    "warianty": {},
+    "poprawna": "HPV (Human Papillomavirus, wirus brodawczaka ludzkiego)"
+  },
+  {
+    "id": "18plus_009",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "W ktorym roku w Polsce zaczely obowiazywac przepisy zrownujace wiek zgody na wspolzycie seksualne dla wszystkich orientacji na 15 lat?",
+    "warianty": {
+      "A": "1989",
+      "B": "1997",
+      "C": "2004",
+      "D": "Przepisy zawsze byly rowne"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_010",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "HIV i AIDS to to samo.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "18plus_011",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak sie nazywa tabletka antykoncepcyjna zawierajaca tylko jeden hormon (bez estrogenu)?",
+    "warianty": {
+      "A": "Tabletka zlożona",
+      "B": "Minipigulka (progesteronowa)",
+      "C": "Tabletka awaryjna",
+      "D": "Patch antykoncepcyjny"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_012",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Czym jest orgazm wielokrotny i ktora plec jest zdolna do niego fizjologicznie bez przerwy?",
+    "warianty": {
+      "A": "Wylacznie mezczyzni sa zdolni do wielu orgazmow bez przerwy",
+      "B": "Kobiety sa fizjologicznie zdolne do wielokrotnych orgazmow bez okresu refrakcji",
+      "C": "Obie plcie maja identyczne mozliwosci fizjologiczne",
+      "D": "Zadna plec nie jest zdolna do orgazmu bez okresu refrakcji"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_013",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak dziala lek Sildenafil (Viagra) z fizjologicznego punktu widzenia?",
+    "warianty": {
+      "A": "Bezposrednio podnosi poziom testosteronu",
+      "B": "Hamuje enzym PDE5, co powoduje rozszerzenie naczyn krwionosnych i ulatwia erekcje",
+      "C": "Stymuluje uklad nerwowy do zwiekszenia popędu seksualnego",
+      "D": "Zweksza czulosc zakonczen nerwowych w narzadach plciowych"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_014",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "PrEP (Pre-Exposure Prophylaxis) to leczenie stosowane przed potencjalnym narazeniem na HIV, zmniejszajace ryzyko zakazenia.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "18plus_015",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co to jest aseksualnosc?",
+    "warianty": {
+      "A": "Celibat z powodow religijnych",
+      "B": "Orientacja charakteryzujaca sie brakiem lub niskim poziomem pociagu seksualnego do innych osob",
+      "C": "Zaburzenie seksualne wymagajace leczenia hormonalnego",
+      "D": "Czasowy brak popędu seksualnego spowodowany stresem"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_016",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Czym jest ejakulacja kobiet (female ejaculation) z medycznego punktu widzenia?",
+    "warianty": {
+      "A": "Mitem bez potwierdzenia naukowego",
+      "B": "Wydzielina z gruczołow Skenego lub rozcienczony mocz wydalany podczas orgazmu",
+      "C": "Skutkiem ubocznym stosowania hormonow antykoncepcyjnych",
+      "D": "Zjawiskiem wystepujacym wylacznie u kobiet z okreslona anatomia"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_017",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak dziala implantat antykoncepcyjny (Implanon/Nexplanon)?",
+    "warianty": {
+      "A": "Blokuje mechanicznie wejscie nasienia do macicy",
+      "B": "Uwalnia progestogen hamujacy owulacje i zagęszczajacy sluz szyjkowy przez okolo 3 lata",
+      "C": "Niszczy komórki jajowe wydzielajac miedz do jajnikow",
+      "D": "Reguluje cykl hormonalny przez insulinopodobne sygnaly"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_018",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Kiła (syfilis) moze byc skutecznie leczona antybiotykami (penicylina).",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "18plus_019",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co to jest kink w kontekscie seksualnosci?",
+    "warianty": {
+      "A": "Rodzaj zaburzenia seksualnego klasyfikowany w DSM-5",
+      "B": "Niestandardowe preferencje lub aktywnosci seksualne wykraczajace poza konwencjonalne wzorce, niepowodujace krzywd",
+      "C": "Technika terapeutyczna uzywana w seksuologii klinicznej",
+      "D": "Aktywnosc seksualna wylacznie praktykowana w ramach BDSM"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_020",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Czym jest dyspareunia?",
+    "warianty": {
+      "A": "Zaburzenie zwiazane z przedwczesnym wytryskeim u mezczyzn",
+      "B": "Nawracajacy bol lub dyskomfort podczas stosunku plciowego",
+      "C": "Brak orgazmu niezaleznie od stymulacji",
+      "D": "Zaburzenie poczucia wlasnej plciowosci"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_021",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co to jest poliamorycznosc?",
+    "warianty": {
+      "A": "Klinicznie uznane zaburzenie zwiazane z uzaleznieniem od seksu",
+      "B": "Praktykowanie wielu rownoległych, swiadomych zwiazków intymnych za zgoda wszystkich stron",
+      "C": "Powszechna nazwa dla tradycyjnej poligamii w kulturach arabskich",
+      "D": "Inna nazwa dla swing (zamiany partnerów)"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_022",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak sie nazywa zabieg medyczny polegajacy na chirurgicznym podwiazaniu jajowodów u kobiet jako trwala metoda antykoncepcji?",
+    "warianty": {},
+    "poprawna": "Podwiazanie (ligacja) jajowodów, lub tubektomia"
+  },
+  {
+    "id": "18plus_023",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest model BDSM oparty na zasadach SSC i jak rozwijamy ten skrot?",
+    "warianty": {
+      "A": "Soft Safe Controlled – opisuje etapy bezpiecznego wejscia w relacje BDSM",
+      "B": "Safe Sane Consensual – bezpieczne, zdrowe i za dobrowolna zgoda",
+      "C": "Structured Sexual Contract – umowa regulujaca granice w relacji D/s",
+      "D": "Sequential Safety Code – protokol reagowania w sytuacjach kryzysowych"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_024",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co to jest sub-drop w kontekscie BDSM?",
+    "warianty": {
+      "A": "Intensywne uczucie euforii po sesji BDSM",
+      "B": "Stan emocjonalnego i fizycznego wyczerpania lub smutku po intensywnej sesji, spowodowany spadkiem endorfin i adrenaliny",
+      "C": "Ból fizyczny nieoczekiwanie wystepujacy kilka dni po sesji",
+      "D": "Stan disosjacji wymajacy pomocy medycznej"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_025",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Pornografia uzalezniajaca jest oficjalnie sklasyfikowana jako zaburzenie psychiczne w ICD-11.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "18plus_026",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest model sex-positive feminism?",
+    "warianty": {
+      "A": "Nurtem feministycznym uznajacym seksualna wolnosc i autonomie za element wyzwolenia kobiet",
+      "B": "Seksopedagogicznym programem dla mlodziezy promujacym wstrzemiężliwosć",
+      "C": "Forma terapii par stosowana w seksuologii klinicznej",
+      "D": "Ideologią feministyczna krytykujaca pornografie jako przyczyne przemocy"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "18plus_027",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak sie nazywa stan psychologiczny podobny do transu, ktory moze wystepowac u submisywnej osoby podczas sesji BDSM?",
+    "warianty": {
+      "A": "Sub space",
+      "B": "Deep trance induction",
+      "C": "Alpha state submission",
+      "D": "Dissociative compliance"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "18plus_028",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest spektrum aseksualnosci (model AVEN) i jak nazywa sie czesc spektrum oznaczajaca pociag seksualny tylko w szczegolnych okolicznosciach?",
+    "warianty": {
+      "A": "Demiseksualnosc – pociag tylko do osob z ktorymi laczy silna wieź emocjonalna",
+      "B": "Grayseksualnosc – wyjatkowo rzadki ale calkowicie nieobecny pociag seksualny",
+      "C": "Litoseksualnosc – pociag do ludzi o niskim statusie spolecznym",
+      "D": "Frayseksualnosc – pociag do zupelnie nieznajomych osob"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "18plus_029",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Zgodnie z aktualnym stanem nauki orientacja seksualna nie jest swiadoma decyzja i nie moze byc trwale zmieniona przez terapie konwersyjna.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "18plus_030",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest neurobiologiczna teoria parzenia sie opisana przez Heleny Fisher, i jakie trzy systemy mozgowe wyroznia?",
+    "warianty": {
+      "A": "Pozadanie (lust), romantyczna milosc (attraction) i dlugotrwale przywiazan (attachment)",
+      "B": "Instynkt, rozum i emocje jako trzy filary decyzji o partnerze",
+      "C": "Dopaminowy, serotoninowy i oksytocynowy uklad hormonalny",
+      "D": "Cialo migdalowate, hipokamp i kora przedczolowa jako centra milosci"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "18plus_031",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest efekt Coolidge'a obserwowany w badaniach nad seksualnoscia ssakow?",
+    "warianty": {
+      "A": "Wzrost poziomu testosteronu po sukcesie reprodukcyjnym",
+      "B": "Tendencja do przywroconej aktywnosci seksualnej przy pojawieniu sie nowego partnera mimo wyczerpania z poprzednim",
+      "C": "Zjawisko wiernosci parowej u samcow po pierwszym rozrodzie",
+      "D": "Efekt zaleznosci popędu seksualnego od temperatury otoczenia"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_032",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co to jest model Kaplan trihasic odpowiedzi seksualnej?",
+    "warianty": {
+      "A": "Trzy etapy: pobudzenie, plateau i orgazm (rozwinietie modelu Mastersa i Johnson)",
+      "B": "Model opisujacy pozadanie, podniecenie i orgazm jako odrebne fazy z wlasna neurobiologia",
+      "C": "Trzy typy zaburzen: awersja, hipoaktywnosc i dysfunkcja erekcyjna",
+      "D": "Trzyfazowa terapia par obejmujaca edukacje, cwiczenia i psychoterapie"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "18plus_033",
+    "kategoria": "18+ dla dorosłych",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak sie nazywa terapia behawioralna stosowana w leczeniu zaburzen seksualnych polegajaca na stopniowej ekspozycji na bodźce bez presji osiagniecia orgazmu (opracowana przez Mastersa i Johnson)?",
+    "warianty": {},
+    "poprawna": "Sensate focus (cwiczenia koncentracji zmyslowej)"
+  }
+]

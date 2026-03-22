@@ -1,0 +1,32 @@
+[
+    {
+        "_KOMENTARZ": "Pytanie w Gridzie używa WYŁĄCZNIE pytań otwartych (bez wybranych wariantów). Typ 'OTWARTE' nie ma wariantów wyboru. Po prostu pytanie i odpowiedź.",
+        "id": "grid_001",
+        "kategoria": "Geografia",
+        "typ": "OTWARTE",
+        "trudnosc": "latwe",
+        "pytanie": "Stolica Włoch to:",
+        "poprawna": "Rzym"
+    },
+    {
+        "_KOMENTARZ": "Pytanie obsługujące zdjęcie specjalnie dedykowane dla siatki. Klucze 'img_url' i 'img_opis' załączą do niego miniaturkę podczas rozgrywki.",
+        "id": "grid_002",
+        "kategoria": "Widoki",
+        "typ": "ZDJECIE",
+        "trudnosc": "srednie",
+        "pytanie": "Co to za budowla i w jakim mieście / kraju się znajduje?",
+        "img_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tour_Eiffel_Wikimedia_Commons.jpg",
+        "img_opis": "Stalowa wieża kratownicowa",
+        "poprawna": "Wieża Eiffla, Paryż, Francja. Zbudowana w 1889 roku."
+    },
+    {
+        "_KOMENTARZ": "Pytanie wykorzystujące nagranie pliku z dysku lub link (audio).",
+        "id": "grid_004",
+        "kategoria": "Muzyka",
+        "typ": "AUDIO_OTWARTE",
+        "trudnosc": "latwe",
+        "pytanie": "Jaka to melodia?",
+        "audio": "sciezka/do/dzwieku.mp3",
+        "poprawna": "Wiedźmin 3 Dziki Gon"
+    }
+]

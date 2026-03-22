@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBS - Familiada</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="familiada-overlay.css">
+    <link rel="icon" href="/Images/faviconlow.png">
+</head>
+<body class="transparent-bg">
+
+    <div class="familiada-wrapper" id="familiadaBoard" style="display:none;">
+        <!-- NAGŁÓWEK DRUŻYN -->
+        <div class="teams-header">
+            <div class="team-block team-red" id="obsTeamLeftBlock">
+                <div class="team-top-row">
+                    <span class="team-name" id="obsTeamLeft">DRUŻYNA A</span>
+                    <span class="team-pts" id="obsScoreLeft">0</span>
+                </div>
+                <div class="team-members-obs" id="obsLeftMembers"></div>
+            </div>
+            <div class="center-badge" style="display:flex; flex-direction:column; align-items:center; gap:5px;">
+                <!-- PULA PUNKTÓW WSTAWIONA TUTAJ -->
+                <div class="pool-overlay" id="obsPoolWrapper" style="display:flex; position:relative; background:transparent; padding:0; border:none; box-shadow:none; left:auto; top:auto; transform:none; flex-direction:row; align-items:center; gap:5px;">
+                    <span class="pool-label" style="font-size:12px; color:#aaa;">PULA:</span>
+                    <span class="pool-value" id="obsPoolValue" style="color:#00ffcc; font-size:18px; font-weight:900;">0</span>
+                </div>
+                <span id="obsRound">RUNDA 1</span>
+            </div>
+            <div class="team-block team-blue" id="obsTeamRightBlock">
+                <div class="team-top-row">
+                    <span class="team-name" id="obsTeamRight">DRUŻYNA B</span>
+                    <span class="team-pts" id="obsScoreRight">0</span>
+                </div>
+                <div class="team-members-obs" id="obsRightMembers"></div>
+            </div>
+        </div>
+
+        <!-- TABLICA ODPOWIEDZI -->
+        <div class="answers-panel" id="obsAnswersPanel"></div>
+
+        <!-- BŁĘDY (X-ki) -->
+        <div class="mistakes-bar" id="obsMistakes">
+            <span class="x-obs" id="obsX1">✕</span>
+            <span class="x-obs" id="obsX2">✕</span>
+            <span class="x-obs" id="obsX3">✕</span>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const board = document.getElementById('familiadaBoard');
+
+        socket.on('connect', () => {
+            socket.emit('requestState');
+        });
+
+        socket.on('familiadaState', (state) => {
+            document.getElementById('obsTeamLeft').textContent = state.teamLeftName;
+            document.getElementById('obsTeamRight').textContent = state.teamRightName;
+            document.getElementById('obsScoreLeft').textContent = state.teamLeftScore;
+
+            const lMembers = document.getElementById('obsLeftMembers');
+            if (lMembers) {
+                lMembers.innerHTML = state.teamLeftPlayers.map(p => `<div>${p.name.toUpperCase()}</div>`).join('');
+            }
+            const rMembers = document.getElementById('obsRightMembers');
+            if (rMembers) {
+                rMembers.innerHTML = state.teamRightPlayers.map(p => `<div>${p.name.toUpperCase()}</div>`).join('');
+            }
+
+            
+            // PULA PUNKTÓW
+            const poolVal = document.getElementById('obsPoolValue');
+            const poolWrap = document.getElementById('obsPoolWrapper');
+            if(poolVal && poolWrap) {
+                poolVal.textContent = state.pointPool || 0;
+                poolWrap.style.display = (state.pointPool && state.pointPool > 0) ? 'flex' : 'none';
+            }
+            document.getElementById('obsScoreRight').textContent = state.teamRightScore;
+            document.getElementById('obsRound').textContent = 'RUNDA ' + state.round;
+
+            // Pula punktów
+            const poolWrapper = document.getElementById('obsPoolWrapper');
+            const poolValue = document.getElementById('obsPoolValue');
+            if (state.pointPool && state.pointPool > 0) {
+                poolWrapper.style.display = 'flex';
+                poolValue.textContent = state.pointPool;
+            } else {
+                poolWrapper.style.display = 'none';
+            }
+
+            // X-ki
+            for (let i = 1; i <= 3; i++) {
+                const x = document.getElementById('obsX' + i);
+                if (x) x.classList.toggle('active', i <= state.mistakes);
+            }
+
+            // Odpowiedzi
+            const panel = document.getElementById('obsAnswersPanel');
+            if (state.answers && state.answers.length > 0) {
+                panel.innerHTML = '';
+                state.answers.forEach((ans, i) => {
+                    const row = document.createElement('div');
+                    row.className = 'obs-answer-row' + (ans.revealed ? ' revealed' : '');
+                    row.innerHTML = `
+                        <span class="obs-answer-num">${i + 1}</span>
+                        <span class="obs-answer-text">${ans.revealed ? ans.text : ''}</span>
+                        <span class="obs-answer-pts">${ans.revealed ? ans.points : ''}</span>
+                    `;
+                    panel.appendChild(row);
+                });
+            } else {
+                panel.innerHTML = '';
+            }
+
+            if (state.boardVisible) board.style.display = 'flex';
+        });
+
+        socket.on('familiadaShow', () => { board.style.display = 'flex'; });
+        socket.on('familiadaHide', () => { board.style.display = 'none'; });
+
+        // Highlight drużyny
+        socket.on('familiadaHighlightTeam', (side) => {
+            const leftBlock = document.getElementById('obsTeamLeftBlock');
+            const rightBlock = document.getElementById('obsTeamRightBlock');
+            leftBlock.classList.remove('highlighted');
+            rightBlock.classList.remove('highlighted');
+
+            if (side === 'left') leftBlock.classList.add('highlighted');
+            else if (side === 'right') rightBlock.classList.add('highlighted');
+
+            setTimeout(() => {
+                leftBlock.classList.remove('highlighted');
+                rightBlock.classList.remove('highlighted');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

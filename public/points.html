@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBS Punkty</title>
+    <link rel="stylesheet" href="overlay.css">
+</head>
+
+<body class="transparent-bg">
+    <div id="points-container" class="obs-element">
+        <span id="points-value">0</span>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const urlParams = new URLSearchParams(window.location.search);
+        const playerId = urlParams.get('player');
+        const pointsEl = document.getElementById('points-value');
+
+        if (playerId) {
+            socket.on('stateUpdate', (players) => {
+                if (players[playerId]) {
+                    updatePointsUI(players[playerId].points);
+                }
+            });
+
+            socket.on('pointsUpdate', (data) => {
+                if (data.id === playerId) {
+                    updatePointsUI(data.points);
+                }
+            });
+        } else {
+            pointsEl.textContent = 'Brak gracza';
+        }
+
+        function updatePointsUI(points) {
+            // Animacyjny efekt przy zmianie
+            if (pointsEl.textContent !== String(points)) {
+                pointsEl.classList.add('pop');
+                setTimeout(() => pointsEl.classList.remove('pop'), 300);
+            }
+            pointsEl.textContent = points;
+        }
+    </script>
+</body>
+
+</html>

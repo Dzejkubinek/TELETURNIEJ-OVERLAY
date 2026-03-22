@@ -1,0 +1,26 @@
+[
+    {
+        "id": "fam_001",
+        "question": "Co ludzie robią gdy pada deszcz?",
+        "answers": [
+            {"text": "Biorą parasol", "points": 40},
+            {"text": "Zostają w domu", "points": 25},
+            {"text": "Ubierają kurtkę", "points": 15},
+            {"text": "Biegną do auta", "points": 10},
+            {"text": "Narzekają", "points": 8},
+            {"text": "Mokną", "points": 2}
+        ]
+    },
+    {
+        "id": "fam_002",
+        "question": "Co ludzie jedzą na śniadanie?",
+        "answers": [
+            {"text": "Kanapki", "points": 35},
+            {"text": "Jajka", "points": 25},
+            {"text": "Płatki z mlekiem", "points": 20},
+            {"text": "Jogurt", "points": 10},
+            {"text": "Owocę", "points": 5},
+            {"text": "Nic", "points": 5}
+        ]
+    }
+]

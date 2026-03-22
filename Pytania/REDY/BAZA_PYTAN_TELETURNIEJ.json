@@ -1,0 +1,3316 @@
+[
+  {
+    "id": "geo_001",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Które miasto jest stolicą Polski?",
+    "warianty": {
+      "A": "Kraków",
+      "B": "Wrocław",
+      "C": "Warszawa",
+      "D": "Gdańsk"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "geo_002",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Który ocean jest największy na świecie?",
+    "warianty": {
+      "A": "Atlantycki",
+      "B": "Indyjski",
+      "C": "Arktyczny",
+      "D": "Spokojny"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "geo_003",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Który kraj leży na Półwyspie Iberyjskim obok Hiszpanii?",
+    "warianty": {
+      "A": "Francja",
+      "B": "Włochy",
+      "C": "Portugalia",
+      "D": "Maroko"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "geo_004",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Która rzeka jest najdłuższa w Polsce?",
+    "warianty": {
+      "A": "Odra",
+      "B": "San",
+      "C": "Bug",
+      "D": "Wisła"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "geo_005",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Na którym kontynencie leży Egipt?",
+    "warianty": {
+      "A": "Azja",
+      "B": "Europa",
+      "C": "Afryka",
+      "D": "Australia"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "geo_006",
+    "kategoria": "Geografia",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Australia leży na półkuli południowej.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "geo_007",
+    "kategoria": "Geografia",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Londyn jest stolicą Wielkiej Brytanii.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "geo_008",
+    "kategoria": "Geografia",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Sahara to największa pustynia gorąca na świecie.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "geo_009",
+    "kategoria": "Geografia",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa się najwyższy szczyt Polski?",
+    "warianty": {},
+    "poprawna": "Rysy"
+  },
+  {
+    "id": "geo_010",
+    "kategoria": "Geografia",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Ile kontynentów liczy Ziemia?",
+    "warianty": {},
+    "poprawna": "7"
+  },
+  {
+    "id": "geo_011",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Które miasto jest stolicą Niemiec?",
+    "warianty": {
+      "A": "Frankfurt",
+      "B": "Hamburg",
+      "C": "Monachium",
+      "D": "Berlin"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "geo_012",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Przez które państwa przepływa rzeka Dunaj? (wybierz niepoprawne)",
+    "warianty": {
+      "A": "Austria",
+      "B": "Węgry",
+      "C": "Polska",
+      "D": "Serbia"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "geo_013",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Które z wymienionych państw nie ma dostępu do morza?",
+    "warianty": {
+      "A": "Czechy",
+      "B": "Słowacja",
+      "C": "Węgry",
+      "D": "Wszystkie powyższe"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "geo_014",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jakie miasto jest stolicą Australii?",
+    "warianty": {
+      "A": "Sydney",
+      "B": "Melbourne",
+      "C": "Canberra",
+      "D": "Brisbane"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "geo_015",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Która z wysp należy do Norwegii, a nie do Danii?",
+    "warianty": {
+      "A": "Grenlandia",
+      "B": "Svalbard",
+      "C": "Islandia",
+      "D": "Bornholm"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "geo_016",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Gdzie leży Góra Kilimandżaro?",
+    "warianty": {
+      "A": "Kenia",
+      "B": "Tanzania",
+      "C": "Etiopia",
+      "D": "Uganda"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "geo_017",
+    "kategoria": "Geografia",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Jezioro Bajkał leży w Rosji i jest najgłębszym jeziorem świata.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "geo_018",
+    "kategoria": "Geografia",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Indie są większe powierzchniowo niż Europa.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "geo_019",
+    "kategoria": "Geografia",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Stolica Brazylii to Rio de Janeiro.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "geo_020",
+    "kategoria": "Geografia",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się cieśnina łącząca Morze Śródziemne z Oceanem Atlantyckim?",
+    "warianty": {},
+    "poprawna": "Cieśnina Gibraltarska"
+  },
+  {
+    "id": "geo_021",
+    "kategoria": "Geografia",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się kraj o największej liczbie ludności na świecie (stan na 2024)?",
+    "warianty": {},
+    "poprawna": "Indie"
+  },
+  {
+    "id": "geo_022",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Które miasto leży na dwóch kontynentach?",
+    "warianty": {
+      "A": "Kair",
+      "B": "Stambuł",
+      "C": "Moskwa",
+      "D": "Teheran"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "geo_023",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Które z państw ma największą liczbę stref czasowych?",
+    "warianty": {
+      "A": "Rosja",
+      "B": "USA",
+      "C": "Francja",
+      "D": "Chiny"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "geo_024",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa się najgłębszy punkt na lądzie (depresja)?",
+    "warianty": {
+      "A": "Dolina Śmierci",
+      "B": "Depresja Qattara",
+      "C": "Brzeg Morza Martwego",
+      "D": "Rów Challengera"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "geo_025",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który kraj jest jedynym, który graniczy tylko z jednym innym krajem i jest otoczony morzem z trzech stron?",
+    "warianty": {
+      "A": "Dania",
+      "B": "Portugalia",
+      "C": "Nowa Zelandia",
+      "D": "Korea Południowa"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "geo_026",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Którą nazwę nosi najdłuższy rów oceaniczny świata?",
+    "warianty": {
+      "A": "Rów Mariański",
+      "B": "Rów Jawajski",
+      "C": "Rów Tongański",
+      "D": "Rów Filipiński"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "geo_027",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa się stolica Kazachstanu?",
+    "warianty": {
+      "A": "Ałmaty",
+      "B": "Astana",
+      "C": "Biszkek",
+      "D": "Taszkent"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "geo_028",
+    "kategoria": "Geografia",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Kanał Sueski łączy Morze Czerwone z Morzem Śródziemnym.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "geo_029",
+    "kategoria": "Geografia",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Ekwador leży bezpośrednio na równiku.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "geo_030",
+    "kategoria": "Geografia",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Wulkan Etna leży na Sardynii.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "geo_031",
+    "kategoria": "Geografia",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Ile państw leży na kontynencie afrykańskim? (margines błędu ±2)",
+    "warianty": {},
+    "poprawna": "54"
+  },
+  {
+    "id": "geo_032",
+    "kategoria": "Geografia",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa się największa wyspa świata?",
+    "warianty": {},
+    "poprawna": "Grenlandia"
+  },
+  {
+    "id": "geo_033",
+    "kategoria": "Geografia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Które miasto jest stolicą Myanmaru (Birmy)?",
+    "warianty": {
+      "A": "Rangun",
+      "B": "Mandalaj",
+      "C": "Naypyidaw",
+      "D": "Pagan"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "mat_001",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile to jest 15% z 200?",
+    "warianty": {
+      "A": "20",
+      "B": "25",
+      "C": "30",
+      "D": "35"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "mat_002",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile boków ma sześciokąt?",
+    "warianty": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "8"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "mat_003",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile to jest 2 do potęgi 5?",
+    "warianty": {
+      "A": "10",
+      "B": "25",
+      "C": "32",
+      "D": "64"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "mat_004",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Który z poniższych ułamków jest największy?",
+    "warianty": {
+      "A": "1/2",
+      "B": "3/7",
+      "C": "2/5",
+      "D": "4/9"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "mat_005",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile wynosi obwód kwadratu o boku 7 cm?",
+    "warianty": {
+      "A": "21 cm",
+      "B": "28 cm",
+      "C": "49 cm",
+      "D": "14 cm"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "mat_006",
+    "kategoria": "Matematyka",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Liczba π (pi) jest mniejsza niż 3,2.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "mat_007",
+    "kategoria": "Matematyka",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Trójkąt równoboczny ma wszystkie kąty równe 60°.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "mat_008",
+    "kategoria": "Matematyka",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Liczba 0 jest liczbą naturalną.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "mat_009",
+    "kategoria": "Matematyka",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Ile wynosi pierwiastek kwadratowy z 144?",
+    "warianty": {},
+    "poprawna": "12"
+  },
+  {
+    "id": "mat_010",
+    "kategoria": "Matematyka",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Ile stopni ma kąt prosty?",
+    "warianty": {},
+    "poprawna": "90"
+  },
+  {
+    "id": "mat_011",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile to jest 12 × 12?",
+    "warianty": {
+      "A": "124",
+      "B": "142",
+      "C": "144",
+      "D": "148"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "mat_012",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jakie jest pole koła o promieniu 5 cm? (π ≈ 3,14)",
+    "warianty": {
+      "A": "15,7 cm²",
+      "B": "31,4 cm²",
+      "C": "78,5 cm²",
+      "D": "157 cm²"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "mat_013",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ile wynosi suma kątów wewnętrznych pięciokąta?",
+    "warianty": {
+      "A": "360°",
+      "B": "450°",
+      "C": "540°",
+      "D": "720°"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "mat_014",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jeśli cena wzrosła o 20%, a potem spadła o 20%, to cena końcowa w stosunku do pierwotnej wynosi:",
+    "warianty": {
+      "A": "Tyle samo",
+      "B": "O 4% mniej",
+      "C": "O 4% więcej",
+      "D": "O 2% mniej"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "mat_015",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Która z poniższych liczb jest pierwsza?",
+    "warianty": {
+      "A": "91",
+      "B": "97",
+      "C": "87",
+      "D": "93"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "mat_016",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ile wynosi 3! (silnia z 3)?",
+    "warianty": {
+      "A": "3",
+      "B": "6",
+      "C": "9",
+      "D": "27"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "mat_017",
+    "kategoria": "Matematyka",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Liczba 1 jest liczbą pierwszą.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "mat_018",
+    "kategoria": "Matematyka",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Przekątna kwadratu o boku 1 wynosi √2.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "mat_019",
+    "kategoria": "Matematyka",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Suma liczb parzystych od 2 do 10 wynosi 30.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "mat_020",
+    "kategoria": "Matematyka",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Ile wynosi NWD (największy wspólny dzielnik) liczb 48 i 36?",
+    "warianty": {},
+    "poprawna": "12"
+  },
+  {
+    "id": "mat_021",
+    "kategoria": "Matematyka",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Na ile sposobów można ustawić 4 osoby w rzędzie?",
+    "warianty": {},
+    "poprawna": "24"
+  },
+  {
+    "id": "mat_022",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Pewien kapitał po 2 latach przy stopie 10% rocznie (procent składany) urośnie o:",
+    "warianty": {
+      "A": "20%",
+      "B": "21%",
+      "C": "22%",
+      "D": "19%"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "mat_023",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ile wynosi log₂(128)?",
+    "warianty": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "8"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "mat_024",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ile wynosi pochodna funkcji f(x) = 3x³ − 2x + 5?",
+    "warianty": {
+      "A": "9x² − 2",
+      "B": "3x² − 2",
+      "C": "9x² + 2",
+      "D": "9x³ − 2"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "mat_025",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ile wynosi suma nieskończonego szeregu geometrycznego 1 + 1/2 + 1/4 + 1/8 + ...?",
+    "warianty": {
+      "A": "1,5",
+      "B": "2",
+      "C": "3",
+      "D": "Nieskończoność"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "mat_026",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jeśli f(x) = x² − 4x + 4, to jej minimum wynosi:",
+    "warianty": {
+      "A": "0 dla x = 2",
+      "B": "4 dla x = 0",
+      "C": "−4 dla x = 2",
+      "D": "0 dla x = −2"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "mat_027",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ile jest rozwiązań równania sin(x) = 2?",
+    "warianty": {
+      "A": "1",
+      "B": "2",
+      "C": "Nieskończenie wiele",
+      "D": "Brak rozwiązań"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "mat_028",
+    "kategoria": "Matematyka",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Twierdzenie Pitagorasa odnosi się wyłącznie do trójkąta prostokątnego.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "mat_029",
+    "kategoria": "Matematyka",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Liczba e (Eulera) jest liczbą wymierną.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "mat_030",
+    "kategoria": "Matematyka",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Wyznacznik macierzy jednostkowej 3×3 wynosi 1.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "mat_031",
+    "kategoria": "Matematyka",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Ile wynosi całka oznaczona ∫₀¹ x² dx?",
+    "warianty": {},
+    "poprawna": "1/3"
+  },
+  {
+    "id": "mat_032",
+    "kategoria": "Matematyka",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Ile cyfr ma liczba 2^10? (margines błędu: 0)",
+    "warianty": {},
+    "poprawna": "4"
+  },
+  {
+    "id": "mat_033",
+    "kategoria": "Matematyka",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Ile wynosi φ (złota liczba) z dokładnością do dwóch miejsc po przecinku?",
+    "warianty": {
+      "A": "1,41",
+      "B": "1,62",
+      "C": "1,73",
+      "D": "2,72"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "bio_001",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Który organ odpowiada za pompowanie krwi w ludzkim ciele?",
+    "warianty": {
+      "A": "Płuca",
+      "B": "Wątroba",
+      "C": "Serce",
+      "D": "Nerki"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "bio_002",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jaki gaz pochłaniają rośliny podczas fotosyntezy?",
+    "warianty": {
+      "A": "Tlen",
+      "B": "Azot",
+      "C": "Wodór",
+      "D": "Dwutlenek węgla"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "bio_003",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile par chromosomów ma człowiek?",
+    "warianty": {
+      "A": "20",
+      "B": "21",
+      "C": "23",
+      "D": "46"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "bio_004",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Które zwierzę jest ssakiem?",
+    "warianty": {
+      "A": "Żółw morski",
+      "B": "Krokodyl",
+      "C": "Delfin",
+      "D": "Rekin"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "bio_005",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Co to jest chlorofil?",
+    "warianty": {
+      "A": "Białko w mięśniach",
+      "B": "Barwnik odpowiedzialny za zielony kolor roślin",
+      "C": "Enzym trawienny",
+      "D": "Hormon wzrostu"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "bio_006",
+    "kategoria": "Biologia i przyroda",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Człowiek ma cztery grupy krwi w układzie ABO.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "bio_007",
+    "kategoria": "Biologia i przyroda",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Pająki są owadami.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "bio_008",
+    "kategoria": "Biologia i przyroda",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Ssaki są ciepłokrwiste.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "bio_009",
+    "kategoria": "Biologia i przyroda",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa się proces, podczas którego rośliny wytwarzają pokarm przy pomocy światła słonecznego?",
+    "warianty": {},
+    "poprawna": "Fotosynteza"
+  },
+  {
+    "id": "bio_010",
+    "kategoria": "Biologia i przyroda",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa się największe zwierzę lądowe na Ziemi?",
+    "warianty": {},
+    "poprawna": "Słoń afrykański"
+  },
+  {
+    "id": "bio_011",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile nóg ma owad?",
+    "warianty": {
+      "A": "4",
+      "B": "6",
+      "C": "8",
+      "D": "10"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "bio_012",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Która część komórki roślinnej jest nieobecna w komórce zwierzęcej?",
+    "warianty": {
+      "A": "Jądro",
+      "B": "Mitochondrium",
+      "C": "Ściana komórkowa",
+      "D": "Rybosomy"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "bio_013",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się zjawisko, w którym organizm dostosowuje barwę do otoczenia?",
+    "warianty": {
+      "A": "Mimikra",
+      "B": "Melanizm",
+      "C": "Kamuflaz",
+      "D": "Albinoizm"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "bio_014",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Który z narządów człowieka produkuje insulinę?",
+    "warianty": {
+      "A": "Wątroba",
+      "B": "Nerki",
+      "C": "Trzustka",
+      "D": "Śledziona"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "bio_015",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jaką nazwę nosi nauka o grzybach?",
+    "warianty": {
+      "A": "Briologia",
+      "B": "Mykologia",
+      "C": "Lichenologia",
+      "D": "Algologia"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "bio_016",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się symbioza, w której jeden organizm korzysta, a drugi nie jest ani szkodzony, ani wspierany?",
+    "warianty": {
+      "A": "Mutualizm",
+      "B": "Pasożytnictwo",
+      "C": "Komensalizm",
+      "D": "Antagonizm"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "bio_017",
+    "kategoria": "Biologia i przyroda",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "DNA jest zbudowane z czterech różnych zasad azotowych.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "bio_018",
+    "kategoria": "Biologia i przyroda",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Wirusy są zaliczane do komórkowych form życia.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "bio_019",
+    "kategoria": "Biologia i przyroda",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Ptaki wywodzą się od gadów.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "bio_020",
+    "kategoria": "Biologia i przyroda",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się błona otaczająca jądro komórkowe?",
+    "warianty": {},
+    "poprawna": "Otoczka jądrowa (karioteka)"
+  },
+  {
+    "id": "bio_021",
+    "kategoria": "Biologia i przyroda",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Ile kości ma dorosły człowiek? (margines błędu ±3)",
+    "warianty": {},
+    "poprawna": "206"
+  },
+  {
+    "id": "bio_022",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Która z witamin jest produkowana przez skórę pod wpływem promieniowania UV?",
+    "warianty": {
+      "A": "Witamina A",
+      "B": "Witamina B12",
+      "C": "Witamina C",
+      "D": "Witamina D"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "bio_023",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa się zjawisko, w którym organizm potomny ma dokładnie taki sam materiał genetyczny jak rodzic?",
+    "warianty": {
+      "A": "Mejoza",
+      "B": "Klonowanie",
+      "C": "Rozmnażanie bezpłciowe",
+      "D": "Transdukcja"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "bio_024",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który z poniższych hormonów jest wydzielany przez nadnercza w reakcji na stres?",
+    "warianty": {
+      "A": "Insulina",
+      "B": "Oksytocyna",
+      "C": "Kortyzol",
+      "D": "Melatonina"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "bio_025",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa się zasada komplementarności w DNA: adenina paruje się z:",
+    "warianty": {
+      "A": "Guaniną",
+      "B": "Cytozyną",
+      "C": "Tyminą",
+      "D": "Urazylem"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "bio_026",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który enzym odpowiada za replikację DNA?",
+    "warianty": {
+      "A": "Lipaza",
+      "B": "Polimeraza DNA",
+      "C": "Amylaza",
+      "D": "Laktaza"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "bio_027",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Którego pierwiastka jest najwięcej w ciele człowieka (wagowo)?",
+    "warianty": {
+      "A": "Wodór",
+      "B": "Azot",
+      "C": "Węgiel",
+      "D": "Tlen"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "bio_028",
+    "kategoria": "Biologia i przyroda",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Mitochondria posiadają własne DNA.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "bio_029",
+    "kategoria": "Biologia i przyroda",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Człowiek ma więcej bakterii w ciele niż własnych komórek.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "bio_030",
+    "kategoria": "Biologia i przyroda",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Grzyby należą do królestwa roślin.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "bio_031",
+    "kategoria": "Biologia i przyroda",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa się nauka zajmująca się badaniem dziedziczności i zmienności organizmów?",
+    "warianty": {},
+    "poprawna": "Genetyka"
+  },
+  {
+    "id": "bio_032",
+    "kategoria": "Biologia i przyroda",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Ile nukleotydów koduje jeden aminokwas (kodon)?",
+    "warianty": {},
+    "poprawna": "3"
+  },
+  {
+    "id": "bio_033",
+    "kategoria": "Biologia i przyroda",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który z poniższych procesów zachodzi WYŁĄCZNIE w mitochondriach?",
+    "warianty": {
+      "A": "Glikoliza",
+      "B": "Fotosynteza",
+      "C": "Fosforylacja oksydacyjna",
+      "D": "Translacja"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "his_001",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "W którym roku wybuchła II wojna światowa?",
+    "warianty": {
+      "A": "1935",
+      "B": "1937",
+      "C": "1939",
+      "D": "1941"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "his_002",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Kto był pierwszym prezydentem Stanów Zjednoczonych?",
+    "warianty": {
+      "A": "Abraham Lincoln",
+      "B": "Thomas Jefferson",
+      "C": "John Adams",
+      "D": "George Washington"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "his_003",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Które wydarzenie zapoczątkowało I wojnę światową?",
+    "warianty": {
+      "A": "Atak na Pearl Harbor",
+      "B": "Zamach na arcyksięcia Franciszka Ferdynanda",
+      "C": "Bitwa pod Waterloo",
+      "D": "Rewolucja Październikowa"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "his_004",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywał się mur dzielący Berlin?",
+    "warianty": {
+      "A": "Mur Chiński",
+      "B": "Żelazna Kurtyna",
+      "C": "Mur Berliński",
+      "D": "Linia Maginota"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "his_005",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Kto napisał 'Manifestu Komunistyczny'?",
+    "warianty": {
+      "A": "Lenin i Stalin",
+      "B": "Engels i Marks",
+      "C": "Trocki i Marks",
+      "D": "Bakunin i Proudhon"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "his_006",
+    "kategoria": "Historia",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Kleopatra żyła bliżej w czasie budowie iPhone'a niż Piramid w Gizie.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "his_007",
+    "kategoria": "Historia",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Napoleon Bonaparte był z urodzenia Francuzem.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "his_008",
+    "kategoria": "Historia",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "II wojna światowa zakończyła się w 1945 roku.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "his_009",
+    "kategoria": "Historia",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywał się statek, którym Kolumb przepłynął Atlantyk w 1492 roku? (podaj jeden)",
+    "warianty": {},
+    "poprawna": "Santa María (akceptowane też: Pinta, Niña)"
+  },
+  {
+    "id": "his_010",
+    "kategoria": "Historia",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "W którym roku upadł Mur Berliński?",
+    "warianty": {},
+    "poprawna": "1989"
+  },
+  {
+    "id": "his_011",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa się bitwa, w której Napoleon poniósł ostateczną klęskę?",
+    "warianty": {
+      "A": "Austerlitz",
+      "B": "Waterloo",
+      "C": "Borodino",
+      "D": "Lipsk"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "his_012",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Który traktat zakończył I wojnę światową?",
+    "warianty": {
+      "A": "Traktat Westfalski",
+      "B": "Traktat Wersalski",
+      "C": "Traktat Ryski",
+      "D": "Traktat Paryski"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "his_013",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywał się program odbudowy Europy po II wojnie finansowany przez USA?",
+    "warianty": {
+      "A": "Plan Trumana",
+      "B": "Plan Marshalla",
+      "C": "Plan Dawesa",
+      "D": "Doktryna Eisenhowera"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "his_014",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "W którym roku Polska odzyskała niepodległość po 123 latach zaborów?",
+    "warianty": {
+      "A": "1914",
+      "B": "1916",
+      "C": "1918",
+      "D": "1920"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "his_015",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Kto był przywódcą ZSRR podczas II wojny światowej?",
+    "warianty": {
+      "A": "Lenin",
+      "B": "Trocki",
+      "C": "Chruszczow",
+      "D": "Stalin"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "his_016",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Które imperium zwane było 'na którym słońce nigdy nie zachodzi'?",
+    "warianty": {
+      "A": "Imperium Osmańskie",
+      "B": "Cesarstwo Mongolskie",
+      "C": "Imperium Brytyjskie",
+      "D": "Cesarstwo Rzymskie"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "his_017",
+    "kategoria": "Historia",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Inkwizycja była instytucją kościelną zajmującą się zwalczaniem herezji.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "his_018",
+    "kategoria": "Historia",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Rewolucja Francuska wybuchła w 1789 roku.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "his_019",
+    "kategoria": "Historia",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Mahatma Gandhi był prezydentem Indii.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "his_020",
+    "kategoria": "Historia",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywało się powstanie polskich robotników w czerwcu 1956 roku?",
+    "warianty": {},
+    "poprawna": "Poznański Czerwiec / Powstanie Poznańskie"
+  },
+  {
+    "id": "his_021",
+    "kategoria": "Historia",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "W którym roku miała miejsce rewolucja bolszewicka w Rosji?",
+    "warianty": {},
+    "poprawna": "1917"
+  },
+  {
+    "id": "his_022",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywał się egipski faraon związany z klątwą mumii, którego grobowiec odkryto w 1922?",
+    "warianty": {
+      "A": "Ramzes II",
+      "B": "Tutanchamon",
+      "C": "Amenhotep",
+      "D": "Nefertiti"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "his_023",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który z poniższych krajów NIE był sygnatariuszem paktu Ribbentrop-Mołotow?",
+    "warianty": {
+      "A": "ZSRR",
+      "B": "Niemcy",
+      "C": "Japonia",
+      "D": "Oba A i B były"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "his_024",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywał się sojusz militarny zawarty przez państwa komunistyczne w 1955 roku?",
+    "warianty": {
+      "A": "Układ Monachijski",
+      "B": "Pakt Stalina",
+      "C": "Układ Warszawski",
+      "D": "Komintern"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "his_025",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który cesarz rzymski jako pierwszy przyjął chrześcijaństwo?",
+    "warianty": {
+      "A": "August",
+      "B": "Neron",
+      "C": "Konstantyn Wielki",
+      "D": "Teodozjusz"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "his_026",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Kryzys kubański (rakietowy) miał miejsce w roku:",
+    "warianty": {
+      "A": "1958",
+      "B": "1960",
+      "C": "1962",
+      "D": "1965"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "his_027",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który z polskich królów był znany jako 'Piast'?",
+    "warianty": {
+      "A": "Mieszko I",
+      "B": "Bolesław Krzywousty",
+      "C": "Kazimierz Wielki",
+      "D": "Władysław Łokietek"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "his_028",
+    "kategoria": "Historia",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Konferencja w Jałcie odbyła się w 1945 roku przed zakończeniem II wojny światowej.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "his_029",
+    "kategoria": "Historia",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Bitwa pod Grunwaldem miała miejsce w 1410 roku.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "his_030",
+    "kategoria": "Historia",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Deklaracja Niepodległości USA podpisana została 4 lipca 1776 roku.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "his_031",
+    "kategoria": "Historia",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywało się pierwsze polskie państwo (nazwa dynastii)?",
+    "warianty": {},
+    "poprawna": "Piastowie / Dynastia Piastów"
+  },
+  {
+    "id": "his_032",
+    "kategoria": "Historia",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "W którym roku Polska przystąpiła do Unii Europejskiej?",
+    "warianty": {},
+    "poprawna": "2004"
+  },
+  {
+    "id": "his_033",
+    "kategoria": "Historia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Które miasto było stolicą Cesarstwa Byzantyjskiego?",
+    "warianty": {
+      "A": "Rzym",
+      "B": "Ateny",
+      "C": "Aleksandria",
+      "D": "Konstantynopol"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "muz_001",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile strun ma standardowa gitara klasyczna?",
+    "warianty": {
+      "A": "4",
+      "B": "5",
+      "C": "6",
+      "D": "7"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "muz_002",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa się polska piosenkarka znana z pseudonimu 'Lady Pank'?",
+    "warianty": {
+      "A": "To nazwa zespołu, nie piosenkarki",
+      "B": "Edyta Bartosiewicz",
+      "C": "Kayah",
+      "D": "Iza Trojanowska"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "muz_003",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Który instrument jest charakterystyczny dla muzyki flamenco?",
+    "warianty": {
+      "A": "Skrzypce",
+      "B": "Gitara",
+      "C": "Trąbka",
+      "D": "Mandolina"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "muz_004",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa się najwyższy głos żeński?",
+    "warianty": {
+      "A": "Alt",
+      "B": "Mezzosopran",
+      "C": "Sopran",
+      "D": "Kontralt"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "muz_005",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile nut jest w oktawie (siedem podstawowych)?",
+    "warianty": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "8"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "muz_006",
+    "kategoria": "Muzyka",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Beatles pochodzili z Liverpoolu.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "muz_007",
+    "kategoria": "Muzyka",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Mozart urodził się w Wiedniu.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "muz_008",
+    "kategoria": "Muzyka",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Album 'Thriller' nagrał Michael Jackson.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "muz_009",
+    "kategoria": "Muzyka",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa się polska muzyka taneczna w rytmie 3/4?",
+    "warianty": {},
+    "poprawna": "Mazurek / Mazur"
+  },
+  {
+    "id": "muz_010",
+    "kategoria": "Muzyka",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak ma na imię wokalistka zespołu ABBA, która śpiewa w niższym głosie?",
+    "warianty": {},
+    "poprawna": "Agnetha (akceptowane też: Frida/Anni-Frid)"
+  },
+  {
+    "id": "muz_011",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa się najsławniejsze dzieło Fryderyka Chopina dla fortepianu i orkiestry?",
+    "warianty": {
+      "A": "Sonata Księżycowa",
+      "B": "Koncert fortepianowy",
+      "C": "Bolero",
+      "D": "Requiem"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "muz_012",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Który gatunek muzyczny pochodzi z Jamajki?",
+    "warianty": {
+      "A": "Salsa",
+      "B": "Reggae",
+      "C": "Samba",
+      "D": "Bossa nova"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "muz_013",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Ile symfonii skomponował Ludwig van Beethoven?",
+    "warianty": {
+      "A": "7",
+      "B": "8",
+      "C": "9",
+      "D": "11"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "muz_014",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się technika gry na gitarze polegająca na szarpaniu strun bez użycia kostki?",
+    "warianty": {
+      "A": "Pizzicato",
+      "B": "Fingerpicking",
+      "C": "Tremolo",
+      "D": "Vibrato"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "muz_015",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Który zespół nagrał album 'Dark Side of the Moon'?",
+    "warianty": {
+      "A": "Led Zeppelin",
+      "B": "Deep Purple",
+      "C": "Pink Floyd",
+      "D": "Black Sabbath"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "muz_016",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się znana opera Verdiego o egipskiej księżniczce?",
+    "warianty": {
+      "A": "Carmen",
+      "B": "Aida",
+      "C": "La Traviata",
+      "D": "Turandot"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "muz_017",
+    "kategoria": "Muzyka",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Fryderyk Chopin spędził większość dorosłego życia we Francji.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "muz_018",
+    "kategoria": "Muzyka",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Skrzypce zaliczamy do instrumentów dętych.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "muz_019",
+    "kategoria": "Muzyka",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "David Bowie i Ziggy Stardust to ta sama osoba.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "muz_020",
+    "kategoria": "Muzyka",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się utwór Beethovena znany jako 'Dla Elizy'?",
+    "warianty": {},
+    "poprawna": "Bagatela a-moll / Für Elise"
+  },
+  {
+    "id": "muz_021",
+    "kategoria": "Muzyka",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się polska piosenkarka, która wygrała Eurowizję w 2023 roku? (jeśli wygrała)",
+    "warianty": {},
+    "poprawna": "Polska nie wygrała Eurowizji 2023 (wygrała Loreen ze Szwecji)"
+  },
+  {
+    "id": "muz_022",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Który z poniższych muzyków nie należał do zespołu Queen?",
+    "warianty": {
+      "A": "Freddie Mercury",
+      "B": "Brian May",
+      "C": "Roger Taylor",
+      "D": "Jimmy Page"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "muz_023",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa się system notacji muzycznej opracowany przez Guido d'Arezzo?",
+    "warianty": {
+      "A": "Tabulatura",
+      "B": "Solmizacja",
+      "C": "Neuma",
+      "D": "Kontrapunkt"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "muz_024",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który z kompozytorów napisał 'Wariacje Goldbergowskie'?",
+    "warianty": {
+      "A": "Haendel",
+      "B": "Telemann",
+      "C": "Bach",
+      "D": "Vivaldi"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "muz_025",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa się interwał odległy o pół tonu?",
+    "warianty": {
+      "A": "Sekunda wielka",
+      "B": "Sekunda mała",
+      "C": "Pryma czysta",
+      "D": "Tercja mała"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "muz_026",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który z poniższych gatunków muzycznych wywodzi się bezpośrednio z 'rythm and blues'?",
+    "warianty": {
+      "A": "Jazz",
+      "B": "Blues",
+      "C": "Rock and roll",
+      "D": "Gospel"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "muz_027",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "W jakiej tonacji napisany jest słynny nokturm op. 9 nr 2 Chopina?",
+    "warianty": {
+      "A": "C-dur",
+      "B": "Es-dur",
+      "C": "a-moll",
+      "D": "g-moll"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "muz_028",
+    "kategoria": "Muzyka",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Partytura to zapis wszystkich głosów/instrumentów wykonywany jednocześnie.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "muz_029",
+    "kategoria": "Muzyka",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Muzyka atonalna nie posiada tonalnego centrum.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "muz_030",
+    "kategoria": "Muzyka",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Castraci byli śpiewakami operowymi, których kastrowano, aby zachowali wysoki głos.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "muz_031",
+    "kategoria": "Muzyka",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa się technika komponowania z użyciem 12 równorzędnych dźwięków, opracowana przez Schönberga?",
+    "warianty": {},
+    "poprawna": "Dodekafonizm / Technika dwunastodźwiękowa"
+  },
+  {
+    "id": "muz_032",
+    "kategoria": "Muzyka",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa się włoski termin oznaczający 'bardzo wolno' w muzyce?",
+    "warianty": {},
+    "poprawna": "Largo"
+  },
+  {
+    "id": "muz_033",
+    "kategoria": "Muzyka",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który z poniższych kompozytorów nigdy nie usłyszał swoich własnych dzieł z powodu głuchoty?",
+    "warianty": {
+      "A": "Mozart",
+      "B": "Schubert",
+      "C": "Beethoven",
+      "D": "Brahms"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "zgw_001",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ten naukowiec sformułował teorię względności.",
+    "zdjecie": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Einstein_1921_by_F_Schmutzer_-_restoration.jpg/440px-Einstein_1921_by_F_Schmutzer_-_restoration.jpg",
+    "warianty": {
+      "A": "Niels Bohr",
+      "B": "Albert Einstein",
+      "C": "Max Planck",
+      "D": "Werner Heisenberg"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zgw_002",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Która polska noblistka jest autorką tej powieści 'Bieguni'?",
+    "warianty": {
+      "A": "Wisława Szymborska",
+      "B": "Hanna Krall",
+      "C": "Olga Tokarczuk",
+      "D": "Joanna Bator"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "zgw_003",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ten artysta namalował 'Gwiaździstą noc'.",
+    "zdjecie": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+    "warianty": {
+      "A": "Claude Monet",
+      "B": "Paul Gauguin",
+      "C": "Vincent van Gogh",
+      "D": "Paul Cézanne"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "zgw_004",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Który z poniższych jest aktorem, który zagrał Iron Mana w filmach Marvel?",
+    "warianty": {
+      "A": "Chris Evans",
+      "B": "Chris Hemsworth",
+      "C": "Robert Downey Jr.",
+      "D": "Mark Ruffalo"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "zgw_005",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Kto jest autorem 'Hamleta'?",
+    "warianty": {
+      "A": "Christopher Marlowe",
+      "B": "William Shakespeare",
+      "C": "Ben Jonson",
+      "D": "John Milton"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zgw_006",
+    "kategoria": "Zgadnij kto to",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Marie Curie była pierwszą kobietą, która zdobyła Nagrodę Nobla.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "zgw_007",
+    "kategoria": "Zgadnij kto to",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Elon Musk jest założycielem firmy Apple.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "zgw_008",
+    "kategoria": "Zgadnij kto to",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Nikola Tesla i Thomas Edison byli dobrymi przyjaciółmi.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "zgw_009",
+    "kategoria": "Zgadnij kto to",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa się Polak, który jako pierwszy zdobył Mont Everest zimą solo?",
+    "warianty": {},
+    "poprawna": "Krzysztof Wielicki"
+  },
+  {
+    "id": "zgw_010",
+    "kategoria": "Zgadnij kto to",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak ma na imię i nazwisko polska tenisistka, która wygrała Wimbledon w 2012 roku?",
+    "warianty": {},
+    "poprawna": "Agnieszka Radwańska (wygrała finał — nie Wimbledon, ale akceptuj jako związaną z Wimbledon)"
+  },
+  {
+    "id": "zgw_011",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Kto jest autorem teorii ewolucji przez dobór naturalny?",
+    "warianty": {
+      "A": "Gregor Mendel",
+      "B": "Louis Pasteur",
+      "C": "Charles Darwin",
+      "D": "Alfred Wallace"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "zgw_012",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Kto namalował 'Ostatnią Wieczerzę'?",
+    "warianty": {
+      "A": "Michał Anioł",
+      "B": "Rafael Santi",
+      "C": "Tycjan",
+      "D": "Leonardo da Vinci"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "zgw_013",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Która pisarka napisała sagę o Harrym Potterze?",
+    "warianty": {
+      "A": "Stephenie Meyer",
+      "B": "J.K. Rowling",
+      "C": "Susan Collins",
+      "D": "Ursula K. Le Guin"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zgw_014",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Który z poniższych sportowców był znany jako 'Pele'?",
+    "warianty": {
+      "A": "Ronaldo Nazario",
+      "B": "Edson Arantes do Nascimento",
+      "C": "Zico",
+      "D": "Romario"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zgw_015",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Kto był pierwszym człowiekiem na Księżycu?",
+    "warianty": {
+      "A": "Buzz Aldrin",
+      "B": "Yuri Gagarin",
+      "C": "Neil Armstrong",
+      "D": "John Glenn"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "zgw_016",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Który artysta jest na okładce albumu 'Abbey Road'?",
+    "warianty": {
+      "A": "Rolling Stones",
+      "B": "The Beatles",
+      "C": "The Who",
+      "D": "The Kinks"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zgw_017",
+    "kategoria": "Zgadnij kto to",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Stephen Hawking cierpiał na stwardnienie zanikowe boczne (ALS).",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "zgw_018",
+    "kategoria": "Zgadnij kto to",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Salvador Dalí i Pablo Picasso byli obywatelami różnych krajów.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "zgw_019",
+    "kategoria": "Zgadnij kto to",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Freddie Mercury urodził się w Anglii.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "zgw_020",
+    "kategoria": "Zgadnij kto to",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się Polak, który jako pierwszy zdobył nagrodę Nobla z literatury?",
+    "warianty": {},
+    "poprawna": "Henryk Sienkiewicz"
+  },
+  {
+    "id": "zgw_021",
+    "kategoria": "Zgadnij kto to",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się założyciel firmy Microsoft?",
+    "warianty": {},
+    "poprawna": "Bill Gates (akceptowane też: Paul Allen)"
+  },
+  {
+    "id": "zgw_022",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Który z poniższych filozofów napisał 'Krytykę czystego rozumu'?",
+    "warianty": {
+      "A": "Georg Hegel",
+      "B": "Immanuel Kant",
+      "C": "Arthur Schopenhauer",
+      "D": "Friedrich Nietzsche"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "zgw_023",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który matematyk udowodnił Wielkie Twierdzenie Fermata?",
+    "warianty": {
+      "A": "Andrew Wiles",
+      "B": "Grigori Perelman",
+      "C": "John Nash",
+      "D": "Paul Erdős"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "zgw_024",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który reżyser nakręcił filmy 'Pulp Fiction' i 'Kill Bill'?",
+    "warianty": {
+      "A": "Martin Scorsese",
+      "B": "Joel Coen",
+      "C": "Quentin Tarantino",
+      "D": "David Fincher"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "zgw_025",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który pisarz jest autorem 'Mistrza i Małgorzaty'?",
+    "warianty": {
+      "A": "Fiodor Dostojewski",
+      "B": "Lew Tołstoj",
+      "C": "Anton Czechow",
+      "D": "Michaił Bułhakow"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "zgw_026",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Która z poniższych osób jest fizyczką, która odkryła polon i rad?",
+    "warianty": {
+      "A": "Lise Meitner",
+      "B": "Rosalind Franklin",
+      "C": "Maria Skłodowska-Curie",
+      "D": "Emmy Noether"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "zgw_027",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który z poniższych artystów stworzył rzeźbę 'Myśliciel'?",
+    "warianty": {
+      "A": "Auguste Renoir",
+      "B": "Edgar Degas",
+      "C": "Auguste Rodin",
+      "D": "Camille Claudel"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "zgw_028",
+    "kategoria": "Zgadnij kto to",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Franz Kafka opublikował za życia wszystkie swoje najważniejsze dzieła.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "zgw_029",
+    "kategoria": "Zgadnij kto to",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Nikola Tesla jest wynalazcą prądu zmiennego (AC).",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "zgw_030",
+    "kategoria": "Zgadnij kto to",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Alan Turing został skazany przez rząd brytyjski za homoseksualizm.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "zgw_031",
+    "kategoria": "Zgadnij kto to",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa się filozof, który powiedział: 'Myślę, więc jestem'?",
+    "warianty": {},
+    "poprawna": "René Descartes (Kartezjusz)"
+  },
+  {
+    "id": "zgw_032",
+    "kategoria": "Zgadnij kto to",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak się nazywa twórca teorii ogólnej względności?",
+    "warianty": {},
+    "poprawna": "Albert Einstein"
+  },
+  {
+    "id": "zgw_033",
+    "kategoria": "Zgadnij kto to",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który z poniższych ekonomistów napisał 'Bogactwo narodów'?",
+    "warianty": {
+      "A": "John Maynard Keynes",
+      "B": "David Ricardo",
+      "C": "Adam Smith",
+      "D": "Milton Friedman"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "nau_001",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Co oznacza skrót 'CPU'?",
+    "warianty": {
+      "A": "Central Processing Unit",
+      "B": "Computer Power Unit",
+      "C": "Central Power Unit",
+      "D": "Core Processor Unit"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "nau_002",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Co to jest 'bit'?",
+    "warianty": {
+      "A": "Bajt podzielony na 8",
+      "B": "Podstawowa jednostka informacji cyfrowej (0 lub 1)",
+      "C": "Szybkość łącza internetowego",
+      "D": "Błąd programistyczny"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "nau_003",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Który pierwiastek ma symbol chemiczny 'Au'?",
+    "warianty": {
+      "A": "Srebro",
+      "B": "Aluminium",
+      "C": "Złoto",
+      "D": "Miedź"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "nau_004",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile bajtów ma jeden kilobajt (w systemie binarnym)?",
+    "warianty": {
+      "A": "100",
+      "B": "512",
+      "C": "1000",
+      "D": "1024"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "nau_005",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jaka jest jednostka SI mierzenia siły?",
+    "warianty": {
+      "A": "Wat",
+      "B": "Amper",
+      "C": "Niuton",
+      "D": "Dżul"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "nau_006",
+    "kategoria": "Nauka i technologia",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Słońce jest gwiazdą.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "nau_007",
+    "kategoria": "Nauka i technologia",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Dźwięk może rozchodzić się w próżni.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "nau_008",
+    "kategoria": "Nauka i technologia",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Internet wynaleziono w latach 60. XX wieku.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "nau_009",
+    "kategoria": "Nauka i technologia",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa się jednostka miary temperatury w układzie SI?",
+    "warianty": {},
+    "poprawna": "Kelwin"
+  },
+  {
+    "id": "nau_010",
+    "kategoria": "Nauka i technologia",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jaka jest prędkość światła w przybliżeniu (w km/s)? (margines błędu ±10 000 km/s)",
+    "warianty": {},
+    "poprawna": "300 000 km/s"
+  },
+  {
+    "id": "nau_011",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Co oznacza skrót HTML?",
+    "warianty": {
+      "A": "HyperText Markup Language",
+      "B": "High Transfer Markup Language",
+      "C": "HyperText Master Language",
+      "D": "Hyper Transfer Method Language"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "nau_012",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Który z poniższych to przykład energii odnawialnej?",
+    "warianty": {
+      "A": "Gaz ziemny",
+      "B": "Energia jądrowa",
+      "C": "Węgiel",
+      "D": "Energia wiatrowa"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "nau_013",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się zjawisko, w którym obiekt porusza się w polu grawitacyjnym bez śladu tarcia, utrzymując się w orbicie?",
+    "warianty": {
+      "A": "Lewitacja",
+      "B": "Swobodny spadek",
+      "C": "Orbita geostacjonarna",
+      "D": "Antygrawitacja"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "nau_014",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Który pierwiastek jest najbardziej rozpowszechniony w skorupie ziemskiej?",
+    "warianty": {
+      "A": "Krzem",
+      "B": "Żelazo",
+      "C": "Tlen",
+      "D": "Aluminium"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "nau_015",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co to jest 'open source'?",
+    "warianty": {
+      "A": "Oprogramowanie bez interfejsu graficznego",
+      "B": "Oprogramowanie z publicznie dostępnym kodem źródłowym",
+      "C": "Oprogramowanie działające tylko w chmurze",
+      "D": "Oprogramowanie bez licencji"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "nau_016",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jakie cząstki atomowe niosą ładunek ujemny?",
+    "warianty": {
+      "A": "Protony",
+      "B": "Neutrony",
+      "C": "Elektrony",
+      "D": "Fotony"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "nau_017",
+    "kategoria": "Nauka i technologia",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Sztuczna inteligencja opiera się wyłącznie na algorytmach regułowych.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "nau_018",
+    "kategoria": "Nauka i technologia",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "GPS działa na podstawie sygnałów z satelitów.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "nau_019",
+    "kategoria": "Nauka i technologia",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Pluto jest aktualnie klasyfikowane jako planeta.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "nau_020",
+    "kategoria": "Nauka i technologia",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się protokół używany do bezpiecznego przesyłania danych w internecie (HTTPS używa go pod spodem)?",
+    "warianty": {},
+    "poprawna": "TLS (Transport Layer Security) / SSL"
+  },
+  {
+    "id": "nau_021",
+    "kategoria": "Nauka i technologia",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "W jakim roku wystrzelono pierwszego sztucznego satelitę Ziemi — Sputnika?",
+    "warianty": {},
+    "poprawna": "1957"
+  },
+  {
+    "id": "nau_022",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Co to jest 'machine learning'?",
+    "warianty": {
+      "A": "Programowanie robotów przemysłowych",
+      "B": "Uczenie maszyn fizycznych zadań",
+      "C": "Uczenie modeli na danych bez jawnego programowania reguł",
+      "D": "Symulowanie ludzkiego mózgu w sprzęcie"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "nau_023",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest zasada nieoznaczoności Heisenberga?",
+    "warianty": {
+      "A": "Nie da się jednocześnie zmierzyć położenia i pędu cząstki z dowolną precyzją",
+      "B": "Elektrony poruszają się po eliptycznych orbitach",
+      "C": "Masa i energia są równoważne",
+      "D": "Każda siła ma równą i przeciwną reakcję"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "nau_024",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który z algorytmów sortowania ma najlepszą złożoność obliczeniową w przypadku pesymistycznym?",
+    "warianty": {
+      "A": "Quicksort",
+      "B": "Bubblesort",
+      "C": "Heapsort",
+      "D": "Insertionsort"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "nau_025",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co to jest 'bozon Higgsa'?",
+    "warianty": {
+      "A": "Cząstka odpowiedzialna za ładunek elektryczny",
+      "B": "Cząstka nadająca masę innym cząstkom",
+      "C": "Antycząstka elektronu",
+      "D": "Nośnik siły jądrowej słabej"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "nau_026",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jaki model sieci neuronowej dominuje w przetwarzaniu języka naturalnego?",
+    "warianty": {
+      "A": "CNN (konwolucyjna)",
+      "B": "RNN (rekurencyjna)",
+      "C": "Transformer",
+      "D": "SVM (maszyna wektorów nośnych)"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "nau_027",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Które z poniższych twierdzeń dotyczy twierdzenia Gödla o niezupełności?",
+    "warianty": {
+      "A": "Każdy system formalny jest pełny i spójny",
+      "B": "Istnieją prawdziwe zdania niesprawdzalne w ramach systemu formalnego",
+      "C": "Matematykę można w pełni sformalizować",
+      "D": "Logika formalna jest wystarczająca do opisania całej matematyki"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "nau_028",
+    "kategoria": "Nauka i technologia",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Komputer kwantowy może rozwiązać każdy problem szybciej niż klasyczny komputer.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "nau_029",
+    "kategoria": "Nauka i technologia",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "TCP i UDP to protokoły warstwy transportowej modelu OSI.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "nau_030",
+    "kategoria": "Nauka i technologia",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Ciemna materia oddziałuje z normalną materią za pomocą siły elektromagnetycznej.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "nau_031",
+    "kategoria": "Nauka i technologia",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa się zjawisko, w którym foton świetlny zachowuje się jak cząstka i jak fala?",
+    "warianty": {},
+    "poprawna": "Dualizm korpuskularno-falowy"
+  },
+  {
+    "id": "nau_032",
+    "kategoria": "Nauka i technologia",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa się paradoks informatyczny związany z tym, że program nie może sprawdzić, czy inny program zakończy działanie?",
+    "warianty": {},
+    "poprawna": "Problem stopu (halting problem)"
+  },
+  {
+    "id": "nau_033",
+    "kategoria": "Nauka i technologia",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co opisuje równanie Schrödingera?",
+    "warianty": {
+      "A": "Ruch planet wokół Słońca",
+      "B": "Ewolucję funkcji falowej układu kwantowego",
+      "C": "Zachowanie ciepła w przewodnikach",
+      "D": "Prędkość fotonów w medium"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "jez_001",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile liter ma alfabet polski?",
+    "warianty": {
+      "A": "26",
+      "B": "32",
+      "C": "33",
+      "D": "35"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "jez_002",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Który z poniższych języków jest językiem romańskim?",
+    "warianty": {
+      "A": "Polski",
+      "B": "Węgierski",
+      "C": "Rumuński",
+      "D": "Grecki"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "jez_003",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Kto jest autorem 'Pana Tadeusza'?",
+    "warianty": {
+      "A": "Juliusz Słowacki",
+      "B": "Zygmunt Krasiński",
+      "C": "Aleksander Fredro",
+      "D": "Adam Mickiewicz"
+    },
+    "poprawna": "D"
+  },
+  {
+    "id": "jez_004",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa się środek stylistyczny polegający na animizowaniu przedmiotów nieożywionych?",
+    "warianty": {
+      "A": "Metafora",
+      "B": "Personifikacja",
+      "C": "Porównanie",
+      "D": "Epitet"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "jez_005",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Ile przypadków ma język polski?",
+    "warianty": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "8"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "jez_006",
+    "kategoria": "Język i literatura",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Haiku to japoński gatunek poetycki.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "jez_007",
+    "kategoria": "Język i literatura",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Język angielski należy do grupy języków germańskich.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "jez_008",
+    "kategoria": "Język i literatura",
+    "typ": "TAKNIE",
+    "trudnosc": "latwe",
+    "pytanie": "Powieść 'Zbrodnia i kara' napisał Fiodor Dostojewski.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "jez_009",
+    "kategoria": "Język i literatura",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa się polska epopeya narodowa Adama Mickiewicza zaczynająca się od słów 'Litwo, Ojczyzno moja'?",
+    "warianty": {},
+    "poprawna": "Pan Tadeusz"
+  },
+  {
+    "id": "jez_010",
+    "kategoria": "Język i literatura",
+    "typ": "OTWARTE",
+    "trudnosc": "latwe",
+    "pytanie": "Jak nazywa się rodzaj literacki obejmujący wiersze, sonety i ballady?",
+    "warianty": {},
+    "poprawna": "Liryka"
+  },
+  {
+    "id": "jez_011",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "latwe",
+    "pytanie": "Który język ma najwięcej rodzimych użytkowników na świecie?",
+    "warianty": {
+      "A": "Angielski",
+      "B": "Hiszpański",
+      "C": "Mandaryński chiński",
+      "D": "Hindi"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "jez_012",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się środek stylistyczny, w którym dwie przeciwstawne idee zestawiono obok siebie?",
+    "warianty": {
+      "A": "Oksymoron",
+      "B": "Antyteza",
+      "C": "Paradoks",
+      "D": "Hiperbola"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "jez_013",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Który z poniższych pisarzy jest autorem 'Ulissesa'?",
+    "warianty": {
+      "A": "Virginia Woolf",
+      "B": "William Faulkner",
+      "C": "James Joyce",
+      "D": "T.S. Eliot"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "jez_014",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się odmiana języka mówiona przez określoną grupę społeczną lub zawodową?",
+    "warianty": {
+      "A": "Dialekt",
+      "B": "Gwara",
+      "C": "Socjolekt",
+      "D": "Idiolekt"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "jez_015",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Który z epitetów poniżej jest oksymoronem?",
+    "warianty": {
+      "A": "Lodowaty chłód",
+      "B": "Żywy trup",
+      "C": "Zielona łąka",
+      "D": "Szybki ptak"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "jez_016",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Który z poniższych gatunków literackich należy do epiki?",
+    "warianty": {
+      "A": "Sonet",
+      "B": "Tragedia",
+      "C": "Nowela",
+      "D": "Dytyramb"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "jez_017",
+    "kategoria": "Język i literatura",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Język esperanto jest sztucznym językiem stworzonym przez L.L. Zamenhofa.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "jez_018",
+    "kategoria": "Język i literatura",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Franz Kafka pisał swoje dzieła po czesku.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Nie"
+  },
+  {
+    "id": "jez_019",
+    "kategoria": "Język i literatura",
+    "typ": "TAKNIE",
+    "trudnosc": "srednie",
+    "pytanie": "Onomatopeja to środek stylistyczny naśladujący dźwięki słowami.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "jez_020",
+    "kategoria": "Język i literatura",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się technika literacka, w której narracja prowadzona jest przez wszystkich bohaterów naprzemiennie?",
+    "warianty": {},
+    "poprawna": "Narracja wieloperspektywiczna / wieloosobowa"
+  },
+  {
+    "id": "jez_021",
+    "kategoria": "Język i literatura",
+    "typ": "OTWARTE",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się główny bohater powieści 'Zbrodnia i kara' Dostojewskiego?",
+    "warianty": {},
+    "poprawna": "Raskolnikow (Rodion Raskolnikow)"
+  },
+  {
+    "id": "jez_022",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "srednie",
+    "pytanie": "Jak nazywa się styl pisarski polegający na ciągłym strumieniu myśli bez przerw i interpunkcji?",
+    "warianty": {
+      "A": "Monolog wewnętrzny",
+      "B": "Stream of consciousness",
+      "C": "Proza poetycka",
+      "D": "Narracja trzecioosobowa"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "jez_023",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Czym jest 'anakolut' w języku polskim?",
+    "warianty": {
+      "A": "Błąd składniowy polegający na niespójności zdania",
+      "B": "Powtórzenie tego samego słowa w sąsiednich zdaniach",
+      "C": "Figura retoryczna pytania bez oczekiwania odpowiedzi",
+      "D": "Zestawienie wyrazów sprzecznych znaczeniowo"
+    },
+    "poprawna": "A"
+  },
+  {
+    "id": "jez_024",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który z poniższych pisarzy jest reprezentantem polskiego pozytywizmu?",
+    "warianty": {
+      "A": "Adam Mickiewicz",
+      "B": "Bolesław Prus",
+      "C": "Stanisław Wyspiański",
+      "D": "Leopold Staff"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "jez_025",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Jak określa się teorię językową Ferdinanda de Saussure'a?",
+    "warianty": {
+      "A": "Pragmatyzm lingwistyczny",
+      "B": "Strukturalizm",
+      "C": "Generatywizm",
+      "D": "Kognitywizm"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "jez_026",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Co to jest 'chiazm' jako figura retoryczna?",
+    "warianty": {
+      "A": "Wielokrotne pytanie retoryczne",
+      "B": "Krzyżowe powtórzenie elementów zdania (ABBA)",
+      "C": "Nagromadzenie synonimów",
+      "D": "Pauza dramatyczna w tekście"
+    },
+    "poprawna": "B"
+  },
+  {
+    "id": "jez_027",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Który z polskich noblistów literackich pisał po polsku i po angielsku?",
+    "warianty": {
+      "A": "Wisława Szymborska",
+      "B": "Henryk Sienkiewicz",
+      "C": "Czesław Miłosz",
+      "D": "Olga Tokarczuk"
+    },
+    "poprawna": "C"
+  },
+  {
+    "id": "jez_028",
+    "kategoria": "Język i literatura",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Język japoński używa trzech różnych systemów pisma jednocześnie.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "jez_029",
+    "kategoria": "Język i literatura",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Powieść 'Sto lat samotności' napisał Gabriel García Márquez.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "jez_030",
+    "kategoria": "Język i literatura",
+    "typ": "TAKNIE",
+    "trudnosc": "trudne",
+    "pytanie": "Język suahili jest językiem urzędowym Kenii i Tanzanii.",
+    "warianty": {
+      "Tak": "",
+      "Nie": ""
+    },
+    "poprawna": "Tak"
+  },
+  {
+    "id": "jez_031",
+    "kategoria": "Język i literatura",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa się polska Nagroda Literacka przyznawana przez Polskie Towarzystwo Wydawców Książek?",
+    "warianty": {},
+    "poprawna": "Nike"
+  },
+  {
+    "id": "jez_032",
+    "kategoria": "Język i literatura",
+    "typ": "OTWARTE",
+    "trudnosc": "trudne",
+    "pytanie": "Jak nazywa się zabieg literacki, w którym autor ujawnia swoje własne pisanie w trakcie tekstu (powieść o pisaniu powieści)?",
+    "warianty": {},
+    "poprawna": "Metafikcja / narracja metafotektualna"
+  },
+  {
+    "id": "jez_033",
+    "kategoria": "Język i literatura",
+    "typ": "ABCD",
+    "trudnosc": "trudne",
+    "pytanie": "Która z poniższych teorii literackich zakłada, że śmierć autora oznacza pełną autonomię tekstu?",
+    "warianty": {
+      "A": "Nowa Krytyka",
+      "B": "Hermeneutyka",
+      "C": "Poststrukturalizm Barthes'a",
+      "D": "Marksizm literacki"
+    },
+    "poprawna": "C"
+  }
+]

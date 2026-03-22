@@ -1,0 +1,226 @@
+/* --- BRUTALIST ETP DESIGN DLA NAKŁADKI OBS (GRID-OVERLAY) --- */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap');
+
+body.transparent-bg {
+    background: transparent !important;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Space Grotesk', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.obs-grid-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    padding: 20px 40px;
+    justify-content: center;
+}
+
+/* Sekcja drużyny boczna */
+.team-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 250px;
+}
+
+.team-box {
+    background: rgba(10, 10, 10, 0.95);
+    border: 4px solid #fff;
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+    box-shadow: 12px 12px 0 #000;
+}
+
+.team-box.red { border-color: #ff3333; }
+.team-box.blue { border-color: #3388ff; }
+
+.team-header {
+    font-size: 24px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.team-score {
+    font-size: 80px;
+    font-weight: 900;
+    text-shadow: 6px 6px 0 #000;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.team-score.pop {
+    transform: scale(1.4);
+    color: #fff;
+}
+
+/* Lista Graczy pod drużynami */
+.team-players-list {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.team-player {
+    background: rgba(10, 10, 10, 0.9);
+    border: 3px solid #555;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: 6px 6px 0 #000;
+    word-wrap: break-word;
+}
+
+.team-player.red { border-color: #ff3333; text-shadow: 2px 2px 0 #550000; }
+.team-player.blue { border-color: #3388ff; text-shadow: 2px 2px 0 #002266; }
+
+/* GŁÓWNA SIATKA (JEOPARDY) */
+.main-jeopardy-board {
+    background: rgba(5, 5, 5, 0.95);
+    border: 6px solid #fff;
+    padding: 20px;
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.1), 12px 12px 0 #000;
+    position: relative;
+}
+
+.jeopardy-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 170px);
+    gap: 15px;
+}
+
+.grid-header {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70px;
+    color: #fff;
+    text-shadow: 2px 2px 0 #000;
+    border-bottom: 3px dashed #444;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.grid-cell {
+    height: 120px;
+    background-color: #111;
+    background-image: linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.03) 75%, transparent 75%, transparent);
+    background-size: 20px 20px;
+    border: 3px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 3px 3px 0 #000;
+    transition: all 0.3s;
+    box-shadow: 6px 6px 0px #000, inset 0 0 10px rgba(0,0,0,0.8);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animowane tła zgadniętych kafelków */
+.cell-red { background: #990000 !important; color: rgba(255, 255, 255, 0.4) !important; border-color: #ff3333; pointer-events: none; }
+.cell-blue { background: #003399 !important; color: rgba(255, 255, 255, 0.4) !important; border-color: #3388ff; pointer-events: none; }
+.cell-failed { background: #1a1a1a !important; color: #444 !important; border-color: #222 !important; text-decoration: line-through; text-shadow: none; pointer-events: none; }
+.cell-neutral { background: #111 !important; color: #fff !important; border-color: #555; pointer-events: none; }
+
+.cell-popping {
+    animation: pulse 0.5s;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); filter: brightness(1.5); }
+    100% { transform: scale(1); }
+}
+
+/* Wielki Modal na Pytanie, przykrywający siatkę */
+#activeQuestionOverlay {
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 10, 15, 0.98);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+#activeQuestionOverlay.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.big-q-text {
+    font-size: 55px;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 50px;
+    text-shadow: 4px 4px 0 #000;
+    border-left: 10px solid #fff;
+    padding-left: 30px;
+    line-height: 1.2;
+}
+
+/* Zdjęcie Gridowe wg wytycznych użytkownika (skalowane bez poparzeń) */
+#overlayQImage {
+    max-height: 55vh;
+    max-width: 90%;
+    margin-top: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    border: 4px solid #fff;
+    display: none;
+}
+
+.q-ans-box {
+    font-size: 40px;
+    font-weight: 900;
+    color: #00ffcc;
+    background: #111;
+    border: 4px solid #00ffcc;
+    padding: 20px 40px;
+    margin-top: 15px;
+    text-transform: uppercase;
+    box-shadow: 10px 10px 0 rgba(0,255,204,0.3);
+    text-shadow: 2px 2px 0 #000;
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: none;
+}
+
+.q-ans-box.show-ans {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    display: inline-block;
+}

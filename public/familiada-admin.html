@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETP - Familiada</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="icon" href="/Images/faviconlow.png">
+</head>
+<body>
+    <!-- UNIFIED TOP NAV -->
+    <nav class="top-nav">
+        <div class="top-nav-left">
+            <img src="/Images/logo.png" alt="ETP" onerror="this.src='/Images/favicon.png'; this.onerror=null;">
+            <h1>ETP GAMES - FAMILIADA</h1>
+        </div>
+        <div class="top-nav-right">
+            <a href="/admin.html" class="nav-btn">ADMIN GRACZY</a>
+            <a href="/grid-admin.html" class="nav-btn">GRID</a>
+            <a href="/familiada-admin.html" class="nav-btn active">FAMILIADA</a>
+            <a href="/editor.html" class="nav-btn" style="color:#ffcc00; border-color:#ffcc00;">EDYTOR PYTAŃ</a>
+        </div>
+    </nav>
+
+    <div class="main">
+        <!-- PANELE DRUŻYN + CENTRUM -->
+        <div class="teams-row">
+            <!-- DRUŻYNA LEWA -->
+            <div class="team-panel team-left">
+                <input type="text" id="teamLeftName" class="team-name-input team-red-text" value="DRUŻYNA A" maxlength="20">
+                <div class="team-score" id="teamLeftScore">0</div>
+                <div class="score-buttons">
+                    <button class="btn btn-sm" onclick="updateFamiliadaScore('left', -1)">-1</button>
+                    <button class="btn btn-sm" onclick="updateFamiliadaScore('left', 1)">+1</button>
+                </div>
+                <button class="btn" style="background:#3388ff; color:#fff; padding:4px 8px; font-size:11px;" onclick="highlightTeam('left');">💡 PODŚWIETL</button>
+                <div id="famLeftPlayers" style="margin-top:15px; border-top:1px dashed #444; padding-top:10px; font-size:12px; color:#aaa; font-weight:700;"></div>
+            </div>
+
+            <!-- CENTRUM -->
+            <div class="round-info">
+                <div class="round-controls">
+                    <button class="btn btn-sm" onclick="changeRound(-1)">◀</button>
+                    <div id="roundIndicator" class="round-badge">RUNDA 1</div>
+                    <button class="btn btn-sm" onclick="changeRound(1)">▶</button>
+                </div>
+
+                <!-- PULA PUNKTÓW -->
+                <div class="pool-section">
+                    <div class="pool-label">PULA PUNKTÓW</div>
+                    <div class="pool-value" id="poolValue">0</div>
+                    <div class="pool-buttons">
+                        <button class="btn btn-sm" onclick="updatePool(-5)">-5</button>
+                        <button class="btn btn-sm" onclick="updatePool(-1)">-1</button>
+                        <button class="btn btn-sm" onclick="resetPool()">0</button>
+                        <button class="btn btn-sm" onclick="updatePool(1)">+1</button>
+                        <button class="btn btn-sm" onclick="updatePool(5)">+5</button>
+                    </div>
+                    <div class="pool-assign">
+                        <button class="btn btn-assign-red" onclick="assignPool('left')">◀ DAJDO LEWEJ</button>
+                        <button class="btn btn-assign-blue" onclick="assignPool('right')">DAJ DO PRAWEJ ▶</button>
+                    </div>
+                </div>
+
+                <!-- BŁĘDY -->
+                <div id="mistakesDisplay" class="mistakes-display">
+                    <span class="x-mark" id="x1">✕</span>
+                    <span class="x-mark" id="x2">✕</span>
+                    <span class="x-mark" id="x3">✕</span>
+                </div>
+                <div class="mistakes-btns">
+                    <button class="btn btn-sm" style="border-color:var(--red);color:var(--red)" onclick="addMistake()">❌ BŁĄD</button>
+                    <button class="btn btn-sm" onclick="resetMistakes()">🔄 RESET</button>
+                </div>
+                
+                <div class="obs-controls" style="margin-top:20px;">
+                    <button class="btn btn-show" id="showBoardBtn">📺 POKAŻ W OBS</button>
+                    <button class="btn btn-hide" id="hideBoardBtn">🚫 UKRYJ</button>
+                </div>
+
+
+            </div>
+
+            <!-- DRUŻYNA PRAWA -->
+            <div class="team-panel team-right">
+                <input type="text" id="teamRightName" class="team-name-input team-blue-text" value="DRUŻYNA B" maxlength="20">
+                <div class="team-score" id="teamRightScore">0</div>
+                <div class="score-buttons">
+                    <button class="btn btn-sm" onclick="updateFamiliadaScore('right', -1)">-1</button>
+                    <button class="btn btn-sm" onclick="updateFamiliadaScore('right', 1)">+1</button>
+                </div>
+                <button class="btn" style="background:#ff3333; color:#fff; padding:4px 8px; font-size:11px;" onclick="highlightTeam('right')">💡 PODŚWIETL</button>
+                <div id="famRightPlayers" style="margin-top:15px; border-top:1px dashed #444; padding-top:10px; font-size:12px; color:#aaa; font-weight:700;"></div>
+            </div>
+        </div>
+
+        <!-- PYTANIE -->
+        <div class="question-section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>PYTANIE</h3>
+                <button class="btn btn-primary" id="loadQuestionBtn">📥 LOSUJ PYTANIE</button>
+            </div>
+            <div class="current-question" id="currentQuestion">
+                Kliknij "Losuj pytanie" by załadować pytanie z folderu Pytania_Familiada/
+            </div>
+        </div>
+
+        <!-- TABLICA ODPOWIEDZI -->
+        <div class="answers-board">
+            <h3>TABLICA ODPOWIEDZI <span style="font-weight:400; color:#444; font-size:11px;">— kliknij ODKRYJ by odsłonić na OBS</span></h3>
+            <div class="answers-grid" id="answersGrid">
+                <div class="answer-placeholder">Załaduj pytanie by zobaczyć odpowiedzi...</div>
+            </div>
+        </div>
+    </div>
+
+</div> <!-- /main -->
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="familiada-admin.js"></script>
+
+<footer class="obs-footer">
+    <h3>📡 Linki do OBS (Browser Source)</h3>
+    <div class="obs-links-grid">
+        <div class="obs-link-row">
+            <span class="obs-link-label">Nakładka Familiada</span>
+            <span class="obs-link-url">http://localhost:3000/familiada-overlay.html</span>
+            <button class="obs-copy-btn" onclick="copyObs(this, 'http://localhost:3000/familiada-overlay.html')">Kopiuj</button>
+        </div>
+        <div class="obs-link-row">
+            <span class="obs-link-label">Tytuł Teleturnieju</span>
+            <span class="obs-link-url">http://localhost:3000/title-overlay.html</span>
+            <button class="obs-copy-btn" onclick="copyObs(this, 'http://localhost:3000/title-overlay.html')">Kopiuj</button>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

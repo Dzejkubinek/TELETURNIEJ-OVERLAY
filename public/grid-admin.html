@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETP - Grid (Admin)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="icon" href="/Images/faviconlow.png">
+</head>
+
+<body>
+    <!-- UNIFIED TOP NAV -->
+    <nav class="top-nav">
+        <div class="top-nav-left">
+            <img src="/Images/logo.png" alt="ETP" onerror="this.src='/Images/favicon.png'; this.onerror=null;">
+            <h1>ETP GAMES - GRID</h1>
+        </div>
+        <div class="top-nav-right">
+            <a href="/admin.html" class="nav-btn">ADMIN GRACZY</a>
+            <a href="/grid-admin.html" class="nav-btn active">GRID</a>
+            <a href="/familiada-admin.html" class="nav-btn">FAMILIADA</a>
+            <a href="/editor.html" class="nav-btn" style="color:#ffcc00; border-color:#ffcc00;">EDYTOR PYTAŃ</a>
+        </div>
+    </nav>
+    <div class="main">
+
+        <div class="setup-panel" style="flex-direction:row; flex-wrap:wrap;">
+            <div
+                style="display:flex; gap:10px; align-items:center; width: 100%; border-bottom: 2px solid #444; padding-bottom: 10px; margin-bottom: 10px;">
+                <span style="font-weight:900;">WYBIERZ Z CZEGO ULEPIĆ PLANSZĘ:</span>
+                <div style="display:flex; flex-direction:column; gap:5px;">
+                    <select id="catSelect0" class="btn btn-black">
+                        <option value="RANDOM">Losowa Pierwsza</option>
+                    </select>
+                    <button class="btn btn-neutral" style="font-size:10px; padding:5px;"
+                        onclick="changeColumnCategory(0)">Zmień Kolumnę 1</button>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:5px;">
+                    <select id="catSelect1" class="btn btn-black">
+                        <option value="RANDOM">Losowa Druga</option>
+                    </select>
+                    <button class="btn btn-neutral" style="font-size:10px; padding:5px;"
+                        onclick="changeColumnCategory(1)">Zmień Kolumnę 2</button>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:5px;">
+                    <select id="catSelect2" class="btn btn-black">
+                        <option value="RANDOM">Losowa Trzecia</option>
+                    </select>
+                    <button class="btn btn-neutral" style="font-size:10px; padding:5px;"
+                        onclick="changeColumnCategory(2)">Zmień Kolumnę 3</button>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:5px;">
+                    <select id="catSelect3" class="btn btn-black">
+                        <option value="RANDOM">Losowa Czwarta</option>
+                    </select>
+                    <button class="btn btn-neutral" style="font-size:10px; padding:5px;"
+                        onclick="changeColumnCategory(3)">Zmień Kolumnę 4</button>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:5px;">
+                    <select id="catSelect4" class="btn btn-black">
+                        <option value="RANDOM">Losowa Piąta</option>
+                    </select>
+                    <button class="btn btn-neutral" style="font-size:10px; padding:5px;"
+                        onclick="changeColumnCategory(4)">Zmień Kolumnę 5</button>
+                </div>
+            </div>
+            <button id="btnGenerateGrid" class="btn">Generuj Nowy Grid z Kategorii</button>
+            <span id="setupStatus" style="color:#aaa;"></span>
+        </div>
+
+
+
+        <div class="dashboard">
+            <!-- DRUŻYNA LEWA -->
+            <div class="team-admin-box team-panel team-red">
+                <h3 class="team-name" contenteditable="true" id="team1Name">DRUŻYNA CZERWONA</h3>
+                <div class="team-score" id="team1Score">0</div>
+                <div class="score-controls">
+                    <button class="btn btn-black" onclick="updateTeamScore(1, -5)">-5</button>
+                    <button class="btn btn-black" onclick="updateTeamScore(1, 5)">+5</button>
+                </div>
+                <div style="font-size: 12px; color: #888;">Kliknij nazwę by ją zmienić</div>
+                <div id="gridCzePlayers" style="margin-top:15px; border-top:1px dashed #444; padding-top:10px; font-size:12px; color:#aaa; font-weight:700;"></div>
+            </div>
+
+            <!-- ŚRODEK - SIATKA -->
+            <div class="grid-container">
+                <div class="jeopardy-grid" id="jeopardyGrid">
+                    <!-- Generowane przez JS -->
+                </div>
+
+                <!-- Aktywne pytanie podgląd -->
+                <div class="active-question-panel" id="activeQuestionPanel">
+                    <h2>OBECNIE ZAZNACZONE</h2>
+                    <div class="active-q-text" id="activeQText">Wybierz kafelek z planszy powyżej...</div>
+                    <div class="active-q-ans" id="activeQAnswer">Poprawna odpowiedź: </div>
+
+                    <h3 style="text-align: center; margin-bottom: 20px;">ROZSTRZYGNIĘCIE I PRZYDZIAŁ</h3>
+                    <div class="action-buttons" style="justify-content: center;">
+                        <button class="btn btn-red" onclick="resolveQuestion('red')">Punkt dla Czerwonych</button>
+                        <button class="btn btn-blue" onclick="resolveQuestion('blue')">Punkt dla Niebieskich</button>
+                        <button class="btn btn-neutral" onclick="resolveQuestion('failed')">Nikt nie zgadł</button>
+                        <button class="btn btn-black" style="color:#00ffcc; border-color:#00ffcc;"
+                            onclick="showGridCorrectAnswer()">Wyświetl Odpowiedź</button>
+                        <button class="btn btn-black" onclick="hideActiveQuestionOnly()">Ukryj okno (Anuluj)</button>
+                        <button class="btn btn-black" style="background:#ff3366; color:white; border-color:#ff3366;" onclick="socket.emit('undoGridAction')">↩ COFNIJ DECYZJĘ CO DO POLA</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DRUŻYNA PRAWA -->
+            <div class="team-admin-box team-panel team-blue">
+                <h3 class="team-name" contenteditable="true" id="team2Name">DRUŻYNA NIEBIESKA</h3>
+                <div class="team-score" id="team2Score">0</div>
+                <div class="score-controls">
+                    <button class="btn btn-black" onclick="updateTeamScore(2, -5)">-5</button>
+                    <button class="btn btn-black" onclick="updateTeamScore(2, 5)">+5</button>
+                </div>
+                <div style="font-size: 12px; color: #888;">Kliknij nazwę by ją zmienić</div>
+                <div id="gridNiePlayers" style="margin-top:15px; border-top:1px dashed #444; padding-top:10px; font-size:12px; color:#aaa; font-weight:700;"></div>
+            </div>
+        </div> <!-- /main -->
+
+        <script src="/socket.io/socket.io.js"></script>
+        <script src="grid-admin.js"></script>
+
+
+        <footer class="obs-footer">
+            <h3>📡 Linki do OBS (Browser Source)</h3>
+            <div class="obs-links-grid">
+                <div class="obs-link-row">
+                    <span class="obs-link-label">Nakładka Grid (Lewa)</span>
+                    <span class="obs-link-url">http://localhost:3000/grid-overlay.html</span>
+                    <button class="obs-copy-btn"
+                        onclick="copyObs(this, 'http://localhost:3000/grid-overlay.html')">Kopiuj</button>
+                </div>
+                <div class="obs-link-row">
+                    <span class="obs-link-label">Nakładka Grid (Prawa)</span>
+                    <span class="obs-link-url">http://localhost:3000/grid-overlay-right.html</span>
+                    <button class="obs-copy-btn"
+                        onclick="copyObs(this, 'http://localhost:3000/grid-overlay-right.html')">Kopiuj</button>
+                </div>
+                <div class="obs-link-row">
+                    <span class="obs-link-label">Tytuł Teleturnieju</span>
+                    <span class="obs-link-url">http://localhost:3000/title-overlay.html</span>
+                    <button class="obs-copy-btn"
+                        onclick="copyObs(this, 'http://localhost:3000/title-overlay.html')">Kopiuj</button>
+                </div>
+            </div>
+        </footer>
+
+</body>
+
+</html>

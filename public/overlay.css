@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap');
+
+/* Ogólne ukrywanie tła dla przeglądarki OBS */
+body.transparent-bg {
+    background: transparent !important;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    /* żeby pasek przewijania nie pojawił się w OBS */
+    font-family: 'Space Grotesk', sans-serif;
+    color: white;
+}
+
+/* Główne kontenery */
+.obs-element {
+    padding: 0;
+    margin: 0;
+    display: inline-block;
+}
+
+/*
+ =======================
+ PUNKTY
+ =======================
+*/
+#points-value {
+    font-size: 80px;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 4px 4px 0px #000, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+}
+
+/* Animacja zwiększających/zmieniających się punktów */
+#points-value.pop {
+    transform: scale(1.4);
+    color: #fff;
+    text-shadow: 8px 8px 0px #000, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000;
+}
+
+
+/*
+ =======================
+ ŻYCIA (SERCA)
+ =======================
+*/
+.lives-row {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.heart-wrapper {
+    width: 80px;
+    height: 80px;
+    transition: all 0.5s ease;
+}
+
+.heart-icon {
+    width: 100%;
+    height: 100%;
+    fill: #fff;
+    filter: drop-shadow(4px 4px 0px rgba(0,0,0,1));
+}
+
+.skull-icon {
+    fill: #cfcfcf;
+    filter: drop-shadow(4px 4px 0px rgba(0,0,0,1));
+}
+
+/* Animacja wejścia życia (odzyskiwanie itp) */
+.heart-wrapper.pop-in {
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    80% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Animacja tracenia życia */
+.broken {
+    animation: breakingHeart 0.6s forwards ease-in-out;
+}
+
+@keyframes breakingHeart {
+    0% {
+        transform: scale(1);
+        filter: grayscale(0) brightness(1);
+    }
+
+    20% {
+        transform: scale(1.3);
+        filter: grayscale(0) brightness(1.5);
+    }
+
+    100% {
+        transform: scale(0) translateY(50px) rotate(45deg);
+        opacity: 0;
+        filter: grayscale(1) brightness(0.5);
+    }
+}
+
+/*
+ =======================
+ WIDOK CAŁOŚCIOWY
+ =======================
+*/
+.overlay-full-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 4px 12px;
+    margin: 0;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    max-width: 480px;
+    backdrop-filter: none;
+}
+
+.player-info-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.points-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.overlay-name {
+    font-size: 44px;
+    font-weight: 900;
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    text-shadow: 4px 4px 0px #000, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000;
+    text-align: center;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.overlay-points-label {
+    font-size: 24px;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: -1px;
+    text-shadow: 2px 2px 0px #000, -1px -1px 0px #000, 1px -1px 0px #000, -1px 1px 0px #000;
+}
+
+/* Modifikacje dla widoku mieszanego */
+.overlay-full-card #points-value {
+    font-size: 60px;
+}
+
+.overlay-full-card .heart-wrapper {
+    width: 45px;
+    height: 45px;
+}
+
+.overlay-full-card .lives-row {
+    gap: 4px;
+    justify-content: center;
+    min-height: 45px;
+}
+
+/*
+ =======================
+ TŁO ETP (OPCJONALNE)
+ ?bg=on w URL aktywuje
+ === PALETA BRUTALIST ===
+*/
+.overlay-full-card.with-bg {
+    background-color: rgba(5, 5, 5, 0.95);
+    background-image: linear-gradient(
+        45deg,
+        rgba(255,255,255,0.03) 25%, transparent 25%,
+        transparent 50%, rgba(255,255,255,0.03) 50%,
+        rgba(255,255,255,0.03) 75%, transparent 75%, transparent
+    );
+    background-size: 20px 20px;
+    border: 4px solid #fff;
+    box-shadow: 8px 8px 0 #000;
+    padding: 8px 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Upewnij się że zawartość jest nad tłem */
+.overlay-full-card.with-bg .player-info-column,
+.overlay-full-card.with-bg .points-column {
+    position: relative;
+    z-index: 2;
+}
+
+/* Nick — dashed separator jak grid-header */
+.overlay-full-card.with-bg .overlay-name {
+    border-bottom: 3px dashed #444;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+/* Punkty — ostre obramowanie jak team-box */
+.overlay-full-card.with-bg #points-value {
+    background: rgba(255,255,255,0.05);
+    padding: 5px 20px;
+    border: 3px solid #00ffcc;
+    color: #00ffcc;
+    box-shadow: 4px 4px 0 #000;
+}
+

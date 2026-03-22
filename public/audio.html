@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Globalny Odtwarzacz Dźwięku dla OBS</title>
+</head>
+
+<body
+    style="background: transparent; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; font-family: sans-serif; text-shadow: 1px 1px 2px black;">
+    <div id="status">🎵 Ustaw jako przezroczyste i połącz aplikację i audio w OBS (Włącz: Steruj dźwiękiem przez OBS).
+        Ukryj to okno z oczu widza!🎵</div>
+
+    <!-- Odtwarzacze audio (korzystanie z plików umieszczonych w systemie) -->
+    <audio id="audio-good" src="/sounds/good anwser.mp3" preload="auto"></audio>
+    <audio id="audio-wrong" src="/sounds/wrong.mp3" preload="auto"></audio>
+    <audio id="audio-death" src="/sounds/death.mp3" preload="auto"></audio>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+
+        const audioGood = document.getElementById('audio-good');
+        const audioWrong = document.getElementById('audio-wrong');
+        const audioDeath = document.getElementById('audio-death');
+
+        const mapSound = {
+            'good': audioGood,
+            'wrong': audioWrong,
+            'death': audioDeath
+        };
+
+        socket.on('playSound', (type) => {
+            if (mapSound[type]) {
+                // Przewinięcie dźwięku i próba zrestartu (przydatne przy szybkim dodawaniu i zabieraniu żyć/punktów)
+                mapSound[type].currentTime = 0;
+                mapSound[type].play().catch(e => {
+                    console.error("Autoplay prevents audio playback. Require user interaction depending on browser.", e);
+                });
+            }
+        });
+
+        // Nasłuchiwanie na autorskie dźwięki pytań
+        socket.on('playCustomSound', (filename) => {
+            const customAudio = new Audio(`/sounds/${filename}`);
+            customAudio.play().catch(e => {
+                console.error("Autoplay prevents custom audio playback.", e);
+            });
+        });
+    </script>
+</body>
+
+</html>

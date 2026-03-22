@@ -1,0 +1,19 @@
+node_modules/
+data_*.json
+missing_images.txt
+
+# Ignoruj wszystkie pytania użytkownika
+Pytania/*.json
+Pytania_Familiada/*.json
+Pytania_Grid/*.json
+
+# Ale uwzględniaj szablonowe wzorce do Githuba
+!Pytania/WZOR_*.json
+!Pytania_Familiada/WZOR_*.json
+!Pytania_Grid/WZOR_*.json
+
+# Katalogi systemowe z mediami
+public/img_cache/*
+!public/img_cache/.gitkeep
+.DS_Store
+*.log
