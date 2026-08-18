@@ -1,0 +1,486 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap');
+
+/* Ogólne ustawienia dla OBS */
+body.transparent-bg {
+    background: transparent !important;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Space Grotesk', sans-serif;
+    color: white;
+}
+
+.overlay-canvas {
+    width: 1920px;
+    height: 1080px;
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: transparent;
+}
+
+/* Miejsca na kamerki internetowe (Webcams) */
+.webcam-box {
+    position: absolute;
+    width: 320px;
+    height: 180px;
+    border: 3px dashed rgba(255, 255, 255, 0.15);
+    background: rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.webcam-left {
+    top: 40px;
+    left: 60px;
+}
+
+.webcam-right {
+    top: 40px;
+    right: 60px;
+}
+
+.webcam-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 2px;
+}
+
+/* Nagłówek i Tytuł Gry */
+.game-header-title {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    text-align: center;
+    font-size: 44px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #fff;
+    letter-spacing: -1px;
+    text-shadow: 4px 4px 0px #000, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000;
+}
+
+/* Karty Zawodników pod kamerami */
+.competitor-card {
+    position: absolute;
+    top: 235px;
+    width: 320px;
+    height: 90px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 4px solid #fff;
+    box-shadow: 6px 6px 0px #000;
+    border-radius: 4px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 15px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-left {
+    left: 60px;
+    border-color: #00ffcc;
+    box-shadow: 6px 6px 0px #000, 0 0 10px rgba(0, 255, 204, 0.2);
+    animation: floatLeftCard 7s ease-in-out infinite;
+}
+
+.card-right {
+    right: 60px;
+    border-color: #ff3366;
+    box-shadow: 6px 6px 0px #000, 0 0 10px rgba(255, 51, 102, 0.2);
+    animation: floatRightCard 7s ease-in-out infinite;
+    animation-delay: -3.5s;
+}
+
+.comp-avatar-wrapper {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    overflow: hidden;
+    background: #000;
+    flex-shrink: 0;
+}
+
+.comp-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.comp-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.comp-name {
+    font-size: 24px;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0px #000;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.comp-score {
+    font-size: 16px;
+    font-weight: 900;
+    color: #ffcc00;
+    text-shadow: 2px 2px 0px #000;
+}
+
+/* Środkowa sekcja 4 kolumn */
+.columns-board {
+    position: absolute;
+    top: 355px;
+    left: 60px;
+    right: 60px;
+    height: 480px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* Wspólne style dla kolumn planszy */
+.board-column {
+    background: rgba(15, 23, 42, 0.85);
+    border: 4px solid #fff;
+    box-shadow: 6px 6px 0px #000;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    opacity: 1;
+}
+
+.column-header {
+    background: #000;
+    color: #fff;
+    font-weight: 900;
+    font-size: 15px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-bottom: 3px solid #fff;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* Kolumna 1: Zestaw */
+.col-set {
+    flex: 2;
+    min-width: 500px;
+    border-color: #fff;
+}
+
+.set-image-container {
+    flex: 1;
+    position: relative;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: 10px;
+    border: 2px solid #333;
+}
+
+.active-set-img {
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    transition: filter 0.3s ease;
+    animation: floatImage 8s ease-in-out infinite;
+}
+
+.active-set-img.blurred {
+    filter: blur(25px);
+}
+
+.set-placeholder {
+    position: absolute;
+    font-size: 18px;
+    color: #888;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.set-category {
+    font-size: 14px;
+    font-weight: 900;
+    text-transform: uppercase;
+    background: #ffcc00;
+    color: #000;
+    padding: 6px 12px;
+    text-align: center;
+    border-top: 3px solid #000;
+}
+
+/* Kolumny 2 & 3: Typowania graczy */
+.col-player-left {
+    flex: 1;
+    border-color: #00ffcc;
+    box-shadow: 6px 6px 0px #000, 0 0 15px rgba(0, 255, 204, 0.1);
+}
+
+.col-player-left .column-header {
+    border-bottom-color: #00ffcc;
+}
+
+.col-player-right {
+    flex: 1;
+    border-color: #ff3366;
+    box-shadow: 6px 6px 0px #000, 0 0 15px rgba(255, 51, 102, 0.1);
+}
+
+.col-player-right .column-header {
+    border-bottom-color: #ff3366;
+}
+
+/* Kolumna 4: Właściciel */
+.col-correct-owner {
+    flex: 1;
+    border-color: #39ff14;
+    box-shadow: 6px 6px 0px #000, 0 0 15px rgba(57, 255, 20, 0.15);
+    /* Animacja wysuwania */
+    width: 320px;
+}
+
+.col-correct-owner.hidden {
+    opacity: 0;
+    width: 0px;
+    min-width: 0px;
+    flex: 0;
+    margin-left: -20px;
+    border: 0;
+    box-shadow: none;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.col-correct-owner .column-header {
+    border-bottom-color: #39ff14;
+}
+
+/* Wnętrze karty typowania */
+.guess-inner-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    background: rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    width: 100%;
+    text-align: center;
+}
+
+.guess-avatar-container {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 4px 4px 0px #000;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+    animation: floatAvatar 6s ease-in-out infinite;
+}
+
+.col-player-left .guess-avatar-container {
+    border-color: #00ffcc;
+}
+
+.col-player-right .guess-avatar-container {
+    border-color: #ff3366;
+}
+
+.col-correct-owner .guess-avatar-container {
+    border-color: #39ff14;
+}
+
+.guess-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.guess-player-name {
+    font-size: 28px;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 0px #000;
+    letter-spacing: -0.5px;
+    text-align: center;
+}
+
+/* Plakietka poprawnej odpowiedzi */
+.correct-badge {
+    background: #39ff14;
+    color: #000;
+    font-weight: 900;
+    font-size: 12px;
+    padding: 4px 12px;
+    box-shadow: 2px 2px 0 #000;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+/* Wskaźnik "ODPOWIADA" */
+.responder-highlight-badge {
+    position: absolute;
+    top: 15px;
+    background: #ffcc00;
+    color: #000;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 3px 10px;
+    box-shadow: 2px 2px 0px #000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: none;
+    animation: blinkGlow 1s infinite alternate;
+}
+
+@keyframes blinkGlow {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    100% { transform: scale(1.05); opacity: 1; box-shadow: 2px 2px 8px #ffcc00; }
+}
+
+.responder-active .responder-highlight-badge {
+    display: block;
+}
+
+.responder-active {
+    background: rgba(255, 204, 0, 0.05);
+}
+
+/* Animacje pływania (floating) */
+@keyframes floatLeftCard {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes floatRightCard {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes floatImage {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes floatAvatar {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Dolna sekcja Osi Historii */
+.timeline-container {
+    position: absolute;
+    bottom: 35px;
+    left: 60px;
+    right: 60px;
+    height: 160px;
+    box-sizing: border-box;
+}
+
+.timeline-title {
+    font-size: 14px;
+    font-weight: 900;
+    color: #ffcc00;
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.15);
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.timeline-row-list {
+    display: flex;
+    gap: 15px;
+    height: 100px;
+}
+
+.timeline-card {
+    flex: 1;
+    background: rgba(15, 23, 42, 0.7);
+    border: 3px solid #555;
+    box-shadow: 4px 4px 0px #000;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    gap: 10px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.timeline-img {
+    width: 120px;
+    height: 90px;
+    object-fit: contain;
+    background: #000;
+    border: 2px solid #444;
+    flex-shrink: 0;
+}
+
+.timeline-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.timeline-category {
+    font-size: 9px;
+    font-weight: bold;
+    color: #aaa;
+    text-transform: uppercase;
+}
+
+.timeline-picks {
+    display: flex;
+    gap: 6px;
+}
+
+.timeline-pick-badge {
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    box-shadow: 1px 1px 0px #000;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100px;
+}
+
+.timeline-pick-badge.left {
+    background: rgba(0, 255, 204, 0.1);
+    color: #00ffcc;
+    border: 1px solid #00ffcc;
+}
+
+.timeline-pick-badge.right {
+    background: rgba(255, 51, 102, 0.1);
+    color: #ff3366;
+    border: 1px solid #ff3366;
+}

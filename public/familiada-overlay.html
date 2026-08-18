@@ -4,139 +4,145 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OBS - Familiada</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="familiada-overlay.css">
-    <link rel="icon" href="/Images/faviconlow.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,700&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { background: transparent !important; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+        .familiada-wrapper { display: flex; flex-direction: column; width: 100%; max-width: 1400px; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s; transform: scale(1.05); opacity: 0; pointer-events: none; }
+        .familiada-wrapper.visible { transform: scale(1); opacity: 1; }
+        
+        .f-top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-end; margin-bottom: 20px; }
+        .f-team { background: var(--onyx-raised-2); border: 4px solid var(--onyx-line); padding: 20px; text-align: center; flex: 1; text-transform: uppercase; }
+        .f-team.red { border-color: var(--crimson); color: var(--crimson); }
+        .f-team.blue { border-color: var(--cobalt); color: var(--cobalt); }
+        .f-team .name { font-family: var(--font-label); font-weight: 700; font-size: 28px; }
+        .f-team .score { font-family: var(--font-display); font-weight: 900; font-size: 80px; line-height: 1; margin-top: 10px; }
+        .f-team.active { animation: pop 0.4s ease-out; }
+        
+        .f-pool { background: var(--onyx-raised-2); border: 4px solid var(--mint); padding: 20px 40px; text-align: center; color: var(--mint); display:flex; flex-direction:column; justify-content:center;}
+        .f-pool .lbl { font-family: var(--font-label); font-weight: 700; font-size: 18px; letter-spacing: .1em; }
+        .f-pool .val { font-family: var(--font-display); font-weight: 900; font-size: 90px; line-height: 1; }
+        
+        .f-board { background: var(--onyx); border: 4px solid var(--onyx-line); padding: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; position:relative;}
+        .f-ans { background: var(--onyx-line); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-label); font-size: 32px; font-weight: 700; color: var(--onyx); text-transform: uppercase; position: relative; overflow:hidden;}
+        .f-ans.revealed { background: var(--paper); color: var(--onyx); border-bottom: 4px solid var(--mint);}
+        .f-ans .pts { font-family: var(--font-mono); font-weight: 700; color: var(--onyx-raised-1); }
+        .f-ans.revealed .pts { color: var(--mint); }
+        
+        .f-mistakes { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; gap: 40px; font-size: 180px; color: var(--crimson); opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index:10;}
+        .f-mistakes.show { opacity: 1; }
+        .f-mistakes i { filter: drop-shadow(0 0 40px var(--crimson)); }
+        
+        @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+    </style>
 </head>
 <body class="transparent-bg">
 
-    <div class="familiada-wrapper" id="familiadaBoard" style="display:none;">
-        <!-- NAGŁÓWEK DRUŻYN -->
-        <div class="teams-header">
-            <div class="team-block team-red" id="obsTeamLeftBlock">
-                <div class="team-top-row">
-                    <span class="team-name" id="obsTeamLeft">DRUŻYNA A</span>
-                    <span class="team-pts" id="obsScoreLeft">0</span>
-                </div>
-                <div class="team-members-obs" id="obsLeftMembers"></div>
+    <div class="familiada-wrapper" id="familiadaWrapper">
+        <div class="f-top">
+            <div class="f-team red" id="teamLeftBox">
+                <div class="name" id="teamLeftName">DRUŻYNA A</div>
+                <div class="score" id="teamLeftScore">0</div>
             </div>
-            <div class="center-badge" style="display:flex; flex-direction:column; align-items:center; gap:5px;">
-                <!-- PULA PUNKTÓW WSTAWIONA TUTAJ -->
-                <div class="pool-overlay" id="obsPoolWrapper" style="display:flex; position:relative; background:transparent; padding:0; border:none; box-shadow:none; left:auto; top:auto; transform:none; flex-direction:row; align-items:center; gap:5px;">
-                    <span class="pool-label" style="font-size:12px; color:#aaa;">PULA:</span>
-                    <span class="pool-value" id="obsPoolValue" style="color:#00ffcc; font-size:18px; font-weight:900;">0</span>
-                </div>
-                <span id="obsRound">RUNDA 1</span>
+            
+            <div class="f-pool">
+                <div class="lbl" id="roundLabel">RUNDA 1</div>
+                <div class="val" id="poolValue">0</div>
             </div>
-            <div class="team-block team-blue" id="obsTeamRightBlock">
-                <div class="team-top-row">
-                    <span class="team-name" id="obsTeamRight">DRUŻYNA B</span>
-                    <span class="team-pts" id="obsScoreRight">0</span>
-                </div>
-                <div class="team-members-obs" id="obsRightMembers"></div>
+            
+            <div class="f-team blue" id="teamRightBox">
+                <div class="name" id="teamRightName">DRUŻYNA B</div>
+                <div class="score" id="teamRightScore">0</div>
             </div>
         </div>
 
-        <!-- TABLICA ODPOWIEDZI -->
-        <div class="answers-panel" id="obsAnswersPanel"></div>
-
-        <!-- BŁĘDY (X-ki) -->
-        <div class="mistakes-bar" id="obsMistakes">
-            <span class="x-obs" id="obsX1">✕</span>
-            <span class="x-obs" id="obsX2">✕</span>
-            <span class="x-obs" id="obsX3">✕</span>
+        <div class="f-board" id="boardGrid">
+            <!-- 6 lub więcej odpowiedzi generowanych dynamicznie -->
+            <div class="f-mistakes" id="mistakesOverlay">
+            </div>
         </div>
     </div>
 
     <script src="/socket.io/socket.io.js"></script>
     <script>
         const socket = io();
-        const board = document.getElementById('familiadaBoard');
+        
+        const wrapper = document.getElementById('familiadaWrapper');
+        const teamLeftName = document.getElementById('teamLeftName');
+        const teamLeftScore = document.getElementById('teamLeftScore');
+        const teamRightName = document.getElementById('teamRightName');
+        const teamRightScore = document.getElementById('teamRightScore');
+        const poolValue = document.getElementById('poolValue');
+        const roundLabel = document.getElementById('roundLabel');
+        const boardGrid = document.getElementById('boardGrid');
+        const mistakesOverlay = document.getElementById('mistakesOverlay');
 
         socket.on('connect', () => {
             socket.emit('requestState');
         });
 
         socket.on('familiadaState', (state) => {
-            document.getElementById('obsTeamLeft').textContent = state.teamLeftName;
-            document.getElementById('obsTeamRight').textContent = state.teamRightName;
-            document.getElementById('obsScoreLeft').textContent = state.teamLeftScore;
-
-            const lMembers = document.getElementById('obsLeftMembers');
-            if (lMembers) {
-                lMembers.innerHTML = state.teamLeftPlayers.map(p => `<div>${p.name.toUpperCase()}</div>`).join('');
-            }
-            const rMembers = document.getElementById('obsRightMembers');
-            if (rMembers) {
-                rMembers.innerHTML = state.teamRightPlayers.map(p => `<div>${p.name.toUpperCase()}</div>`).join('');
+            if (!state) return;
+            if (state.boardVisible !== false) {
+                wrapper.classList.add('visible');
+            } else {
+                wrapper.classList.remove('visible');
             }
 
+            teamLeftName.textContent = state.teamLeftName || (state.teamLeft && state.teamLeft.name) || 'DRUŻYNA A';
+            teamLeftScore.textContent = state.teamLeftScore !== undefined ? state.teamLeftScore : ((state.teamLeft && state.teamLeft.score) || 0);
+            teamRightName.textContent = state.teamRightName || (state.teamRight && state.teamRight.name) || 'DRUŻYNA B';
+            teamRightScore.textContent = state.teamRightScore !== undefined ? state.teamRightScore : ((state.teamRight && state.teamRight.score) || 0);
+
+            poolValue.textContent = state.pointPool !== undefined ? state.pointPool : (state.pool || 0);
+            roundLabel.textContent = "RUNDA " + (state.round || 1);
+
+            renderBoard(state.answers || []);
+            renderMistakes(state.mistakes || 0, true);
+        });
+
+        socket.on('familiadaHighlight', (team) => {
+            const el = team === 'left' ? document.getElementById('teamLeftBox') : document.getElementById('teamRightBox');
+            el.classList.remove('active');
+            void el.offsetWidth;
+            el.classList.add('active');
+        });
+
+        function renderBoard(answers) {
+            // Remove all existing answer elements, keep mistakes overlay
+            const existing = boardGrid.querySelectorAll('.f-ans');
+            existing.forEach(e => e.remove());
             
-            // PULA PUNKTÓW
-            const poolVal = document.getElementById('obsPoolValue');
-            const poolWrap = document.getElementById('obsPoolWrapper');
-            if(poolVal && poolWrap) {
-                poolVal.textContent = state.pointPool || 0;
-                poolWrap.style.display = (state.pointPool && state.pointPool > 0) ? 'flex' : 'none';
-            }
-            document.getElementById('obsScoreRight').textContent = state.teamRightScore;
-            document.getElementById('obsRound').textContent = 'RUNDA ' + state.round;
+            answers.forEach((ans, idx) => {
+                const el = document.createElement('div');
+                el.className = 'f-ans ' + (ans.revealed ? 'revealed' : '');
+                
+                if (ans.revealed) {
+                    el.innerHTML = `<span>${idx + 1}. ${ans.text}</span> <span class="pts">${ans.points}</span>`;
+                } else {
+                    el.innerHTML = `<span style="opacity:0.3;">${idx + 1}</span> <span class="pts" style="opacity:0;">0</span>`;
+                }
+                
+                // insert before mistakes overlay
+                boardGrid.insertBefore(el, mistakesOverlay);
+            });
+        }
 
-            // Pula punktów
-            const poolWrapper = document.getElementById('obsPoolWrapper');
-            const poolValue = document.getElementById('obsPoolValue');
-            if (state.pointPool && state.pointPool > 0) {
-                poolWrapper.style.display = 'flex';
-                poolValue.textContent = state.pointPool;
+        function renderMistakes(count, show) {
+            mistakesOverlay.innerHTML = '';
+            for(let i=0; i<count; i++){
+                mistakesOverlay.innerHTML += '<i data-lucide="x" style="width:180px; height:180px; stroke-width:3;"></i>';
+            }
+            if(typeof lucide !== 'undefined') lucide.createIcons();
+
+            if(show && count > 0) {
+                mistakesOverlay.classList.add('show');
             } else {
-                poolWrapper.style.display = 'none';
+                mistakesOverlay.classList.remove('show');
             }
-
-            // X-ki
-            for (let i = 1; i <= 3; i++) {
-                const x = document.getElementById('obsX' + i);
-                if (x) x.classList.toggle('active', i <= state.mistakes);
-            }
-
-            // Odpowiedzi
-            const panel = document.getElementById('obsAnswersPanel');
-            if (state.answers && state.answers.length > 0) {
-                panel.innerHTML = '';
-                state.answers.forEach((ans, i) => {
-                    const row = document.createElement('div');
-                    row.className = 'obs-answer-row' + (ans.revealed ? ' revealed' : '');
-                    row.innerHTML = `
-                        <span class="obs-answer-num">${i + 1}</span>
-                        <span class="obs-answer-text">${ans.revealed ? ans.text : ''}</span>
-                        <span class="obs-answer-pts">${ans.revealed ? ans.points : ''}</span>
-                    `;
-                    panel.appendChild(row);
-                });
-            } else {
-                panel.innerHTML = '';
-            }
-
-            if (state.boardVisible) board.style.display = 'flex';
-        });
-
-        socket.on('familiadaShow', () => { board.style.display = 'flex'; });
-        socket.on('familiadaHide', () => { board.style.display = 'none'; });
-
-        // Highlight drużyny
-        socket.on('familiadaHighlightTeam', (side) => {
-            const leftBlock = document.getElementById('obsTeamLeftBlock');
-            const rightBlock = document.getElementById('obsTeamRightBlock');
-            leftBlock.classList.remove('highlighted');
-            rightBlock.classList.remove('highlighted');
-
-            if (side === 'left') leftBlock.classList.add('highlighted');
-            else if (side === 'right') rightBlock.classList.add('highlighted');
-
-            setTimeout(() => {
-                leftBlock.classList.remove('highlighted');
-                rightBlock.classList.remove('highlighted');
-            }, 5000);
-        });
+        }
     </script>
 </body>
 </html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENTER TALK PLAY - Gorące Krzesła (OBS Overlay)</title>
+    <link rel="stylesheet" href="gorace-krzeslo-overlay.css">
+</head>
+<body>
+    <div id="gkOverlayRoot" class="gk-overlay-root">
+        <div class="gk-branding-bar">
+            <img src="/Images/logo.png" alt="ETP" class="gk-branding-logo" onerror="this.style.display='none'">
+            <div class="gk-branding-title">ENTER TALK PLAY • GORĄCE KRZESŁA</div>
+            <div id="gkCategoryBadge" class="gk-category-badge">KATEGORIA: -</div>
+        </div>
+
+        <div class="gk-arena">
+            <div id="obsCardA" class="gk-player-card card-a">
+                <div class="gk-turn-indicator">ODPOWIADA</div>
+                <img id="obsAvatarA" src="/Images/logo.png" alt="A" class="gk-player-avatar">
+                <div id="obsNameA" class="gk-player-name">GRACZ A</div>
+                <div id="obsTimerA" class="gk-player-timer">00:30</div>
+            </div>
+
+            <div class="gk-center-panel">
+                <div id="obsTimerDisplay" class="gk-timer-number" style="display:none;">00:30</div>
+                <div class="gk-timer-bar-container">
+                    <div id="obsTimerFill" class="gk-timer-fill"></div>
+                </div>
+                <div class="gk-phrase-container">
+                    <div class="gk-phrase-label">HASŁO DO ODGADNIĘCIA:</div>
+                    <div id="obsPhraseText" class="gk-phrase-text">OCZEKIWANIE NA START...</div>
+                </div>
+            </div>
+
+            <div id="obsCardB" class="gk-player-card card-b">
+                <div class="gk-turn-indicator">ODPOWIADA</div>
+                <img id="obsAvatarB" src="/Images/logo.png" alt="B" class="gk-player-avatar">
+                <div id="obsNameB" class="gk-player-name">GRACZ B</div>
+                <div id="obsTimerB" class="gk-player-timer">00:30</div>
+            </div>
+        </div>
+
+        <div id="obsGameOverScreen" class="gk-gameover-overlay hidden">
+            <div class="gk-gameover-box">
+                <div class="gk-alarm-title">CZAS UPŁYNĄŁ! BOMBA WYBUCHŁA</div>
+                <div id="obsLoserName" class="gk-loser-name">GRACZ</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="gorace-krzeslo-overlay.js"></script>
+</body>
+</html>

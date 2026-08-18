@@ -1,186 +1,360 @@
 <!DOCTYPE html>
 <html lang="pl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OBS - Siatka Drużyn</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="grid-overlay.css">
+    <title>OBS - Grid 5×5</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,700&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --onyx: #121110;
+            --onyx-raised: #1A1817;
+            --onyx-raised-2: #201D1B;
+            --onyx-line: #322E2A;
+            --bone: #ECE7DC;
+            --paper: #A79E8E;
+            --crimson: #D91A2A;
+            --cobalt: #1D3557;
+            --cobalt-bright: #4C82BE;
+            --mint: #17D9A0;
+            --amber: #F2B705;
+            --shadow-hard: 6px 6px 0 rgba(0,0,0,.85);
+            --shadow-hard-sm: 4px 4px 0 rgba(0,0,0,.85);
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-label: 'Oswald', 'Arial Narrow', sans-serif;
+            --font-mono: 'JetBrains Mono', Consolas, monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: transparent !important;
+            margin: 0; padding: 0;
+            height: 100vh; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-label);
+        }
+
+        /* === WRAPPER === */
+        .obs-wrapper {
+            display: grid;
+            grid-template-columns: 260px 1fr 260px;
+            gap: 24px;
+            max-width: 1800px;
+            width: 100%;
+            padding: 32px;
+            align-items: start;
+        }
+
+        /* === TEAM PANEL — v4 duel-team === */
+        .team-panel { display: flex; flex-direction: column; gap: 12px; }
+        .team-box {
+            border: 3px solid var(--onyx-line);
+            padding: 20px;
+            text-align: center;
+            background: var(--onyx-raised);
+        }
+        .team-box.red { border-color: var(--crimson); }
+        .team-box.blue { border-color: var(--cobalt-bright); }
+        .team-name {
+            font-family: var(--font-label);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            font-size: 13px;
+            color: var(--paper);
+            margin-bottom: 8px;
+        }
+        .team-score {
+            font-family: var(--font-display);
+            font-size: 72px;
+            font-weight: 900;
+            color: var(--bone);
+            line-height: 1;
+        }
+        .team-box.red .team-score { color: var(--crimson); }
+        .team-box.blue .team-score { color: var(--cobalt-bright); }
+
+        /* Player chips */
+        .team-player {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px;
+            background: var(--onyx-raised);
+            border: 2px solid var(--onyx-line);
+            font-family: var(--font-label);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+            color: var(--bone);
+        }
+        .team-box.red + .team-players .team-player { border-left: 3px solid var(--crimson); }
+        .team-box.blue + .team-players .team-player { border-left: 3px solid var(--cobalt-bright); }
+        .team-player img {
+            width: 36px; height: 36px;
+            object-fit: cover;
+            border: 2px solid var(--onyx-line);
+        }
+        .team-player.red-p { border-left: 3px solid var(--crimson); }
+        .team-player.blue-p { border-left: 3px solid var(--cobalt-bright); }
+
+        /* === GRID 5×5 — v4 === */
+        .grid5 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2px;
+            background: var(--onyx-line);
+            border: 2px solid var(--onyx-line);
+        }
+        .jeopardy-header {
+            background: var(--onyx-raised-2);
+            padding: 12px 8px;
+            text-align: center;
+            font-family: var(--font-label);
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--bone);
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            display: flex; align-items: center; justify-content: center;
+            min-height: 54px;
+        }
+        .cell {
+            /* UNCLAIMED = Alabaster / Bone */
+            background: var(--bone);
+            color: var(--onyx);
+            aspect-ratio: 1;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(22px, 3vw, 40px);
+            position: relative;
+            transition: none;
+        }
+        .cell.red {
+            /* DRUŻYNA CZERWONA = Karmazyn */
+            background: var(--crimson);
+            color: var(--bone);
+        }
+        .cell.blue {
+            /* DRUŻYNA NIEBIESKA = Twardy Kobalt #1D3557 */
+            background: var(--cobalt);
+            color: var(--bone);
+        }
+        .cell.failed, .cell.dead {
+            /* ZABLOKOWANE = Głęboki Onyks z X */
+            background: var(--onyx);
+            color: transparent;
+        }
+        .cell.failed::before, .cell.dead::before,
+        .cell.failed::after, .cell.dead::after {
+            content: "";
+            position: absolute;
+            left: 18%; right: 18%; top: 50%;
+            height: 3px;
+            background: var(--paper);
+        }
+        .cell.failed::before, .cell.dead::before { transform: rotate(45deg); }
+        .cell.failed::after, .cell.dead::after { transform: rotate(-45deg); }
+        .cell.active {
+            /* Aktywnie wybrane — outline mint */
+            outline: 3px solid var(--mint);
+            outline-offset: -3px;
+            opacity: .7;
+        }
+
+        /* === QUESTION OVERLAY === */
+        #activeQuestionOverlay {
+            position: fixed; inset: 0;
+            background: rgba(18,17,16,.94);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            z-index: 100;
+            opacity: 0; pointer-events: none;
+            transition: opacity .15s;
+            padding: 48px;
+            text-align: center;
+        }
+        #activeQuestionOverlay.show { opacity: 1; pointer-events: auto; }
+
+        .q-cat {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--mint);
+            background: var(--onyx-raised-2);
+            border: 2px solid var(--onyx-line);
+            padding: 7px 16px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .q-text {
+            background: var(--onyx-line);
+            border-left: 4px solid var(--amber);
+            padding: 22px 28px;
+            font-family: var(--font-label);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: clamp(20px, 3vw, 36px);
+            color: var(--bone);
+            max-width: 1100px;
+            text-align: left;
+            margin-bottom: 28px;
+        }
+        .q-image {
+            display: none;
+            max-width: 55%;
+            max-height: 38vh;
+            border: 3px solid var(--onyx-line);
+            margin-bottom: 28px;
+            object-fit: contain;
+        }
+        .q-answer-reveal {
+            font-family: var(--font-label);
+            font-weight: 700;
+            font-size: clamp(18px, 2.5vw, 30px);
+            color: var(--mint);
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+        .q-answer-reveal .ans-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--paper);
+            display: block;
+            margin-bottom: 4px;
+        }
+    </style>
 </head>
+<body>
 
-<body class="transparent-bg">
-
-    <div class="obs-grid-wrapper">
-
-        <!-- LEWA DRUŻYNA -->
-        <div class="team-side">
+    <div class="obs-wrapper">
+        <!-- LEWA: Drużyna Czerwona -->
+        <div class="team-panel">
             <div class="team-box red">
-                <div class="team-header" id="team1Name">DRUŻYNA CZERWONA</div>
+                <div class="team-name" id="team1Name">DRUŻYNA CZERWONA</div>
                 <div class="team-score" id="team1Score">0</div>
             </div>
-            <div class="team-players-list" id="redTeamPlayers"></div>
+            <div class="team-players" id="redTeamPlayers"></div>
         </div>
 
-        <!-- ŚRODEK - PLANSZA JEOPARDY -->
-        <div class="main-jeopardy-board">
-            <div class="jeopardy-grid" id="jeopardyGridOBS">
-                <!-- Tu wygeneruje sie siatka -->
-            </div>
-
-            <!-- NAKŁADKA PYTANIA -->
-            <div id="activeQuestionOverlay">
-                <div class="big-q-text" id="overlayQText">TU POJAWI SIĘ PYTANIE CZYTANE PRZEZ PROWADZĄCEGO</div>
-                
-                <!-- Opcjonalne zdjęcie pomocnicze -->
-                <img id="overlayQImage" src="" style="display:none; max-width:80%; max-height:40vh; border:4px solid #fff; box-shadow:8px 8px 0 #000; margin-bottom: 30px; object-fit: contain;">
-                
-                <div id="overlayQAnswers" class="q-ans-box"></div>
-            </div>
+        <!-- ŚRODEK: Siatka -->
+        <div style="position:relative;">
+            <div class="grid5" id="jeopardyGridOBS"></div>
         </div>
 
-        <!-- PRAWA DRUŻYNA -->
-        <div class="team-side">
+        <!-- PRAWA: Drużyna Niebieska -->
+        <div class="team-panel">
             <div class="team-box blue">
-                <div class="team-header" id="team2Name">DRUŻYNA NIEBIESKA</div>
+                <div class="team-name" id="team2Name">DRUŻYNA NIEBIESKA</div>
                 <div class="team-score" id="team2Score">0</div>
             </div>
-            <div class="team-players-list" id="blueTeamPlayers"></div>
+            <div class="team-players" id="blueTeamPlayers"></div>
         </div>
+    </div>
 
+    <!-- OVERLAY PYTANIA -->
+    <div id="activeQuestionOverlay">
+        <div class="q-cat" id="overlayQCat">KATEGORIA</div>
+        <div class="q-text" id="overlayQText">Pytanie pojawi się tutaj</div>
+        <img id="overlayQImage" class="q-image" src="" alt="">
+        <div class="q-answer-reveal" id="overlayQAnswers"></div>
     </div>
 
     <script src="/socket.io/socket.io.js"></script>
     <script>
         const socket = io();
-        
-        socket.on('connect', () => {
-            socket.emit('requestState');
-        });
+        socket.on('connect', () => socket.emit('requestState'));
 
         const jeopardyGridOBS = document.getElementById('jeopardyGridOBS');
         const team1Name = document.getElementById('team1Name');
         const team2Name = document.getElementById('team2Name');
         const team1Score = document.getElementById('team1Score');
         const team2Score = document.getElementById('team2Score');
-        
         const activeQuestionOverlay = document.getElementById('activeQuestionOverlay');
         const overlayQText = document.getElementById('overlayQText');
+        const overlayQCat = document.getElementById('overlayQCat');
         const overlayQAnswers = document.getElementById('overlayQAnswers');
-
+        const overlayQImage = document.getElementById('overlayQImage');
         const redTeamPlayers = document.getElementById('redTeamPlayers');
         const blueTeamPlayers = document.getElementById('blueTeamPlayers');
 
-        let lastTeam1Score = 0;
-        let lastTeam2Score = 0;
-
-        // Odbior graczy do listy drużyn
+        // Players
         socket.on('stateUpdate', (players) => {
             redTeamPlayers.innerHTML = '';
             blueTeamPlayers.innerHTML = '';
-
             Object.values(players).forEach(p => {
-                if (p.team === 1) {
-                    let div = document.createElement('div');
-                    div.className = 'team-player red';
-                    div.textContent = p.name;
-                    redTeamPlayers.appendChild(div);
-                } else if (p.team === 2) {
-                    let div = document.createElement('div');
-                    div.className = 'team-player blue';
-                    div.textContent = p.name;
-                    blueTeamPlayers.appendChild(div);
-                }
+                if (p.visible === false) return;
+                if (p.team !== 1 && p.team !== 2) return;
+                const div = document.createElement('div');
+                div.className = 'team-player ' + (p.team === 1 ? 'red-p' : 'blue-p');
+                div.innerHTML = `<img src="${p.image || '/Images/logo.png'}" onerror="this.src='/Images/logo.png'"><span>${p.name.toUpperCase()}</span>`;
+                if (p.team === 1) redTeamPlayers.appendChild(div);
+                if (p.team === 2) blueTeamPlayers.appendChild(div);
             });
         });
 
-        // Odbior planszy głównej
+        // Grid state
         socket.on('gridStateUpdate', (state) => {
-            if(!state) return;
-            
-            // Drużyny
+            if (!state) return;
             team1Name.textContent = state.teams[1].name;
             team2Name.textContent = state.teams[2].name;
-
-            // Animacja punktów jeśli dodano
-            if(state.teams[1].score !== lastTeam1Score) {
-                lastTeam1Score = state.teams[1].score;
-                team1Score.textContent = lastTeam1Score;
-                team1Score.classList.add('pop');
-                setTimeout(() => team1Score.classList.remove('pop'), 300);
-            }
-            if(state.teams[2].score !== lastTeam2Score) {
-                lastTeam2Score = state.teams[2].score;
-                team2Score.textContent = lastTeam2Score;
-                team2Score.classList.add('pop');
-                setTimeout(() => team2Score.classList.remove('pop'), 300);
-            }
-
-            // Siatka
+            team1Score.textContent = state.teams[1].score;
+            team2Score.textContent = state.teams[2].score;
             renderGridOBS(state.categories);
         });
 
-        // Wyświetlenie aktywnego pytania nad całą siatką
+        // Question display
         socket.on('displayGridQuestion', (qData) => {
             overlayQText.textContent = qData.pytanie;
-
-            // Obsluga obrazka
-            const imgEl = document.getElementById('overlayQImage');
-            const podaneZdjecie = qData.zdjecie || qData.img_url;
-
-            if(podaneZdjecie) {
-                imgEl.src = podaneZdjecie;
-                imgEl.style.display = 'block';
+            overlayQCat.textContent = qData.kategoria || 'Kategoria';
+            const img = qData.zdjecie || qData.img_url || '';
+            if (img) {
+                overlayQImage.src = img;
+                overlayQImage.style.display = 'block';
             } else {
-                imgEl.style.display = 'none';
-                imgEl.src = '';
+                overlayQImage.style.display = 'none';
             }
-
+            overlayQAnswers.innerHTML = '';
             activeQuestionOverlay.classList.add('show');
         });
 
         socket.on('hideGridQuestion', () => {
-             activeQuestionOverlay.classList.remove('show');
-             // Upewnij sę że jest schowane na resztę okazji z Gridu
-             setTimeout(() => { overlayQAnswers.classList.remove('show-ans'); overlayQAnswers.innerText = ''; }, 300);
+            activeQuestionOverlay.classList.remove('show');
         });
 
-        socket.on('displayGridCorrectAnswer', (ansText) => {
-             overlayQAnswers.innerText = 'ODP: ' + ansText;
-             overlayQAnswers.classList.add('show-ans');
+        // Show correct answer to host/OBS
+        socket.on('showGridCorrectAnswerToOBS', (ansText) => {
+            overlayQAnswers.innerHTML = `<span class="ans-label">Poprawna odpowiedź</span>${ansText}`;
         });
 
         function renderGridOBS(categories) {
             jeopardyGridOBS.innerHTML = '';
-            if (!categories || categories.length === 0) return;
 
-            // Wypisane nagłówki:
-            for(let c = 0; c < 5; c++) {
-                let h = document.createElement('div');
-                h.className = 'grid-header';
-                h.textContent = categories[c]?.name || '';
-                jeopardyGridOBS.appendChild(h);
-            }
+            // Headers
+            categories.forEach(col => {
+                const head = document.createElement('div');
+                head.className = 'jeopardy-header';
+                head.textContent = col.name;
+                jeopardyGridOBS.appendChild(head);
+            });
 
-            // Teraz klatki w the same order
-            for (let rowIndex = 0; rowIndex < 5; rowIndex++) {
-                for (let colIndex = 0; colIndex < 5; colIndex++) {
-                    let cat = categories[colIndex];
-                    let cell = cat ? cat.cells[rowIndex] : null;
-
-                    let div = document.createElement('div');
-                    
-                    if (cell) {
-                        div.className = `grid-cell cell-${cell.status || 'neutral'}`;
-                        if (cell.status === 'neutral' || cell.status === 'failed' || cell.status === 'red' || cell.status === 'blue') div.textContent = cell.points;
-                        else if (cell.status === 'free') div.textContent = 'FREE';
-                        else div.textContent = ''; // fall-back
-                    } else {
-                        div.className = 'grid-cell';
+            // Rows
+            for (let row = 0; row < 5; row++) {
+                categories.forEach(col => {
+                    const qCell = (col.cells && col.cells[row]) || (col.questions && col.questions[row]);
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    if (qCell) {
+                        cell.textContent = qCell.points;
+                        if (qCell.status === 'red') cell.classList.add('red');
+                        else if (qCell.status === 'blue') cell.classList.add('blue');
+                        else if (qCell.status === 'failed') cell.classList.add('failed');
+                        else if (qCell.status === 'active') cell.classList.add('active');
                     }
-
-                    jeopardyGridOBS.appendChild(div);
-                }
+                    jeopardyGridOBS.appendChild(cell);
+                });
             }
         }
     </script>

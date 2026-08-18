@@ -1,231 +1,205 @@
 <!DOCTYPE html>
 <html lang="pl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ETP GAMES - Edytor Pytań</title>
-    <link rel="stylesheet" href="admin.css">
+    <link rel="icon" href="/Images/faviconlow.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,700&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     <style>
-        .editor-container {
-            background-color: var(--card-bg);
-            padding: 40px;
-            border: 3px solid var(--border-dim);
-            max-width: 900px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .editor-container label {
-            display: block;
-            margin-top: 25px;
-            margin-bottom: 8px;
-            font-weight: 900;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 14px;
-        }
-
-        .dynamic-section {
-            display: none;
-            margin-top: 30px;
-            padding: 30px;
-            background: rgba(0, 0, 0, 0.4);
-            border-left: 5px solid var(--accent);
-            box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.5);
-        }
-
-        .dynamic-section.active {
-            display: block;
-            animation: fadeIn 0.3s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .answer-row {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 15px;
-            align-items: center;
-        }
-
-        .radio-btn {
-            appearance: none;
-            width: 25px;
-            height: 25px;
-            background: #1a1a1a;
-            border: 2px solid var(--border-dim);
-            cursor: pointer;
-            position: relative;
-        }
-
-        .radio-btn:checked {
-            border-color: var(--accent);
-            background: var(--accent);
-        }
-
-        input[type="text"], input[type="number"], select {
-            width: 100%;
-            background: #111;
-            border: 2px solid var(--border-dim);
-            color: #fff;
-            padding: 15px;
-            font-size: 18px;
-            font-weight: 700;
-        }
+        .dynamic-section { display: none; margin-top: 20px; animation: fadeIn 0.3s ease-out forwards; }
+        .dynamic-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
         
-        input[type="text"]:focus, input[type="number"]:focus, select:focus {
-            border-color: var(--accent);
-            outline: none;
-        }
-
-        .mode-switch {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-
-        .mode-switch label {
-            margin: 0;
-            color: #fff;
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-        }
+        .e-box { background: var(--onyx-raised-1); border: 2px solid var(--onyx-line); padding: 30px; }
+        .e-title { font-family: var(--font-display); font-weight: 900; font-size: 32px; color: var(--bone); text-transform: uppercase; margin-bottom: 20px; }
+        .e-desc { font-family: var(--font-label); font-size: 14px; color: var(--paper); margin-bottom: 30px; line-height: 1.5; }
+        
+        .e-step { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .e-step-num { background: var(--amber); color: var(--onyx); font-family: var(--font-mono); font-weight: 700; font-size: 16px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
+        .e-step-label { font-family: var(--font-label); font-weight: 700; font-size: 18px; color: var(--amber); text-transform: uppercase; }
+        
+        .answer-row { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; background: var(--onyx-raised-2); padding: 10px; border: 1px solid var(--onyx-line); }
+        .answer-row b { font-family: var(--font-mono); font-size: 20px; color: var(--bone); width: 24px; text-align: center; }
+        
+        .fam-row { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; }
+        .fam-num { font-family: var(--font-mono); font-weight: 700; font-size: 20px; color: var(--crimson); width: 30px; text-align: right; }
     </style>
 </head>
-
 <body>
-    <nav class="top-nav">
-        <div class="top-nav-left">
-            <img src="/Images/logo.png" alt="ETP" onerror="this.src='/Images/favicon.png'; this.onerror=null;">
-            <h1>ETP GAMES <span>EDYTOR</span></h1>
-        </div>
-        <div class="top-nav-right">
-            <a href="/admin.html" class="nav-btn">ADMIN GRACZY</a>
-            <a href="/grid-admin.html" class="nav-btn">GRID</a>
-            <a href="/familiada-admin.html" class="nav-btn">FAMILIADA</a>
-            <a href="/editor.html" class="nav-btn active" style="color:#ffcc00; border-color:#ffcc00;">EDYTOR PYTAŃ</a>
-        </div>
+    <nav class="appnav">
+      <div class="logo"><span class="mark">E</span>ETP Games <small>Admin</small></div>
+      <div class="tabs">
+        <a href="/admin.html" class="">Admin Graczy</a>
+        <a href="/familiada-admin.html" class="">Familiada</a>
+        <a href="/grid-admin.html" class="">Grid</a>
+        <a href="/zgadnij-admin.html" class="">Zgadnij Czyje</a>
+        <a href="/gorace-krzeslo-admin.html" class="">Gorące Krzesła</a>
+        <a href="/editor.html" class="active special">Edytor Pytań</a>
+      </div>
     </nav>
 
-    <div class="main">
-        <h2 style="text-align:center; color:#ffcc00; text-shadow: 2px 2px 0 #000; font-size:40px;">KREATOR BAZY JSON</h2>
-        <p style="text-align:center; color:#aaa; margin-bottom:40px; font-size: 16px;">
-            Wybierz gatunek i stwórz merytoryczne zaplecze do turnieju. Pytania zostaną wyizolowane od rdzennych plików.
-        </p>
-
-        <div class="editor-container">
-            <label style="font-size:18px; color:#fff;">KROK 1: Wybierz Formułę Pytania</label>
-            <select id="gameMode" onchange="switchMode()" style="border-color:#ffcc00; border-width:3px; background:#000;">
-                <option value="classic">★ KLASYCZNE (Wyświetlane na Środku Ekranu)</option>
-                <option value="grid">▦ GRID (Ukryte na interaktywnej siatce)</option>
-                <option value="familiada">👪 FAMILIADA (Gra zespołowa z ankietą)</option>
-            </select>
-
-            <!-- Cześć dla Klasyka -->
-            <div id="section-classic" class="dynamic-section active">
-                <label>Treść Pytania</label>
-                <input type="text" id="c-question" placeholder="Zadaj pytanie graczom...">
-                
-                <div style="display:flex; gap:20px;">
-                    <div style="flex:1;">
-                        <label>Trudność / Tematyka (Do filtrowania)</label>
-                        <select id="c-difficulty">
-                            <option value="latwe">Łatwe</option>
-                            <option value="srednie">Średnie</option>
-                            <option value="trudne">Trudne</option>
-                        </select>
-                    </div>
-                    <div style="flex:1;">
-                        <label>Kategoria Klasyczna</label>
-                        <input type="text" id="c-category" value="Wiedza Ogólna">
-                    </div>
+    <section class="mod">
+        <div class="wrap" style="max-width: 900px;">
+            <div class="mod-head">
+                <div>
+                    <div class="eyebrow" style="color:var(--amber);">07 / System</div>
+                    <h2>Kreator Bazy Danych <span style="color:var(--paper); font-size:.5em; font-family:var(--font-label); text-transform:uppercase; letter-spacing:.05em;">— Dodawanie pytań</span></h2>
                 </div>
-
-                <hr class="section-divider">
-
-                <div class="mode-switch">
-                    <label><input type="radio" name="c-type" class="radio-btn" value="abcd" checked onchange="toggleClassicType()"> Pytanie Zamknięte (Warianty ABCD)</label>
-                    <label><input type="radio" name="c-type" class="radio-btn" value="open" onchange="toggleClassicType()"> Pytanie Otwarte (Bez wariantów)</label>
-                </div>
-
-                <div id="classic-abcd-wrapper">
-                    <label style="color:#ffcc00;">Zdefiniuj Warianty (Zaznacz poprawne lub zostaw puste by ukryć)</label>
-                    <div class="answer-row">
-                        <input type="radio" name="c-correct" class="radio-btn" value="A" checked> <b style="font-size:24px;">A</b> <input type="text" id="c-optA" placeholder="Odpowiedź A">
-                    </div>
-                    <div class="answer-row">
-                        <input type="radio" name="c-correct" class="radio-btn" value="B"> <b style="font-size:24px;">B</b> <input type="text" id="c-optB" placeholder="Odpowiedź B">
-                    </div>
-                    <div class="answer-row">
-                        <input type="radio" name="c-correct" class="radio-btn" value="C"> <b style="font-size:24px;">C</b> <input type="text" id="c-optC" placeholder="Odpowiedź C">
-                    </div>
-                    <div class="answer-row">
-                        <input type="radio" name="c-correct" class="radio-btn" value="D"> <b style="font-size:24px;">D</b> <input type="text" id="c-optD" placeholder="Odpowiedź D">
-                    </div>
-                </div>
-
-                <div id="classic-open-wrapper" style="display:none;">
-                    <label style="color:#00ffcc;">Poprawna Odpowiedź (Wyświetli się WYŁĄCZNIE dla Hosta jako ściąga)</label>
-                    <input type="text" id="c-openAns" placeholder="Wpisz definitywną odpowiedź na to pytanie...">
-                </div>
+                <p>Wybierz moduł gry i stwórz merytoryczne zaplecze do turnieju. Pytania zostaną wyizolowane od rdzennych plików i zapisane w formacie JSON.</p>
             </div>
 
-            <!-- Cześć dla Grid -->
-            <div id="section-grid" class="dynamic-section" style="border-left-color: var(--blue);">
-                <label>Pytanie Z Ukrytego Kafelka</label>
-                <input type="text" id="g-question" placeholder="Zadaj krótkie pytanie...">
+            <div class="e-box">
+                <div class="e-step">
+                    <div class="e-step-num">1</div>
+                    <div class="e-step-label">Wybierz Formułę Pytania</div>
+                </div>
                 
-                <label style="color:var(--blue)">Prawidłowa Odpowiedź (Tylko do podglądu Hosta)</label>
-                <input type="text" id="g-answer" placeholder="Zdefiniuj odpowiedź by szybko weryfikować gracza...">
-                
-                <div style="display:flex; gap:20px;">
-                    <div style="flex:1;">
-                        <label>Nagłówek Kategorii Siatki</label>
-                        <input type="text" id="g-category" placeholder="Np. Biologia">
-                    </div>
-                    <div style="flex:1;">
-                        <label>Rząd Punktowy Kafelka</label>
-                        <select id="g-difficulty">
-                            <option value="latwe">Górne 2 kafelki (- łatwe)</option>
-                            <option value="srednie">Środkowe 2 kafelki (- średnie)</option>
-                            <option value="trudne">Najniższy kafelek (- trudne)</option>
+                <div class="field">
+                    <div class="ddown">
+                        <select id="gameMode" class="trigger" onchange="switchMode()" style="width:100%; font-size:16px; padding:12px;">
+                            <option value="classic">★ KLASYCZNE (Główne Pytania)</option>
+                            <option value="grid">▦ GRID 5x5 (Kategorie na Siatce)</option>
+                            <option value="familiada">👪 FAMILIADA (Ankieta Zespołowa)</option>
                         </select>
                     </div>
                 </div>
-            </div>
 
-            <!-- Cześć dla Familiada -->
-            <div id="section-familiada" class="dynamic-section" style="border-left-color: var(--red);">
-                <label>Pytanie / Hasło Familiady, Które Przeczyta Host</label>
-                <input type="text" id="f-question" placeholder="Np. Wymień coś, czego nie robisz w windzie...">
-                
-                <label>Mnożnik Punktów Finałowych (Zazwyczaj Runda 1-3 = x1, Czwarta x2 itd.)</label>
-                <input type="number" id="f-multiplier" value="1" min="1" max="10" style="width:150px;">
+                <!-- CLASSIC -->
+                <div id="section-classic" class="dynamic-section active">
+                    <div class="field" style="margin-top: 30px;">
+                        <label>Treść Pytania</label>
+                        <input type="text" id="c-question" class="q-select" placeholder="Zadaj pytanie graczom..." style="width:100%;">
+                    </div>
+                    
+                    <div style="display:flex; gap:20px; margin-top:20px;">
+                        <div class="field" style="flex:1;">
+                            <label>Trudność</label>
+                            <div class="ddown">
+                                <select id="c-difficulty" class="trigger" style="width:100%;">
+                                    <option value="latwe">Łatwe</option>
+                                    <option value="srednie">Średnie</option>
+                                    <option value="trudne">Trudne</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field" style="flex:1;">
+                            <label>Kategoria</label>
+                            <input type="text" id="c-category" class="q-select" value="Wiedza Ogólna" style="width:100%;">
+                        </div>
+                    </div>
 
-                <label style="color:var(--red); margin-top:30px;">Pozycje Ankietowanych (Od Najwyżej Ocenianych)</label>
-                <div id="f-answers-container">
-                    <!-- Javascript wstawi odpowiedź 1 do 6 -->
+                    <div style="border-top: 2px solid var(--onyx-line); margin: 30px 0;"></div>
+
+                    <div style="display:flex; gap:20px; margin-bottom:20px;">
+                        <label style="display:flex; align-items:center; gap:8px; font-family:var(--font-label); color:var(--bone); font-size:14px; text-transform:uppercase;">
+                            <input type="radio" name="c-type" value="abcd" checked onchange="toggleClassicType()"> Pytanie Zamknięte (ABCD)
+                        </label>
+                        <label style="display:flex; align-items:center; gap:8px; font-family:var(--font-label); color:var(--bone); font-size:14px; text-transform:uppercase;">
+                            <input type="radio" name="c-type" value="open" onchange="toggleClassicType()"> Pytanie Otwarte
+                        </label>
+                    </div>
+
+                    <div id="classic-abcd-wrapper">
+                        <label style="font-family:var(--font-label); font-size:12px; color:var(--amber); text-transform:uppercase; margin-bottom:10px; display:block;">Zdefiniuj Warianty (Zaznacz poprawne lub zostaw puste by ukryć)</label>
+                        <div class="answer-row">
+                            <input type="radio" name="c-correct" value="A" checked> <b>A</b> 
+                            <input type="text" id="c-optA" class="q-select" placeholder="Odpowiedź A" style="margin:0; width:100%;">
+                        </div>
+                        <div class="answer-row">
+                            <input type="radio" name="c-correct" value="B"> <b>B</b> 
+                            <input type="text" id="c-optB" class="q-select" placeholder="Odpowiedź B" style="margin:0; width:100%;">
+                        </div>
+                        <div class="answer-row">
+                            <input type="radio" name="c-correct" value="C"> <b>C</b> 
+                            <input type="text" id="c-optC" class="q-select" placeholder="Odpowiedź C" style="margin:0; width:100%;">
+                        </div>
+                        <div class="answer-row">
+                            <input type="radio" name="c-correct" value="D"> <b>D</b> 
+                            <input type="text" id="c-optD" class="q-select" placeholder="Odpowiedź D" style="margin:0; width:100%;">
+                        </div>
+                    </div>
+
+                    <div id="classic-open-wrapper" style="display:none;">
+                        <div class="field">
+                            <label style="color:var(--mint);">Poprawna Odpowiedź (Wyłącznie dla Hosta)</label>
+                            <input type="text" id="c-openAns" class="q-select" placeholder="Wpisz definitywną odpowiedź..." style="width:100%;">
+                        </div>
+                    </div>
                 </div>
-                <button class="btn btn-black" style="margin-top:15px;" onclick="addFamiliadaRow()">+ Dodaj Kolejne Maskowane Hasło</button>
-            </div>
 
-            <div style="margin-top: 40px; text-align: center; border-top: 3px dashed var(--border-dim); padding-top: 30px;">
-                <button class="btn btn-success" style="font-size: 24px; padding: 20px 60px;" onclick="saveJson()">ZAPISZ OBIEKT DO BAZY 💾</button>
-                <div id="saveStatus" style="margin-top: 20px; font-size: 18px; font-weight: bold;"></div>
+                <!-- GRID -->
+                <div id="section-grid" class="dynamic-section">
+                    <div class="field" style="margin-top: 30px;">
+                        <label>Pytanie Z Ukrytego Kafelka</label>
+                        <input type="text" id="g-question" class="q-select" placeholder="Zadaj krótkie pytanie..." style="width:100%;">
+                    </div>
+                    
+                    <div class="field" style="margin-top: 20px;">
+                        <label style="color:var(--cobalt);">Prawidłowa Odpowiedź (Tylko Hosta)</label>
+                        <input type="text" id="g-answer" class="q-select" placeholder="Odpowiedź do weryfikacji gracza..." style="width:100%;">
+                    </div>
+                    
+                    <div style="display:flex; gap:20px; margin-top:20px;">
+                        <div class="field" style="flex:1;">
+                            <label>Nagłówek Kategorii Siatki</label>
+                            <input type="text" id="g-category" class="q-select" placeholder="Np. Biologia" style="width:100%;">
+                        </div>
+                        <div class="field" style="flex:1;">
+                            <label>Poziom Kafelka</label>
+                            <div class="ddown">
+                                <select id="g-difficulty" class="trigger" style="width:100%;">
+                                    <option value="latwe">Górne 2 kafelki (- łatwe)</option>
+                                    <option value="srednie">Środkowe 2 kafelki (- średnie)</option>
+                                    <option value="trudne">Najniższy kafelek (- trudne)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAMILIADA -->
+                <div id="section-familiada" class="dynamic-section">
+                    <div class="field" style="margin-top: 30px;">
+                        <label>Pytanie / Hasło Familiady, Które Przeczyta Host</label>
+                        <input type="text" id="f-question" class="q-select" placeholder="Np. Wymień coś, czego nie robisz w windzie..." style="width:100%;">
+                    </div>
+                    
+                    <div class="field" style="margin-top: 20px;">
+                        <label>Mnożnik Punktów Finałowych</label>
+                        <input type="number" id="f-multiplier" class="q-select" value="1" min="1" max="10" style="width:150px;">
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <label style="font-family:var(--font-label); font-size:12px; color:var(--crimson); text-transform:uppercase; margin-bottom:10px; display:block;">Pozycje Ankietowanych (Od Najwyżej Ocenianych)</label>
+                        <div id="f-answers-container">
+                            <!-- JS wstawia wiersze -->
+                        </div>
+                        <button class="btn outline" style="margin-top:15px;" onclick="addFamiliadaRow()"><i data-lucide="plus"></i> Dodaj Kolejne Maskowane Hasło</button>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px; border-top: 2px dashed var(--onyx-line); padding-top: 30px;">
+                    <div class="e-step">
+                        <div class="e-step-num" style="background:var(--mint);">2</div>
+                        <div class="e-step-label" style="color:var(--mint);">Zapisz Do Bazy Danych</div>
+                    </div>
+                    <button class="btn mint" style="width:100%; font-size:20px; padding:20px; justify-content:center;" onclick="saveJson()">ZAPISZ OBIEKT DO BAZY JSON <i data-lucide="save"></i></button>
+                    <div id="saveStatus" style="margin-top: 15px; font-size: 16px; font-weight: 700; text-align:center; font-family:var(--font-label); text-transform:uppercase;"></div>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
+
+    <footer>
+        <div class="mark">ETP Games</div>
+        <div class="fine">Hard-Edge Noir · System Designu v2.0 · Enter Talk Play</div>
+    </footer>
 
     <script src="/socket.io/socket.io.js"></script>
     <script src="editor.js"></script>
 </body>
-
 </html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBS - Zgadnij Czyje Gracze</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,700&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
+    <style>
+        body { background: transparent !important; margin: 0; padding: 40px; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+        .players-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; width: 100%; max-width: 1400px; }
+        
+        .p-card {
+            background: var(--onyx);
+            border: 3px solid var(--onyx-line);
+            padding: 14px 16px;
+            display: flex; align-items: center; gap: 14px;
+            position: relative; overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .p-avatar {
+            width: 54px; height: 54px;
+            object-fit: cover;
+            border: 3px solid var(--onyx-line);
+            background: var(--onyx-raised);
+        }
+        .p-info {
+            display: flex; flex-direction: column; gap: 2px; flex: 1; overflow: hidden;
+        }
+        .p-name {
+            font-family: var(--font-label);
+            font-weight: 700; font-size: 18px;
+            color: var(--bone); text-transform: uppercase;
+            letter-spacing: .02em;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .p-badge {
+            font-family: var(--font-mono); font-weight: 700; font-size: 10px;
+            padding: 2px 6px; border-radius: 2px; text-transform: uppercase;
+            align-self: flex-start;
+        }
+        .p-score {
+            font-family: var(--font-mono); font-size: 26px; font-weight: 900;
+            color: var(--mint); margin-left: auto;
+        }
+        
+        /* HIGHLIGHTY Z WIĘKSZYM KONTRASTEM */
+        .p-card.playing {
+            border-color: #F2B705 !important;
+            background: linear-gradient(135deg, rgba(242,183,5,0.25) 0%, rgba(20,20,20,0.95) 100%) !important;
+            box-shadow: 0 0 20px rgba(242,183,5,0.4) !important;
+        }
+        .p-card.playing .p-avatar { border-color: #F2B705 !important; }
+        .p-card.playing .p-badge { background: #F2B705; color: #000; }
+        
+        .p-card.guess-left {
+            border-color: #2563EB !important;
+            background: linear-gradient(135deg, rgba(37,99,235,0.35) 0%, rgba(20,20,20,0.95) 100%) !important;
+            box-shadow: 0 0 24px rgba(37,99,235,0.6) !important;
+        }
+        .p-card.guess-left .p-avatar { border-color: #2563EB !important; }
+        .p-card.guess-left .p-badge { background: #2563EB; color: #FFF; }
+        
+        .p-card.guess-right {
+            border-color: #DC2626 !important;
+            background: linear-gradient(135deg, rgba(220,38,38,0.35) 0%, rgba(20,20,20,0.95) 100%) !important;
+            box-shadow: 0 0 24px rgba(220,38,38,0.6) !important;
+        }
+        .p-card.guess-right .p-avatar { border-color: #DC2626 !important; }
+        .p-card.guess-right .p-badge { background: #DC2626; color: #FFF; }
+        
+        .p-card.guess-both {
+            border-color: #10B981 !important;
+            background: linear-gradient(135deg, rgba(16,185,129,0.4) 0%, rgba(20,20,20,0.95) 100%) !important;
+            box-shadow: 0 0 28px rgba(16,185,129,0.7) !important;
+        }
+        .p-card.guess-both .p-avatar { border-color: #10B981 !important; }
+        .p-card.guess-both .p-badge { background: #10B981; color: #000; }
+    </style>
+</head>
+<body class="transparent-bg">
+
+    <div class="players-grid" id="playersGrid"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const grid = document.getElementById('playersGrid');
+        
+        socket.on('zgadnijStateUpdate', (data) => {
+            const players = data.players || [];
+            const state = data.state || {};
+            
+            grid.innerHTML = '';
+            
+            const visiblePlayers = players.filter(p => p.visible !== false && p.visible !== "false");
+            
+            visiblePlayers.forEach(p => {
+                const isLeftComp = state.competitors?.left === p.name;
+                const isRightComp = state.competitors?.right === p.name;
+                const guessedByLeft = state.guesses?.left === p.name;
+                const guessedByRight = state.guesses?.right === p.name;
+                
+                let extraClass = '';
+                let badgeText = '';
+                
+                if (guessedByLeft && guessedByRight) {
+                    extraClass = 'guess-both';
+                    badgeText = 'OBATAN TYP';
+                } else if (guessedByLeft) {
+                    extraClass = 'guess-left';
+                    badgeText = 'TYP L';
+                } else if (guessedByRight) {
+                    extraClass = 'guess-right';
+                    badgeText = 'TYP P';
+                } else if (isLeftComp) {
+                    extraClass = 'playing';
+                    badgeText = 'GRAJĄCY L';
+                } else if (isRightComp) {
+                    extraClass = 'playing';
+                    badgeText = 'GRAJĄCY P';
+                }
+                
+                const pts = state.showPoints ? `<div class="p-score">${state.scores[p.name] || 0}</div>` : '';
+                const badgeHtml = badgeText ? `<div class="p-badge">${badgeText}</div>` : '';
+                
+                const card = document.createElement('div');
+                card.className = `p-card ${extraClass}`;
+                card.innerHTML = `
+                    <img src="${p.image || '/Images/logo.png'}" class="p-avatar" onerror="this.src='/Images/logo.png'">
+                    <div class="p-info">
+                        <div class="p-name">${p.name}</div>
+                        ${badgeHtml}
+                    </div>
+                    ${pts}
+                `;
+                grid.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>

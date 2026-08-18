@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBS - Zgadnij Czyje Set</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,700&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
+    <style>
+        body { background: transparent !important; margin: 0; padding: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .z-wrapper { opacity: 0; transform: scale(0.9); transition: opacity 0.5s, transform 0.5s; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 40px; box-sizing: border-box; }
+        .z-wrapper.visible { opacity: 1; transform: scale(1); }
+        
+        .z-title { font-family: var(--font-display); font-weight: 900; font-size: 60px; color: var(--bone); text-align: center; text-transform: uppercase; margin-bottom: 40px; text-shadow: 0 4px 20px rgba(0,0,0,0.8); }
+        
+        .z-content { display: flex; flex-direction: row; align-items: stretch; justify-content: center; gap: 60px; width: 100%; max-width: 1600px; }
+        
+        .z-player-side { flex: 1; display: flex; flex-direction: column; gap: 20px; align-items: center; justify-content: center; opacity: 0; transform: translateY(20px); transition: opacity 0.3s, transform 0.3s; }
+        .z-player-side.active { opacity: 1; transform: translateY(0); }
+        .z-player-box { background: var(--onyx-raised-2); border: 4px solid var(--onyx-line); padding: 30px; text-align: center; width: 100%; max-width: 400px; display:flex; flex-direction:column; align-items:center; }
+        .z-player-avatar { width: 120px; height: 120px; object-fit: cover; border: 4px solid var(--bone); margin-bottom: 20px; }
+        .z-player-name { font-family: var(--font-label); font-weight: 700; font-size: 32px; color: var(--bone); text-transform: uppercase; }
+        .z-guess-box { background: var(--onyx); border: 4px solid var(--onyx-line); padding: 20px; width: 100%; max-width: 400px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+        .z-guess-label { font-family: var(--font-label); font-size: 16px; font-weight: 700; color: var(--paper); text-transform: uppercase; margin-bottom: 10px; }
+        .z-guess-avatar { width: 80px; height: 80px; object-fit: cover; border: 3px solid var(--onyx-line); margin-bottom: 10px; opacity: 0.5; }
+        .z-guess-box.has-guess { border-color: var(--amber); }
+        .z-guess-box.has-guess .z-guess-avatar { opacity: 1; border-color: var(--amber); }
+        .z-guess-box.correct { border-color: var(--mint); }
+        .z-guess-box.wrong { border-color: var(--crimson); }
+        
+        .z-center { flex: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+        .z-image { max-width: 100%; max-height: 60vh; object-fit: contain; border: 6px solid var(--bone); box-shadow: 0 20px 50px rgba(0,0,0,0.5); transition: filter 0.5s; }
+        .z-image.blurred { filter: blur(20px); }
+        
+        .z-owner-reveal { position: absolute; bottom: -40px; background: var(--mint); color: var(--onyx); padding: 20px 40px; font-family: var(--font-display); font-weight: 900; font-size: 40px; text-transform: uppercase; opacity: 0; transform: translateY(20px); transition: all 0.4s; border: 4px solid var(--onyx); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .z-owner-reveal.show { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="transparent-bg">
+
+    <div class="z-wrapper" id="mainWrapper">
+        <div class="z-title" id="customTitle">Zgadnij czyj to zestaw?</div>
+        
+        <div class="z-content">
+            
+            <!-- Lewy -->
+            <div class="z-player-side" id="leftSide">
+                <div class="z-player-box">
+                    <img src="" class="z-player-avatar" id="leftAvatar">
+                    <div class="z-player-name" id="leftName">GRACZ</div>
+                </div>
+                <div class="z-guess-box" id="leftGuessBox">
+                    <div class="z-guess-label">Wskazuje na:</div>
+                    <img src="" class="z-guess-avatar" id="leftGuessAvatar" style="display:none;">
+                    <div class="z-player-name" id="leftGuessName" style="color:var(--onyx-line-soft);">?</div>
+                </div>
+            </div>
+            
+            <!-- Srodek -->
+            <div class="z-center">
+                <img src="" class="z-image" id="activeSetImage">
+                <div class="z-owner-reveal" id="ownerReveal">To zestaw: <span id="ownerRevealName"></span>!</div>
+            </div>
+            
+            <!-- Prawy -->
+            <div class="z-player-side" id="rightSide">
+                <div class="z-player-box">
+                    <img src="" class="z-player-avatar" id="rightAvatar">
+                    <div class="z-player-name" id="rightName">GRACZ</div>
+                </div>
+                <div class="z-guess-box" id="rightGuessBox">
+                    <div class="z-guess-label">Wskazuje na:</div>
+                    <img src="" class="z-guess-avatar" id="rightGuessAvatar" style="display:none;">
+                    <div class="z-player-name" id="rightGuessName" style="color:var(--onyx-line-soft);">?</div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="sfxWhoosh" src="/Sounds/whoosh.mp3" preload="auto"></audio>
+    <audio id="sfxCorrect" src="/Sounds/correct.mp3" preload="auto"></audio>
+    <audio id="sfxWrong" src="/Sounds/wrong.mp3" preload="auto"></audio>
+    <audio id="sfxDrumroll" src="/Sounds/drumroll.mp3" preload="auto"></audio>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        
+        const mainWrapper = document.getElementById('mainWrapper');
+        const customTitle = document.getElementById('customTitle');
+        const activeSetImage = document.getElementById('activeSetImage');
+        const ownerReveal = document.getElementById('ownerReveal');
+        const ownerRevealName = document.getElementById('ownerRevealName');
+        
+        const leftSide = document.getElementById('leftSide');
+        const leftAvatar = document.getElementById('leftAvatar');
+        const leftName = document.getElementById('leftName');
+        const leftGuessBox = document.getElementById('leftGuessBox');
+        const leftGuessAvatar = document.getElementById('leftGuessAvatar');
+        const leftGuessName = document.getElementById('leftGuessName');
+        
+        const rightSide = document.getElementById('rightSide');
+        const rightAvatar = document.getElementById('rightAvatar');
+        const rightName = document.getElementById('rightName');
+        const rightGuessBox = document.getElementById('rightGuessBox');
+        const rightGuessAvatar = document.getElementById('rightGuessAvatar');
+        const rightGuessName = document.getElementById('rightGuessName');
+        
+        const sfxWhoosh = document.getElementById('sfxWhoosh');
+        const sfxCorrect = document.getElementById('sfxCorrect');
+        const sfxWrong = document.getElementById('sfxWrong');
+        const sfxDrumroll = document.getElementById('sfxDrumroll');
+
+        let lastSetId = null;
+        let lastOwnerRevealState = false;
+
+        function playSound(audioEl, volume = 0.5, enabled = true) {
+            if(!enabled) return;
+            audioEl.volume = volume;
+            audioEl.currentTime = 0;
+            audioEl.play().catch(e => console.log('Audio error', e));
+        }
+
+        socket.on('zgadnijStateUpdate', (data) => {
+            const state = data.state || {};
+            const players = data.players || [];
+            const sets = data.sets || [];
+            
+            // Visibility
+            if(state.isSetVisible) {
+                mainWrapper.classList.add('visible');
+            } else {
+                mainWrapper.classList.remove('visible');
+                // stop drumroll if hidden early
+                sfxDrumroll.pause();
+                sfxDrumroll.currentTime = 0;
+            }
+            
+            // Title
+            customTitle.textContent = state.customTitle || "Zgadnij czyj to zestaw?";
+            
+            // Image & Blur
+            const currentSet = sets.find(s => s.id === state.activeSetId);
+            if(currentSet) {
+                if(lastSetId !== currentSet.id && state.isSetVisible) {
+                    playSound(sfxWhoosh, state.soundVolume, state.soundEnabled);
+                    lastSetId = currentSet.id;
+                }
+                activeSetImage.src = currentSet.image;
+                if(state.isBlurred) activeSetImage.classList.add('blurred');
+                else activeSetImage.classList.remove('blurred');
+            } else {
+                activeSetImage.src = '';
+                lastSetId = null;
+            }
+            
+            // Left Competitor
+            const lComp = players.find(p => p.name === state.competitors.left);
+            if(lComp) {
+                leftSide.classList.add('active');
+                leftAvatar.src = lComp.image;
+                leftName.textContent = lComp.name;
+            } else {
+                leftSide.classList.remove('active');
+            }
+            
+            // Right Competitor
+            const rComp = players.find(p => p.name === state.competitors.right);
+            if(rComp) {
+                rightSide.classList.add('active');
+                rightAvatar.src = rComp.image;
+                rightName.textContent = rComp.name;
+            } else {
+                rightSide.classList.remove('active');
+            }
+            
+            // Guesses
+            const lGuess = players.find(p => p.name === state.guesses.left);
+            if(lGuess) {
+                leftGuessBox.classList.add('has-guess');
+                leftGuessAvatar.src = lGuess.image;
+                leftGuessAvatar.style.display = 'block';
+                leftGuessName.textContent = lGuess.name;
+                leftGuessName.style.color = 'var(--bone)';
+            } else {
+                leftGuessBox.classList.remove('has-guess');
+                leftGuessAvatar.style.display = 'none';
+                leftGuessName.textContent = '?';
+                leftGuessName.style.color = 'var(--onyx-line-soft)';
+            }
+            
+            const rGuess = players.find(p => p.name === state.guesses.right);
+            if(rGuess) {
+                rightGuessBox.classList.add('has-guess');
+                rightGuessAvatar.src = rGuess.image;
+                rightGuessAvatar.style.display = 'block';
+                rightGuessName.textContent = rGuess.name;
+                rightGuessName.style.color = 'var(--bone)';
+            } else {
+                rightGuessBox.classList.remove('has-guess');
+                rightGuessAvatar.style.display = 'none';
+                rightGuessName.textContent = '?';
+                rightGuessName.style.color = 'var(--onyx-line-soft)';
+            }
+            
+            // Owner Reveal Logic
+            leftGuessBox.classList.remove('correct', 'wrong');
+            rightGuessBox.classList.remove('correct', 'wrong');
+            
+            if(state.showAnswers && currentSet) {
+                ownerRevealName.textContent = currentSet.owner;
+                ownerReveal.classList.add('show');
+                
+                if(!lastOwnerRevealState && state.isSetVisible) {
+                    playSound(sfxDrumroll, state.soundVolume, state.soundEnabled);
+                    lastOwnerRevealState = true;
+                    
+                    // Delay check marks and sounds
+                    setTimeout(() => {
+                        const ownerLower = currentSet.owner.toLowerCase();
+                        let anyCorrect = false;
+                        
+                        if(state.guesses.left) {
+                            if(state.guesses.left.toLowerCase() === ownerLower) { leftGuessBox.classList.add('correct'); anyCorrect = true; }
+                            else { leftGuessBox.classList.add('wrong'); }
+                        }
+                        
+                        if(state.guesses.right) {
+                            if(state.guesses.right.toLowerCase() === ownerLower) { rightGuessBox.classList.add('correct'); anyCorrect = true; }
+                            else { rightGuessBox.classList.add('wrong'); }
+                        }
+                        
+                        if(anyCorrect) playSound(sfxCorrect, state.soundVolume, state.soundEnabled);
+                        else playSound(sfxWrong, state.soundVolume, state.soundEnabled);
+                        
+                    }, 2500); // Wait for drumroll
+                } else if(lastOwnerRevealState) {
+                    // Already revealed, just show colors instantly
+                    const ownerLower = currentSet.owner.toLowerCase();
+                    if(state.guesses.left) {
+                        if(state.guesses.left.toLowerCase() === ownerLower) leftGuessBox.classList.add('correct');
+                        else leftGuessBox.classList.add('wrong');
+                    }
+                    if(state.guesses.right) {
+                        if(state.guesses.right.toLowerCase() === ownerLower) rightGuessBox.classList.add('correct');
+                        else rightGuessBox.classList.add('wrong');
+                    }
+                }
+            } else {
+                ownerReveal.classList.remove('show');
+                lastOwnerRevealState = false;
+            }
+        });
+    </script>
+</body>
+</html>

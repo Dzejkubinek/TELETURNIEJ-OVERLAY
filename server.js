@@ -4,7 +4,161 @@ const { Server } = require('socket.io');
 const path = require('path');
 const cors = require('cors');
 const fs = require('fs');
-const { ensureCached, precacheAllImages } = require('./imageCache');
+const { ensureCached, precacheAllImages } = require('./lib/imageCache');
+const multer = require('multer');
+
+// Configure multer storage for Zgadnij mode
+const storage = multer.diskStorage({
+    destination: function (req, file, cb) {
+        if (req.path.includes('upload-player')) {
+            const dir = path.join(__dirname, 'public', 'players');
+            if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+            cb(null, dir);
+        } else {
+            const category = req.body.category || 'Bez kategorii';
+            const dir = path.join(__dirname, 'public', 'sets', category);
+            if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+            cb(null, dir);
+        }
+    },
+    filename: function (req, file, cb) {
+        const ext = path.extname(file.originalname);
+        if (req.path.includes('upload-player')) {
+            const name = req.body.name || 'unnamed';
+            cb(null, `${name}${ext}`);
+        } else {
+            const owner = req.body.owner || 'unnamed';
+            const description = req.body.description || '';
+            const filename = description ? `${owner}__${description}${ext}` : `${owner}${ext}`;
+            cb(null, filename);
+        }
+    }
+});
+const upload = multer({ storage: storage });
+
+function scanPlayers() {
+    const dir = path.join(__dirname, 'public', 'players');
+    if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+    }
+    const results = [];
+    const list = fs.readdirSync(dir, { withFileTypes: true });
+    list.forEach(file => {
+        if (!file.isDirectory()) {
+            const ext = path.extname(file.name).toLowerCase();
+            if (['.png', '.jpg', '.jpeg', '.gif', '.webp'].includes(ext)) {
+                const name = path.basename(file.name, ext);
+                results.push({
+                    name,
+                    image: '/players/' + file.name
+                });
+            }
+        }
+    });
+    return results;
+}
+
+function scanSets(dir, baseDir = '') {
+    let results = [];
+    if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+        return results;
+    }
+    const list = fs.readdirSync(dir, { withFileTypes: true });
+    list.forEach(file => {
+        const relativePath = path.join(baseDir, file.name);
+        const fullPath = path.join(dir, file.name);
+        if (file.isDirectory()) {
+            results = results.concat(scanSets(fullPath, relativePath));
+        } else {
+            const ext = path.extname(file.name).toLowerCase();
+            if (['.png', '.jpg', '.jpeg', '.gif', '.webp'].includes(ext)) {
+                const nameWithoutExt = path.basename(file.name, ext);
+                let owner = nameWithoutExt;
+                let description = '';
+                if (nameWithoutExt.includes('__')) {
+                    const parts = nameWithoutExt.split('__');
+                    owner = parts[0];
+                    description = parts[1];
+                }
+                let category = 'Bez kategorii';
+                if (baseDir) {
+                    category = baseDir.replace(/\\/g, '/');
+                }
+                results.push({
+                    id: 'sets/' + relativePath.replace(/\\/g, '/'),
+                    image: '/sets/' + relativePath.replace(/\\/g, '/'),
+                    category,
+                    owner,
+                    description
+                });
+            }
+        }
+    });
+    return results;
+}
+
+const ZGADNIJ_FILE = path.join(__dirname, 'data', 'data_zgadnij.json');
+let zgadnijState = {
+    activeSetId: null,
+    isSetVisible: false,
+    customTitle: "Zgadnij czyj to zestaw?",
+    competitors: { left: null, right: null },
+    guesses: { left: null, right: null },
+    scores: {},
+    roundHistory: [],
+    isRevealed: false,
+    showAnswers: false,
+    showPoints: false,
+    isBlurred: true,
+    activeResponder: null,
+    soundVolume: 0.5,
+    soundEnabled: true,
+    playedSets: []
+};
+
+if (fs.existsSync(ZGADNIJ_FILE)) {
+    try {
+        zgadnijState = JSON.parse(fs.readFileSync(ZGADNIJ_FILE, 'utf8'));
+    } catch (e) {
+        console.error("Błąd przy ładowaniu zapisu Zgadnij. Startuję nową grę.", e);
+    }
+}
+
+function saveZgadnij() {
+    fs.writeFileSync(ZGADNIJ_FILE, JSON.stringify(zgadnijState, null, 2), 'utf8');
+}
+
+setInterval(() => {
+    if (zgadnijState && zgadnijState.autoCycleHistory && zgadnijState.roundHistory && zgadnijState.roundHistory.length > 0) {
+        const maxPage = Math.max(1, Math.ceil(zgadnijState.roundHistory.length / 5));
+        zgadnijState.historyPage = ((zgadnijState.historyPage || 1) % maxPage) + 1;
+        saveZgadnij();
+        broadcastZgadnijState();
+    }
+}, 5000);
+
+function recalculateZgadnijScores() {
+    zgadnijState.scores = {};
+    const currentPlayers = scanPlayers();
+    currentPlayers.forEach(p => {
+        zgadnijState.scores[p.name] = 0;
+    });
+
+    zgadnijState.roundHistory.forEach(round => {
+        if (round.competitorLeft && round.guessLeft && round.owner) {
+            if (round.guessLeft.toLowerCase() === round.owner.toLowerCase()) {
+                zgadnijState.scores[round.competitorLeft] = (zgadnijState.scores[round.competitorLeft] || 0) + 1;
+            }
+        }
+        if (round.competitorRight && round.guessRight && round.owner) {
+            if (round.guessRight.toLowerCase() === round.owner.toLowerCase()) {
+                zgadnijState.scores[round.competitorRight] = (zgadnijState.scores[round.competitorRight] || 0) + 1;
+            }
+        }
+    });
+}
+
 
 const app = express();
 const server = http.createServer(app);
@@ -17,17 +171,51 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/sounds', express.static(path.join(__dirname, 'Sound')));
 app.use(express.json());
 
-const PLAYERS_FILE = path.join(__dirname, 'data_players.json');
-const GRID_FILE = path.join(__dirname, 'data_grid.json');
-const FAMILIADA_FILE = path.join(__dirname, 'data_familiada.json');
+// Przekierowania dla wygody
+app.get('/dashboard', (req, res) => {
+    res.redirect('/admin.html');
+});
+app.get('/admin', (req, res) => {
+    res.redirect('/admin.html');
+});
+const PLAYERS_FILE = path.join(__dirname, 'data', 'data_players.json');
+const GRID_FILE = path.join(__dirname, 'data', 'data_grid.json');
+const FAMILIADA_FILE = path.join(__dirname, 'data', 'data_familiada.json');
 let players = {};
-if (fs.existsSync(PLAYERS_FILE)) {
-    try {
-        players = JSON.parse(fs.readFileSync(PLAYERS_FILE, 'utf8'));
-    } catch (e) {
-        console.error("Nie można załadować graczy z dysku. Startuję z czystą kartą.", e);
+
+function syncAndGetPlayers() {
+    const scanned = scanPlayers();
+    let playersData = {};
+    if (fs.existsSync(PLAYERS_FILE)) {
+        try {
+            playersData = JSON.parse(fs.readFileSync(PLAYERS_FILE, 'utf8'));
+        } catch (e) {
+            console.error("Error reading PLAYERS_FILE", e);
+        }
     }
+
+    const merged = {};
+    scanned.forEach(sp => {
+        const key = sp.name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+        const existing = playersData[key] || {};
+        merged[key] = {
+            id: key,
+            name: sp.name,
+            image: sp.image,
+            points: existing.points !== undefined ? existing.points : 0,
+            lives: existing.lives !== undefined ? existing.lives : 3,
+            team: existing.team !== undefined ? existing.team : 0,
+            visible: existing.visible !== false // default true
+        };
+    });
+
+    players = merged;
+    savePlayers();
+    return merged;
 }
+
+// Synchronizacja przy starcie serwera
+syncAndGetPlayers();
 
 let gridState = {
     teams: {
@@ -85,6 +273,67 @@ function saveFamiliada() {
     fs.writeFileSync(FAMILIADA_FILE, JSON.stringify(familiadaState, null, 2), 'utf8');
 }
 
+const GORACE_KRZESLO_FILE = path.join(__dirname, 'data', 'data_gorace_krzeslo.json');
+let goraceKrzesloState = {
+    phase: 'setup', // 'setup', 'active', 'ended'
+    playerA: { id: 'p1', name: 'GRACZ A', image: '/Images/logo.png' },
+    playerB: { id: 'p2', name: 'GRACZ B', image: '/Images/logo.png' },
+    activeTurn: 'A', // 'A' lub 'B'
+    roundTimeLimit: 30,
+    timerA: 30,
+    timerB: 30,
+    currentTimer: 30,
+    timerRunning: false,
+    resetTimerOnSkip: false,
+    selectedCategory: 'Popkultura i Film',
+    currentPhrase: '',
+    usedPhrases: [],
+    loser: null,
+    overlayVisible: true
+};
+
+if (fs.existsSync(GORACE_KRZESLO_FILE)) {
+    try {
+        goraceKrzesloState = JSON.parse(fs.readFileSync(GORACE_KRZESLO_FILE, 'utf8'));
+    } catch (e) {
+        console.error("Błąd przy ładowaniu zapisu Gorącego Krzesła.", e);
+    }
+}
+
+function saveGoraceKrzeslo() {
+    fs.writeFileSync(GORACE_KRZESLO_FILE, JSON.stringify(goraceKrzesloState, null, 2), 'utf8');
+}
+
+function loadGoraceKrzeslaCategories() {
+    let file = path.join(__dirname, 'Pytania_Gorace_Krzesla', 'hasla.json');
+    if (!fs.existsSync(file)) {
+        file = path.join(__dirname, 'Pytania_Gorace_Krzesla', 'Archive', 'hasla.json');
+    }
+    if (fs.existsSync(file)) {
+        try {
+            return JSON.parse(fs.readFileSync(file, 'utf8'));
+        } catch(e) {
+            console.error('Błąd czytania haseł Gorące Krzesła', e);
+        }
+    }
+    return {};
+}
+
+function drawNextPhrase(categoryName) {
+    const categories = loadGoraceKrzeslaCategories();
+    const pool = categories[categoryName] || [];
+    if (pool.length === 0) return "Brak haseł w kategorii";
+
+    const available = pool.filter(p => !goraceKrzesloState.usedPhrases.includes(p));
+    if (available.length === 0) {
+        goraceKrzesloState.usedPhrases = [];
+        return pool[Math.floor(Math.random() * pool.length)];
+    }
+    const drawn = available[Math.floor(Math.random() * available.length)];
+    goraceKrzesloState.usedPhrases.push(drawn);
+    return drawn;
+}
+
 function checkMissingImage(filename) {
     if (!filename) return;
     const cleanName = filename.replace('img:', '');
@@ -123,27 +372,37 @@ app.get('/api/questions', (req, res) => {
     const dir = path.join(__dirname, 'Pytania');
     if (!fs.existsSync(dir)) fs.mkdirSync(dir);
 
-    fs.readdir(dir, (err, files) => {
-        if (err) return res.status(500).json({ error: 'Błąd odczytu folderu z pytaniami' });
+    let questionsData = [];
+    let allParsedQuestions = [];
 
-        const jsonFiles = files.filter(f => f.endsWith('.json'));
-        const questionsData = jsonFiles.map(file => {
-            try {
-                const content = fs.readFileSync(path.join(dir, file), 'utf8');
-                return { file, data: JSON.parse(content) };
-            } catch (e) {
-                return { file, error: 'Błąd parsowania JSON' };
+    function readQuestionsDir(d) {
+        if (!fs.existsSync(d)) return;
+        const entries = fs.readdirSync(d, { withFileTypes: true });
+        entries.forEach(entry => {
+            const fullPath = path.join(d, entry.name);
+            if (entry.isDirectory()) {
+                readQuestionsDir(fullPath);
+            } else if (entry.name.endsWith('.json')) {
+                try {
+                    const content = fs.readFileSync(fullPath, 'utf8');
+                    let parsed = JSON.parse(content);
+                    if (!Array.isArray(parsed)) parsed = [parsed];
+                    questionsData.push({ file: entry.name, data: parsed });
+                    allParsedQuestions.push(...parsed);
+                } catch (e) {
+                    questionsData.push({ file: entry.name, error: 'Błąd parsowania JSON' });
+                }
             }
         });
+    }
 
-        const allParsedQuestions = questionsData
-            .filter(d => !d.error)
-            .flatMap(d => d.data);
-
+    try {
+        readQuestionsDir(dir);
         verifyImages(allParsedQuestions);
-
         res.json({ files: questionsData, allLoadedQuestions: allParsedQuestions });
-    });
+    } catch (err) {
+        res.status(500).json({ error: 'Błąd odczytu folderu z pytaniami' });
+    }
 });
 
 // Endpoint dedykowany dla Trybu Siatki (Pytania Otwarte i Zdjęcia)
@@ -246,6 +505,49 @@ app.post('/api/save-question', (req, res) => {
     }
 });
 
+function broadcastZgadnijState() {
+    io.emit('zgadnijStateUpdate', {
+        state: zgadnijState,
+        players: Object.values(players),
+        sets: scanSets(path.join(__dirname, 'public', 'sets'))
+    });
+}
+
+function broadcastGoraceKrzesloState() {
+    io.emit('goraceKrzesloStateUpdate', {
+        state: goraceKrzesloState,
+        players: Object.values(players),
+        globalPlayers: players,
+        categories: loadGoraceKrzeslaCategories()
+    });
+}
+
+app.get('/gorace-krzeslo', (req, res) => {
+    res.redirect('/gorace-krzeslo-admin.html');
+});
+app.get('/gorace-krzeslo-admin', (req, res) => {
+    res.redirect('/gorace-krzeslo-admin.html');
+});
+app.get('/api/gorace-krzeslo-categories', (req, res) => {
+    res.json(loadGoraceKrzeslaCategories());
+});
+
+app.post('/api/zgadnij/upload-player', upload.single('image'), (req, res) => {
+    // Synchronizuj graczy po dodaniu nowego
+    syncAndGetPlayers();
+    io.emit('stateUpdate', players);
+    io.emit('zgadnijStateUpdate', {
+        state: zgadnijState,
+        players: Object.values(players),
+        sets: scanSets(path.join(__dirname, 'public', 'sets'))
+    });
+    res.json({ success: true, message: 'Gracz dodany pomyślnie' });
+});
+
+app.post('/api/zgadnij/upload-set', upload.single('image'), (req, res) => {
+    res.json({ success: true, message: 'Zestaw dodany pomyślnie' });
+});
+
 io.on('connection', (socket) => {
     console.log('Nowe połączenie:', socket.id);
 
@@ -253,12 +555,275 @@ io.on('connection', (socket) => {
     socket.emit('usedQuestionsUpdate', Array.from(usedQuestions));
     socket.emit('gridStateUpdate', gridState);
     socket.emit('familiadaState', familiadaState);
+    socket.emit('zgadnijStateUpdate', {
+        state: zgadnijState,
+        players: Object.values(players),
+        sets: scanSets(path.join(__dirname, 'public', 'sets'))
+    });
+    socket.emit('goraceKrzesloStateUpdate', {
+        state: goraceKrzesloState,
+        players: Object.values(players),
+        globalPlayers: players,
+        categories: loadGoraceKrzeslaCategories()
+    });
 
     socket.on('requestState', () => {
         socket.emit('stateUpdate', players);
         socket.emit('usedQuestionsUpdate', Array.from(usedQuestions));
         socket.emit('gridStateUpdate', gridState);
         socket.emit('familiadaState', familiadaState);
+        socket.emit('zgadnijStateUpdate', {
+            state: zgadnijState,
+            players: Object.values(players),
+            sets: scanSets(path.join(__dirname, 'public', 'sets'))
+        });
+        socket.emit('goraceKrzesloStateUpdate', {
+            state: goraceKrzesloState,
+            players: Object.values(players),
+            globalPlayers: players,
+            categories: loadGoraceKrzeslaCategories()
+        });
+    });
+
+    socket.on('zgadnijRequestState', () => {
+        socket.emit('zgadnijStateUpdate', {
+            state: zgadnijState,
+            players: Object.values(players),
+            sets: scanSets(path.join(__dirname, 'public', 'sets'))
+        });
+    });
+
+    socket.on('zgadnijSetActiveSet', (setId) => {
+        zgadnijState.activeSetId = setId;
+        zgadnijState.isSetVisible = false;
+        zgadnijState.isRevealed = false;
+        zgadnijState.showAnswers = false; // also hide answers for the new set by default
+        zgadnijState.isBlurred = true;
+        zgadnijState.activeResponder = null;
+        saveZgadnij();
+        broadcastZgadnijState();
+    });
+
+    socket.on('zgadnijSetObsVisibility', (visible) => {
+        zgadnijState.isSetVisible = visible;
+        if (visible) {
+            zgadnijState.isBlurred = false;
+        } else {
+            zgadnijState.isBlurred = true;
+        }
+        saveZgadnij();
+        broadcastZgadnijState();
+    });
+
+    socket.on('zgadnijSetBlur', (blurred) => {
+        zgadnijState.isBlurred = blurred;
+        saveZgadnij();
+        broadcastZgadnijState();
+    });
+
+    socket.on('zgadnijSetCustomTitle', (title) => {
+        zgadnijState.customTitle = title;
+        saveZgadnij();
+        broadcastZgadnijState();
+    });
+
+    socket.on('zgadnijSetHistoryPage', (page) => {
+        zgadnijState.historyPage = Math.max(1, parseInt(page) || 1);
+        saveZgadnij();
+        broadcastZgadnijState();
+    });
+
+    socket.on('zgadnijToggleAutoCycle', () => {
+        zgadnijState.autoCycleHistory = !zgadnijState.autoCycleHistory;
+        saveZgadnij();
+        broadcastZgadnijState();
+    });
+
+    socket.on('zgadnijSetCompetitor', ({ side, name }) => {
+        if (side === 'left' || side === 'right') {
+            zgadnijState.competitors[side] = name;
+            zgadnijState.guesses[side] = null;
+            saveZgadnij();
+            broadcastZgadnijState();
+        }
+    });
+
+    socket.on('zgadnijSetGuess', ({ side, name }) => {
+        if (side === 'left' || side === 'right') {
+            zgadnijState.guesses[side] = name;
+            saveZgadnij();
+            broadcastZgadnijState();
+        }
+    });
+
+    socket.on('zgadnijRevealOwner', () => {
+        const sets = scanSets(path.join(__dirname, 'public', 'sets'));
+        const activeSet = sets.find(s => s.id === zgadnijState.activeSetId);
+        
+        if (activeSet) {
+            zgadnijState.roundHistory.push({
+                setId: activeSet.id,
+                image: activeSet.image,
+                category: activeSet.category,
+                owner: activeSet.owner,
+                description: activeSet.description,
+                competitorLeft: zgadnijState.competitors.left,
+                competitorRight: zgadnijState.competitors.right,
+                guessLeft: zgadnijState.guesses.left,
+                guessRight: zgadnijState.guesses.right,
+                isRevealed: true
+            });
+            
+            if (!zgadnijState.playedSets.includes(activeSet.id)) {
+                zgadnijState.playedSets.push(activeSet.id);
+            }
+            
+            zgadnijState.isSetVisible = true;
+            zgadnijState.isBlurred = false;
+            
+            recalculateZgadnijScores();
+            saveZgadnij();
+            broadcastZgadnijState();
+            
+            // We no longer reveal the answer immediately or play the sound here
+        }
+    });
+
+    socket.on('zgadnijToggleAnswers', () => {
+        zgadnijState.showAnswers = !zgadnijState.showAnswers;
+        if (zgadnijState.showAnswers) {
+            // Check if anyone was right to play the sound
+            const sets = scanSets(path.join(__dirname, 'public', 'sets'));
+            const activeSet = sets.find(s => s.id === zgadnijState.activeSetId);
+            if (activeSet) {
+                let hasCorrect = false;
+                if (zgadnijState.guesses.left && zgadnijState.guesses.left.toLowerCase() === activeSet.owner.toLowerCase()) hasCorrect = true;
+                if (zgadnijState.guesses.right && zgadnijState.guesses.right.toLowerCase() === activeSet.owner.toLowerCase()) hasCorrect = true;
+                
+                if (hasCorrect) {
+                    io.emit('zgadnijSoundTriggered', { type: 'correct' });
+                } else {
+                    io.emit('zgadnijSoundTriggered', { type: 'reveal' });
+                }
+            }
+        }
+        saveZgadnij();
+        broadcastZgadnijState();
+    });
+
+    socket.on('zgadnijTogglePoints', () => {
+        zgadnijState.showPoints = !zgadnijState.showPoints;
+        saveZgadnij();
+        broadcastZgadnijState();
+    });
+
+    socket.on('zgadnijEditRoundHistory', ({ roundIndex, guessLeft, guessRight }) => {
+        if (zgadnijState.roundHistory[roundIndex]) {
+            zgadnijState.roundHistory[roundIndex].guessLeft = guessLeft;
+            zgadnijState.roundHistory[roundIndex].guessRight = guessRight;
+            recalculateZgadnijScores();
+            saveZgadnij();
+            broadcastZgadnijState();
+        }
+    });
+
+    socket.on('zgadnijDeleteRoundHistory', (roundIndex) => {
+        if (zgadnijState.roundHistory[roundIndex]) {
+            zgadnijState.roundHistory.splice(roundIndex, 1);
+            recalculateZgadnijScores();
+            saveZgadnij();
+            broadcastZgadnijState();
+        }
+    });
+
+    socket.on('zgadnijRollResponder', () => {
+        const options = [];
+        if (zgadnijState.competitors.left) options.push(zgadnijState.competitors.left);
+        if (zgadnijState.competitors.right) options.push(zgadnijState.competitors.right);
+        
+        if (options.length > 0) {
+            const winner = options[Math.floor(Math.random() * options.length)];
+            zgadnijState.activeResponder = winner;
+            saveZgadnij();
+            broadcastZgadnijState();
+            io.emit('zgadnijResponderRolled', winner);
+            io.emit('zgadnijSoundTriggered', { type: 'roll' });
+
+            setTimeout(() => {
+                if (zgadnijState.activeResponder === winner) {
+                    zgadnijState.activeResponder = null;
+                    broadcastZgadnijState();
+                }
+            }, 5000);
+        }
+    });
+
+    socket.on('zgadnijUpdateScore', ({ playerName, amount }) => {
+        zgadnijState.scores[playerName] = (zgadnijState.scores[playerName] || 0) + amount;
+        saveZgadnij();
+        
+        const key = playerName.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+        if (players[key]) {
+            players[key].points = (players[key].points || 0) + amount;
+            savePlayers();
+            io.emit('stateUpdate', players);
+        }
+        
+        broadcastZgadnijState();
+    });
+
+    socket.on('zgadnijSetScore', ({ playerName, score }) => {
+        zgadnijState.scores[playerName] = score;
+        saveZgadnij();
+        
+        const key = playerName.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+        if (players[key]) {
+            players[key].points = score;
+            savePlayers();
+            io.emit('stateUpdate', players);
+        }
+        
+        broadcastZgadnijState();
+    });
+
+    socket.on('zgadnijRescanFiles', () => {
+        syncAndGetPlayers();
+        io.emit('stateUpdate', players);
+        broadcastZgadnijState();
+        broadcastGoraceKrzesloState();
+    });
+
+    socket.on('togglePlayerVisibility', (playerId) => {
+        if (players[playerId]) {
+            players[playerId].visible = players[playerId].visible !== false ? false : true;
+            savePlayers();
+            io.emit('stateUpdate', players);
+            broadcastZgadnijState();
+            broadcastGoraceKrzesloState();
+        }
+    });
+
+    socket.on('zgadnijResetGame', () => {
+        zgadnijState.activeSetId = null;
+        zgadnijState.isSetVisible = false;
+        zgadnijState.competitors = { left: null, right: null };
+        zgadnijState.guesses = { left: null, right: null };
+        zgadnijState.scores = {};
+        zgadnijState.roundHistory = [];
+        zgadnijState.isRevealed = false;
+        zgadnijState.isBlurred = true;
+        zgadnijState.activeResponder = null;
+        zgadnijState.playedSets = [];
+        recalculateZgadnijScores();
+        saveZgadnij();
+        broadcastZgadnijState();
+    });
+
+    socket.on('zgadnijUpdateAudioSettings', ({ enabled, volume }) => {
+        zgadnijState.soundEnabled = enabled;
+        zgadnijState.soundVolume = volume;
+        saveZgadnij();
+        broadcastZgadnijState();
     });
 
     socket.on('setPlayer', (data) => {
@@ -291,7 +856,8 @@ io.on('connection', (socket) => {
     // Przypisanie do drużyny w Familiadzie
     socket.on('familiadaAddPlayerToTeam', (data) => {
         const { id, name, side } = data;
-        let pObj = { id, name };
+        const img = players[id] ? players[id].image : '/Images/logo.png';
+        let pObj = { id, name, image: img };
         
         familiadaState.teamLeftPlayers = familiadaState.teamLeftPlayers.filter(p => p.id !== id);
         familiadaState.teamRightPlayers = familiadaState.teamRightPlayers.filter(p => p.id !== id);
@@ -380,7 +946,7 @@ io.on('connection', (socket) => {
 
     // Wysłanie pytania do OBS
     socket.on('showQuestion', (questionData) => {
-        // questionData = { id, pytanie, warianty: {A, B, C, D} } - bez poprawnej!
+        io.emit('showQuestion', questionData);
         io.emit('displayQuestion', questionData);
     });
 
@@ -405,6 +971,7 @@ io.on('connection', (socket) => {
         // Zaznacz jako zużyte i wyślij
         usedQuestions.add(drawnQuestion.id);
         io.emit('usedQuestionsUpdate', Array.from(usedQuestions));
+        io.emit('showQuestion', drawnQuestion);
         io.emit('displayQuestion', drawnQuestion);
 
         if (drawnQuestion.audio) {
@@ -446,10 +1013,16 @@ io.on('connection', (socket) => {
         
     });
 
+    // GRID 5x5 Odpowiedź na OBS
+    socket.on('showGridCorrectAnswer', (ansText) => {
+        io.emit('showGridCorrectAnswerToOBS', ansText);
+    });
+
     // Pokaż poprawną odpowiedź (Tryb 1)
     socket.on('showCorrectAnswerClassic', (letter) => {
+        io.emit('showCorrectAnswerClassic', letter);
         io.emit('highlightCorrectAnswer', letter);
-        io.emit('playSound', 'good'); // Dodatkowo trąbka "Wygrał" by zrobić hype
+        io.emit('playSound', 'good'); // Dodatkowo dźwięk wygranej
     });
 
 
@@ -555,21 +1128,31 @@ io.on('connection', (socket) => {
 
     // Załadowanie losowego pytania
     socket.on('familiadaLoadQuestion', () => {
-        // WYMUSZONE LADOWANIE Z DYSKU (LIVE) - BRAK CACHE!
+        // WYMUSZONE LADOWANIE Z DYSKU (LIVE) - REKURENCYJNIE!
         const dir = path.join(__dirname, 'Pytania_Familiada');
         let tryLoadedQuestions = [];
-        if (fs.existsSync(dir)) {
-            const files = fs.readdirSync(dir).filter(f => f.endsWith('.json'));
-            tryLoadedQuestions = files.flatMap(file => {
-                try {
-                    const content = fs.readFileSync(path.join(dir, file), 'utf8');
-                    let parsed = JSON.parse(content);
-                    return Array.isArray(parsed) ? parsed : [parsed];
-                } catch(e) { return []; }
+        
+        function readFamiliadaFiles(d) {
+            if (!fs.existsSync(d)) return;
+            const entries = fs.readdirSync(d, { withFileTypes: true });
+            entries.forEach(entry => {
+                const fullPath = path.join(d, entry.name);
+                if (entry.isDirectory()) {
+                    readFamiliadaFiles(fullPath);
+                } else if (entry.name.endsWith('.json')) {
+                    try {
+                        const content = fs.readFileSync(fullPath, 'utf8');
+                        let parsed = JSON.parse(content);
+                        if (Array.isArray(parsed)) tryLoadedQuestions.push(...parsed);
+                        else tryLoadedQuestions.push(parsed);
+                    } catch(e) {}
+                }
             });
-            // Akceptuj tylko te obiekty, w których istnieje pytanie i lista odpowiedzi
-            familiadaAllQuestions = tryLoadedQuestions.filter(q => q && (q.question || q.pytanie));
         }
+        
+        readFamiliadaFiles(dir);
+        // Akceptuj tylko te obiekty, w których istnieje pytanie i lista odpowiedzi
+        familiadaAllQuestions = tryLoadedQuestions.filter(q => q && (q.question || q.pytanie));
 
         if (familiadaAllQuestions.length === 0) {
             socket.emit('familiadaError', 'Brak poprawnych pytań w folderze Pytania_Familiada/ !!!');
@@ -691,6 +1274,129 @@ io.on('connection', (socket) => {
         io.emit('familiadaState', familiadaState);
     });
 
+    // =============================
+    //  GORĄCE KRZESŁO — Socket Events
+    // =============================
+    socket.on('goraceKrzesloRequestState', () => {
+        broadcastGoraceKrzesloState();
+    });
+
+    socket.on('goraceKrzesloSetupDuel', ({ playerA, playerB, roundTimeLimit, resetTimerOnSkip, category }) => {
+        if (playerA) goraceKrzesloState.playerA = playerA;
+        if (playerB) goraceKrzesloState.playerB = playerB;
+        if (roundTimeLimit) goraceKrzesloState.roundTimeLimit = parseInt(roundTimeLimit) || 30;
+        if (resetTimerOnSkip !== undefined) goraceKrzesloState.resetTimerOnSkip = !!resetTimerOnSkip;
+        if (category) goraceKrzesloState.selectedCategory = category;
+        
+        goraceKrzesloState.timerA = goraceKrzesloState.roundTimeLimit;
+        goraceKrzesloState.timerB = goraceKrzesloState.roundTimeLimit;
+        goraceKrzesloState.currentTimer = goraceKrzesloState.roundTimeLimit;
+        goraceKrzesloState.phase = 'setup';
+        goraceKrzesloState.loser = null;
+        goraceKrzesloState.timerRunning = false;
+        
+        saveGoraceKrzeslo();
+        broadcastGoraceKrzesloState();
+    });
+
+    socket.on('goraceKrzesloStartRound', () => {
+        goraceKrzesloState.phase = 'active';
+        goraceKrzesloState.timerRunning = true;
+        goraceKrzesloState.activeTurn = 'A';
+        goraceKrzesloState.loser = null;
+        goraceKrzesloState.timerA = goraceKrzesloState.roundTimeLimit;
+        goraceKrzesloState.timerB = goraceKrzesloState.roundTimeLimit;
+        goraceKrzesloState.currentTimer = goraceKrzesloState.roundTimeLimit;
+        goraceKrzesloState.currentPhrase = drawNextPhrase(goraceKrzesloState.selectedCategory);
+        
+        saveGoraceKrzeslo();
+        broadcastGoraceKrzesloState();
+        io.emit('playSound', 'good');
+    });
+
+    socket.on('goraceKrzesloPassTurn', () => {
+        if (goraceKrzesloState.phase !== 'active') return;
+        
+        // Zgadł / Przekaż turę: losuj nowe hasło, zmień turę A<->B, zostaw timer następnego gracza z jego zapisanym czasem
+        goraceKrzesloState.currentPhrase = drawNextPhrase(goraceKrzesloState.selectedCategory);
+        goraceKrzesloState.activeTurn = goraceKrzesloState.activeTurn === 'A' ? 'B' : 'A';
+        goraceKrzesloState.currentTimer = goraceKrzesloState.activeTurn === 'A' ? goraceKrzesloState.timerA : goraceKrzesloState.timerB;
+        
+        saveGoraceKrzeslo();
+        broadcastGoraceKrzesloState();
+        io.emit('playSound', 'good');
+    });
+
+    socket.on('goraceKrzesloSkipPhrase', () => {
+        if (goraceKrzesloState.phase !== 'active') return;
+        
+        // Pomiń hasło: losuj nowe hasło, tura zostaje u tego samego gracza
+        goraceKrzesloState.currentPhrase = drawNextPhrase(goraceKrzesloState.selectedCategory);
+        if (goraceKrzesloState.resetTimerOnSkip) {
+            if (goraceKrzesloState.activeTurn === 'A') {
+                goraceKrzesloState.timerA = goraceKrzesloState.roundTimeLimit;
+            } else {
+                goraceKrzesloState.timerB = goraceKrzesloState.roundTimeLimit;
+            }
+        }
+        goraceKrzesloState.currentTimer = goraceKrzesloState.activeTurn === 'A' ? goraceKrzesloState.timerA : goraceKrzesloState.timerB;
+        
+        saveGoraceKrzeslo();
+        broadcastGoraceKrzesloState();
+    });
+
+    socket.on('goraceKrzesloTimerTick', () => {
+        if (!goraceKrzesloState.timerRunning || goraceKrzesloState.phase !== 'active') return;
+        
+        if (goraceKrzesloState.activeTurn === 'A') {
+            if (goraceKrzesloState.timerA > 0) goraceKrzesloState.timerA--;
+            if (goraceKrzesloState.timerA <= 0) {
+                goraceKrzesloState.timerA = 0;
+                goraceKrzesloState.timerRunning = false;
+                goraceKrzesloState.phase = 'ended';
+                goraceKrzesloState.loser = 'A';
+                io.emit('playSound', 'death');
+            }
+        } else {
+            if (goraceKrzesloState.timerB > 0) goraceKrzesloState.timerB--;
+            if (goraceKrzesloState.timerB <= 0) {
+                goraceKrzesloState.timerB = 0;
+                goraceKrzesloState.timerRunning = false;
+                goraceKrzesloState.phase = 'ended';
+                goraceKrzesloState.loser = 'B';
+                io.emit('playSound', 'death');
+            }
+        }
+        goraceKrzesloState.currentTimer = goraceKrzesloState.activeTurn === 'A' ? goraceKrzesloState.timerA : goraceKrzesloState.timerB;
+
+        saveGoraceKrzeslo();
+        broadcastGoraceKrzesloState();
+    });
+
+    socket.on('goraceKrzesloPauseTimer', () => {
+        goraceKrzesloState.timerRunning = !goraceKrzesloState.timerRunning;
+        saveGoraceKrzeslo();
+        broadcastGoraceKrzesloState();
+    });
+
+    socket.on('goraceKrzesloResetGame', () => {
+        goraceKrzesloState.phase = 'setup';
+        goraceKrzesloState.timerRunning = false;
+        goraceKrzesloState.loser = null;
+        goraceKrzesloState.timerA = goraceKrzesloState.roundTimeLimit;
+        goraceKrzesloState.timerB = goraceKrzesloState.roundTimeLimit;
+        goraceKrzesloState.currentTimer = goraceKrzesloState.roundTimeLimit;
+        goraceKrzesloState.currentPhrase = '';
+        saveGoraceKrzeslo();
+        broadcastGoraceKrzesloState();
+    });
+
+    socket.on('goraceKrzesloToggleOverlay', (visible) => {
+        goraceKrzesloState.overlayVisible = visible !== undefined ? visible : !goraceKrzesloState.overlayVisible;
+        saveGoraceKrzeslo();
+        broadcastGoraceKrzesloState();
+    });
+
     socket.on('disconnect', () => {
         console.log('Klient odłączony:', socket.id);
     });
@@ -700,6 +1406,40 @@ const PORT = process.env.PORT || 3000;
 server.listen(PORT, async () => {
     console.log(`Serwer Teleturnieju działa na porcie http://localhost:${PORT}`);
     
+    // Pętla timera Gorącego Krzesła (1s tick)
+    setInterval(() => {
+        if (goraceKrzesloState.timerRunning && goraceKrzesloState.phase === 'active') {
+            if (goraceKrzesloState.activeTurn === 'A') {
+                if (goraceKrzesloState.timerA > 0) {
+                    goraceKrzesloState.timerA--;
+                }
+                if (goraceKrzesloState.timerA <= 0) {
+                    goraceKrzesloState.timerA = 0;
+                    goraceKrzesloState.timerRunning = false;
+                    goraceKrzesloState.phase = 'ended';
+                    goraceKrzesloState.loser = 'A';
+                    io.emit('playSound', 'death');
+                }
+            } else {
+                if (goraceKrzesloState.timerB > 0) {
+                    goraceKrzesloState.timerB--;
+                }
+                if (goraceKrzesloState.timerB <= 0) {
+                    goraceKrzesloState.timerB = 0;
+                    goraceKrzesloState.timerRunning = false;
+                    goraceKrzesloState.phase = 'ended';
+                    goraceKrzesloState.loser = 'B';
+                    io.emit('playSound', 'death');
+                }
+            }
+            // Zapewnienie kompatybilności wstecznej
+            goraceKrzesloState.currentTimer = goraceKrzesloState.activeTurn === 'A' ? goraceKrzesloState.timerA : goraceKrzesloState.timerB;
+            
+            saveGoraceKrzeslo();
+            broadcastGoraceKrzesloState();
+        }
+    }, 1000);
+
     // Pre-cache obrazów z pytań gridowych w tle
     console.log('[IMG_CACHE] Rozpoczynam pre-cache obrazów...');
     await precacheAllImages('Pytania_Grid');

@@ -1,19 +1,46 @@
+# Dependencies
 node_modules/
+package-lock.json
+
+# Pliki danych sesji / runtime state
+data/*.json
+!data/.gitkeep
 data_*.json
+
+# Logi i pliki tymczasowe
 missing_images.txt
+*.log
+.DS_Store
+scratch/
 
-# Ignoruj wszystkie pytania użytkownika
+# Pytania użytkownika (pozostaw wzory / szablony)
 Pytania/*.json
+Pytania/Archive/
 Pytania_Familiada/*.json
+Pytania_Familiada/Archive/
 Pytania_Grid/*.json
+Pytania_Grid/Archive/
+Pytania_Gorace_Krzesla/Archive/
 
-# Ale uwzględniaj szablonowe wzorce do Githuba
 !Pytania/WZOR_*.json
 !Pytania_Familiada/WZOR_*.json
 !Pytania_Grid/WZOR_*.json
+!Pytania/.gitkeep
+!Pytania_Familiada/.gitkeep
+!Pytania_Grid/.gitkeep
+!Pytania_Gorace_Krzesla/.gitkeep
 
-# Katalogi systemowe z mediami
+# Zdjęcia graczy (avatary) - ignoruj produkcyjne
+public/players/*
+!public/players/.gitkeep
+!public/players/Dzejkub.png
+
+# Zestawy Zgadnij Czyje (pozostaw testowe)
+public/sets/*
+!public/sets/Testowa/
+!public/sets/Testowa/**
+!public/sets/.gitkeep
+
+# Cache obrazów OBS
 public/img_cache/*
 !public/img_cache/.gitkeep
-.DS_Store
-*.log

@@ -21,11 +21,11 @@ function addFamiliadaRow() {
     famRowCount++;
     const container = document.getElementById('f-answers-container');
     const row = document.createElement('div');
-    row.className = 'answer-row';
+    row.className = 'fam-row';
     row.innerHTML = `
-        <span style="color:var(--red); font-weight:900; font-size:24px;">#${famRowCount}</span>
-        <input type="text" class="f-text" placeholder="Ukryte Słowo / Fraza" style="flex:3;">
-        <input type="number" class="f-points" placeholder="Punkty" value="10" style="flex:1;">
+        <div class="fam-num">#${famRowCount}</div>
+        <input type="text" class="q-select f-text" placeholder="Ukryte Słowo / Fraza" style="margin:0; flex:1;">
+        <input type="number" class="q-select f-points" placeholder="Punkty" value="10" style="margin:0; width:100px;">
     `;
     container.appendChild(row);
 }
@@ -33,6 +33,7 @@ function addFamiliadaRow() {
 // Inicjalizacja paru na start
 window.onload = () => {
     for (let i=0; i<3; i++) addFamiliadaRow();
+    if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 
 async function saveJson() {
@@ -68,7 +69,7 @@ async function saveJson() {
                 kategoria: document.getElementById('c-category').value,
                 trudnosc: document.getElementById('c-difficulty').value,
                 pytanie: qText,
-                warianty: {}, // Puste warianty zasygnalizują skryptowi OBS by nie generować liter ABCD (zgodnie z logiką question.html)
+                warianty: {}, 
                 poprawna: openAns
             };
         }
@@ -88,7 +89,7 @@ async function saveJson() {
         if(!qText) return alert("Wpisz hasło ankietowanych Familiady!");
         
         let answersData = [];
-        let rows = document.querySelectorAll('#f-answers-container .answer-row');
+        let rows = document.querySelectorAll('#f-answers-container .fam-row');
         rows.forEach(r => {
             let t = r.querySelector('.f-text').value;
             let p = parseInt(r.querySelector('.f-points').value) || 0;
@@ -117,15 +118,16 @@ async function saveJson() {
         
         if(result.success) {
             let status = document.getElementById('saveStatus');
-            status.style.color = "#00ffcc";
-            status.textContent = "✅ Sukces! Pytanie dopisane do bazy ("+ mode +"/custom_pytania.json)";
+            status.style.color = "var(--mint)";
+            status.innerHTML = "<i data-lucide='check-circle'></i> Sukces! Pytanie zapisane.";
+            if (typeof lucide !== 'undefined') lucide.createIcons();
             
             if (typeof io !== 'undefined') {
                 const socket = io();
                 socket.emit('playSound', 'good');
             }
 
-            setTimeout(() => { status.textContent = "" }, 6000);
+            setTimeout(() => { status.innerHTML = "" }, 6000);
             
             if(mode === 'classic') { 
                 document.getElementById('c-question').value = ''; 

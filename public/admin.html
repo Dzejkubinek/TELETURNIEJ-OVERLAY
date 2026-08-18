@@ -1,212 +1,215 @@
 <!DOCTYPE html>
 <html lang="pl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ETP GAMES - Panel Administratora</title>
-    <link rel="stylesheet" href="admin.css">
+    <title>ETP GAMES - Admin Graczy</title>
     <link rel="icon" href="/Images/faviconlow.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,700&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        .player-card { border: 2px solid var(--onyx-line); background: var(--onyx-raised-2); display: flex; flex-direction: column; gap: 14px; padding: 18px; position: relative; }
+        .player-card.hidden-player { opacity: 0.5; filter: grayscale(1); }
+        .player-card .p-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .player-card .p-left { display: flex; align-items: center; gap: 12px; }
+        .player-card .p-name { font-family: var(--font-label); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: 16px; color: var(--bone); cursor:pointer;}
+        .player-card .p-id { font-family: var(--font-mono); font-size: 10px; color: var(--paper); }
+        .p-avatar { width: 44px; height: 44px; border: 2px solid var(--onyx-line); object-fit: cover; }
+        .p-row { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1.5px solid var(--onyx-line-soft); }
+        .p-stat { display: flex; flex-direction: column; align-items: center; }
+        .p-stat .lbl { font-family: var(--font-mono); font-size: 10px; color: var(--paper); text-transform: uppercase; margin-bottom: 4px; }
+        .p-stat .val { font-family: var(--font-display); font-size: 24px; color: var(--bone); line-height:1; font-weight: 700; }
+        
+        .cat-actions .btn { font-size: 11.5px; padding: 10px 16px; }
+    </style>
 </head>
-
 <body>
-    <!-- UNIFIED TOP NAV -->
-    <nav class="top-nav">
-        <div class="top-nav-left">
-            <img src="/Images/logo.png" alt="ETP" onerror="this.src='/Images/favicon.png'; this.onerror=null;">
-            <h1>ETP GAMES - PANEL</h1>
-        </div>
-        <div class="top-nav-right">
-            <a href="/admin.html" class="nav-btn active">ADMIN GRACZY</a>
-            <a href="/grid-admin.html" class="nav-btn">GRID</a>
-            <a href="/familiada-admin.html" class="nav-btn">FAMILIADA</a>
-            <a href="/editor.html" class="nav-btn" style="color:#ffcc00; border-color:#ffcc00;">EDYTOR PYTAŃ</a>
-        </div>
+    <nav class="appnav">
+      <div class="logo"><span class="mark">E</span>ETP Games <small>Admin</small></div>
+      <div class="tabs">
+        <a href="/admin.html" class="active">Admin Graczy</a>
+        <a href="/familiada-admin.html" class="">Familiada</a>
+        <a href="/grid-admin.html" class="">Grid</a>
+        <a href="/zgadnij-admin.html" class="">Zgadnij Czyje</a>
+        <a href="/gorace-krzeslo-admin.html" class="">Gorące Krzesła</a>
+        <a href="/editor.html" class="special">Edytor Pytań</a>
+      </div>
     </nav>
-    <div class="main">
 
-        <div class="roulette-row">
-            <input type="text" id="playerName" placeholder="Nazwa/Ksywka gracza">
-            <button id="addPlayerBtn" class="btn primary">Dodaj Gracza</button>
-            <button id="spinWheelBtn" class="btn" style="background:#00ffcc; color:#000; border-color:#00ffcc;">🎯 Wylosuj Osobę na Ekranie</button>
-            <button class="btn" style="background:#ffcc00; color:#000; border-color:#ffcc00;" onclick="socket.emit('playCustomSound', 'Win.mp3')">🏆 FANFARY (Win.mp3)</button>
-            <div class="roulette-winner-inline" id="rouletteResult">
-                🎯 Wylosowano: <span id="rouletteWinnerName"></span>
-            </div>
-        </div>
-
-    </div> <!-- Zamknięcie standardowego kontenera dla Nagłówka/Dodawania -->
-
-    <!-- Wyciągnięty "szerszy" kontener na kafelki by upchać 6 do wiersza -->
-    <div class="players-grid-container">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px;">
-            <label style="color:#aaa; font-size:12px; font-weight:bold;">🔎 SKALA KART GRACZY: 
-                <input type="range" min="150" max="400" value="260" style="vertical-align:middle; margin-left:10px;" oninput="document.getElementById('playersGrid').style.gridTemplateColumns = 'repeat(auto-fill, minmax(' + this.value + 'px, 1fr))'">
-            </label>
-        </div>
-        <div class="players-grid" id="playersGrid">
-            <!-- Tutaj będą generowani gracze -->
-        </div>
-    </div>
-
-    <!-- Ponowne otwarcie normalnego width dla pytań -->
-    <div class="container">
-        <hr class="section-divider">
-
-        <h2>❓ Losowanie Pytań z Kategorii</h2>
-        <div class="questions-section">
-            <div class="qs-header">
+    <section class="mod">
+        <div class="wrap" style="max-width: 1400px;">
+            <div class="mod-head">
                 <div>
-                    <strong>Filtruj wg Trudności:</strong>
-                    <select id="difficultySelect" class="q-select"
-                        style="margin-top: 10px; margin-bottom: 20px; max-width: 300px;">
+                    <div class="eyebrow" style="color:var(--mint);">01 / Moduł</div>
+                    <h2>Admin Graczy <span style="color:var(--paper); font-size:.5em; font-family:var(--font-label); text-transform:uppercase; letter-spacing:.05em;">— „Jeden z dziesięciu"</span></h2>
+                </div>
+                <p>Kolejka pojedynczych zawodników, wgrywanie zdjęć, zarządzanie żywotami i losowanie pytań z 30+ kategorii.</p>
+            </div>
+
+            <!-- UPLOAD & ROULETTE ROW -->
+            <div class="cat-panel" style="margin-bottom: 24px;">
+                <div class="head"><i data-lucide="users"></i><h4>Dodaj Gracza & Losowanie z Ekranem</h4></div>
+                <div style="display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap;">
+                    <form id="uploadPlayerForm" style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;">
+                        <div class="field">
+                            <label>Ksywka Gracza</label>
+                            <input type="text" id="newPlayerName" placeholder="Ksywka" required style="width: 160px;">
+                        </div>
+                        <div class="field">
+                            <label>Zdjęcie Avatar</label>
+                            <input type="file" id="newPlayerImage" accept="image/*" required style="width: 220px; padding: 8px;">
+                        </div>
+                        <button type="submit" class="btn mint" style="height: 41px;"><i data-lucide="image-plus"></i>Dodaj</button>
+                        <span id="uploadStatus" style="font-size: 11px; margin-left: 5px; color: var(--paper);"></span>
+                    </form>
+
+                    <div style="width: 2px; background: var(--onyx-line); height: 40px; align-self: center;"></div>
+
+                    <button id="spinWheelBtn" class="btn cobalt" style="height: 41px;"><i data-lucide="monitor-play"></i>Wylosuj na Ekranie</button>
+                    <button class="btn amber" style="height: 41px;" onclick="socket.emit('playCustomSound', 'Win.mp3')"><i data-lucide="party-popper"></i>FANFARY</button>
+                    <div class="toast" id="rouletteResult" style="margin-left:auto; display:none;">
+                        <i data-lucide="target"></i> Wylosowano: <span id="rouletteWinnerName" style="margin-left:6px; color:var(--mint);"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PLAYERS GRID -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px;">
+                <label style="font-family: var(--font-mono); font-size: 11px; color: var(--paper); text-transform: uppercase;">Skala Kart Graczy: 
+                    <input type="range" min="150" max="400" value="260" style="vertical-align:middle; margin-left:10px;" oninput="document.getElementById('playersGrid').style.gridTemplateColumns = 'repeat(auto-fill, minmax(' + this.value + 'px, 1fr))'">
+                </label>
+            </div>
+            
+            <div id="playersGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;">
+                <!-- Tutaj będą generowani gracze -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LOSOWANIE PYTAŃ Z KATEGORII -->
+    <section class="mod alt">
+        <div class="wrap" style="max-width: 1400px;">
+            <div class="cat-panel">
+              <div class="head"><i data-lucide="help-circle"></i><h4>Losowanie pytań z kategorii</h4></div>
+              <div class="filters">
+                <div class="field" style="max-width:260px;">
+                  <label>Filtruj wg trudności</label>
+                  <div class="ddown">
+                    <select id="difficultySelect" class="trigger" style="width: 100%; -webkit-appearance: none; appearance: none; cursor:pointer;">
                         <option value="Wszystkie">Wszystkie (Zignoruj trudność)</option>
                         <option value="latwe">Łatwe</option>
                         <option value="srednie">Średnie</option>
                         <option value="trudne">Trudne</option>
                     </select>
-
-                    <br>
-                    <strong>Dostępne Kategorie:</strong>
-                    <div id="categoryButtons" style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
-                        <!-- Przyciski kategorii wygenerują się tu -->
-                        <span>Ładowanie danych z plików...</span>
-                    </div>
+                  </div>
                 </div>
-                <div style="display: flex; flex-direction: column; gap: 10px; align-self: flex-start;">
-                    <div style="display:flex; gap: 10px;">
-                        <button id="showQuestionBtn" class="btn success">Pokaż pytanie na ekranie</button>
-                        <button id="hideQuestionBtn" class="btn danger">Schowaj pytanie z ekranu</button>
-                    </div>
-                    <button id="resetQuestionsBtn" class="btn" style="background:#555">Odblokuj historię
-                        losowań</button>
-                </div>
-            </div>
+              </div>
+              <div class="cat-grid" id="categoryButtons">
+                <!-- Przyciski kategorii wygenerują się tu -->
+                <span style="font-family: var(--font-mono); color: var(--paper); font-size:11px;">Ładowanie danych z plików...</span>
+              </div>
+              
+              <div class="cat-actions">
+                <button id="showQuestionBtn" class="btn mint"><i data-lucide="eye"></i>Pokaż pytanie na ekranie</button>
+                <button id="showAnswerBtn" class="btn cobalt"><i data-lucide="check-square"></i>Podświetl poprawną</button>
+                <button id="hideQuestionBtn" class="btn crimson"><i data-lucide="eye-off"></i>Schowaj z ekranu</button>
+                <button id="resetQuestionsBtn" class="btn ghost"><i data-lucide="lock-open"></i>Odblokuj historię losowań</button>
+              </div>
 
-            <div id="questionsStats"
-                style="margin-top: 20px; font-size: 15px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; border-left: 4px solid #4CAF50;">
-                <span style="color: #aaa;">Pytań w bazie:</span> <strong id="statTotal" style="color: #fff;">0</strong>
-                &nbsp;|&nbsp;
-                <span style="color: #aaa;">Użytych w sesji:</span> <strong id="statUsed"
-                    style="color: #e74c3c;">0</strong> &nbsp;|&nbsp;
-                <span style="color: #aaa;">Pozostało dostępnych:</span> <strong id="statLeft"
-                    style="color: #4CAF50;">0</strong>
-            </div>
+              <!-- Pytanie Card w stylach Noir -->
+              <div id="currentQuestionInfo" style="margin-top:20px; display:none;">
+                  <div class="question-card" style="margin-top:0;">
+                      <div class="kicker" id="qKicker">Kategoria</div>
+                      <h3 id="qContent">...</h3>
+                      <div id="qVariants" class="quiz-grid" style="margin-top:20px; text-align:left;"></div>
+                  </div>
+              </div>
 
-            <div id="currentQuestionInfo" class="q-list" style="margin-top: 20px;">
-                <!-- Ostatnio wylosowane pytanie się tu pojawi -->
-                <p>Naciśnij jedną z powyższych kategorii by wylosować z niej unikalne pytanie na stream!</p>
+              <div class="cat-stats">
+                <div>Pytań w bazie <b id="statTotal">0</b></div>
+                <div>Użytych w sesji <b style="color:var(--crimson);" id="statUsed">0</b></div>
+                <div>Pozostało dostępnych <b id="statLeft">0</b></div>
+                <div style="margin-left: 20px;">Liczba graczy: <b id="statPlayerCount">0</b></div>
+              </div>
             </div>
         </div>
-
-        <hr class="section-divider">
-
-        <div class="info-section">
-            <h3>Jak dodać do OBS?</h3>
-            <p>Użyj <strong>Browser Source</strong> i wklej następujące linki (pamiętaj, aby tło w OBS było
-                przezroczyste):</p>
-            <ul>
-                <li><strong>Karta Gracza (całość):</strong>
-                    <code>http://localhost:3000/overlay.html?player=ID_GRACZA&bg=on</code>
-                </li>
-                <li><strong>Dźwięki Globalne:</strong> <code>http://localhost:3000/audio.html</code> (Dodaj w OBS tylko
-                    raz, włącz pole "Steruj dźwiękiem przez OBS" i schowaj to źródło ze sceny)</li>
-                <li><strong>Widok Pytań:</strong> <code>http://localhost:3000/question.html</code> (Dodaj w OBS tylko
-                    raz. Obejmuje cały ekran domyślnie, można dowolnie skalować. Opcje wariantów pojawią się na dole)
-                </li>
-                <li><strong>Tytuł ETP GAMES:</strong> <code>http://localhost:3000/title-overlay.html</code></li>
-                <li><strong>Animacja Powered By ETP:</strong> <code>http://localhost:3000/powered-overlay.html</code>
-                </li>
-            </ul>
-        </div>
-    </div>
+    </section>
 
     <!-- Template dla gracza -->
     <template id="playerTemplate">
         <div class="player-card">
-            <div class="player-header">
-                <h2 class="player-name" style="cursor:pointer;" onclick="highlightPlayerManual(this)" title="Kliknij by powiadomić OBS na sekunde">Nazwa</h2>
-                <div class="player-id-badge">ID: <span class="player-id"></span></div>
+            <div class="p-head">
+                <div class="p-left">
+                    <img src="" class="p-avatar player-avatar" alt="Avatar" onerror="this.src='/Images/logo.png'">
+                    <div>
+                        <div class="p-name player-name" onclick="highlightPlayerManual(this)" title="Kliknij by powiadomić OBS na sekunde">Nazwa</div>
+                        <div class="p-id">ID: <span class="player-id"></span></div>
+                    </div>
+                </div>
+                <button class="btn ghost visibility-btn" style="padding: 6px; font-size: 11px;" onclick="toggleVisibility(this)" title="Ukryj/Pokaż na listach wyboru"><i data-lucide="eye"></i></button>
             </div>
 
-            <div class="controls-group">
-                <h3>Punkty: <span class="score-display">0</span></h3>
-                <div class="buttons-row">
-                    <button class="btn minus" onclick="updatePoints(this, -1)">-1</button>
-                    <button class="btn plus" onclick="updatePoints(this, 1)">+1</button>
+            <div class="p-row">
+                <div class="p-stat">
+                    <div class="lbl">Punkty</div>
+                    <div class="val score-display">0</div>
+                </div>
+                <div class="btn-row" style="gap:4px;">
+                    <button class="btn outline minus" onclick="updatePoints(this, -1)" style="padding: 8px 12px; font-size:11px;">-1</button>
+                    <button class="btn mint plus" onclick="updatePoints(this, 1)" style="padding: 8px 12px; font-size:11px;">+1</button>
                 </div>
             </div>
 
-            <div class="controls-group">
-                <h3>Życia: <span class="lives-display">3</span></h3>
-                <div class="buttons-row">
-                    <button class="btn danger" onclick="updateLives(this, -1)">-1 Życie</button>
-                    <button class="btn success" onclick="updateLives(this, 1)">+1 Życie</button>
+            <div class="p-row">
+                <div class="p-stat">
+                    <div class="lbl">Życia</div>
+                    <div class="val lives-display" style="color:var(--crimson);">3</div>
+                </div>
+                <div class="btn-row" style="gap:4px;">
+                    <button class="btn outline danger" onclick="updateLives(this, -1)" style="padding: 8px 12px; font-size:11px;">-1</button>
+                    <button class="btn crimson success" onclick="updateLives(this, 1)" style="padding: 8px 12px; font-size:11px;">+1</button>
                 </div>
             </div>
 
-            <div class="controls-group" style="border-top: 1px solid #444; padding-top: 10px; margin-top: 10px;">
-                <h4 style="font-size:12px; margin-bottom: 5px; color:#aaa;">Dołącz do Panelu:</h4>
-                <div class="buttons-row" style="flex-wrap:wrap; gap:4px;">
-                    <button class="btn" style="flex:1; font-size:10px; padding:4px;"
-                        onclick="assignToGame(this, 'familiada', 'left')">Fam A</button>
-                    <button class="btn" style="flex:1; font-size:10px; padding:4px;"
-                        onclick="assignToGame(this, 'familiada', 'right')">Fam B</button>
-                    <button class="btn" style="flex:1; font-size:10px; padding:4px; background:#cc0000; border:none;"
-                        onclick="assignToGame(this, 'grid', 1)">Grid CZE</button>
-                    <button class="btn" style="flex:1; font-size:10px; padding:4px; background:#0055cc; border:none;"
-                        onclick="assignToGame(this, 'grid', 2)">Grid NIE</button>
+            <div class="p-row" style="flex-direction:column; align-items:stretch; gap:6px;">
+                <div class="lbl" style="text-align:center;">Dołącz do drużyny</div>
+                <div style="display:flex; gap:6px;">
+                    <button class="btn outline" style="flex:1; padding: 6px 4px; font-size:9.5px;" onclick="assignToGame(this, 'familiada', 'left')">FAM A</button>
+                    <button class="btn outline" style="flex:1; padding: 6px 4px; font-size:9.5px;" onclick="assignToGame(this, 'familiada', 'right')">FAM B</button>
+                    <button class="btn crimson" style="flex:1; padding: 6px 4px; font-size:9.5px;" onclick="assignToGame(this, 'grid', 1)">GRID CZERW</button>
+                    <button class="btn cobalt" style="flex:1; padding: 6px 4px; font-size:9.5px;" onclick="assignToGame(this, 'grid', 2)">GRID NIEB</button>
                 </div>
             </div>
 
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:5px; margin-top:10px;">
-                <button class="btn remove" style="flex:1; padding:8px 4px; font-size:11px;" onclick="unassignFromAll(this)">Wypisz ze Wszys.</button>
-                <button class="btn remove" style="flex:1; padding:8px 4px; font-size:11px;" onclick="removePlayer(this)">Usuń Gracza</button>
-            </div>
-            <div class="copy-links" style="display:flex; justify-content:center; margin-top:5px;">
-                <button class="btn small" style="border-color:#555;" onclick="copyLink(this, 'overlay')">📋 Kopiuj Link OBS Gracza</button>
+            <div style="text-align:center; margin-top: 8px;">
+                <button class="btn ghost btn-copy" style="font-size:10px; padding: 4px 10px;" onclick="copyLink(this, 'overlay')"><i data-lucide="copy"></i> Kopiuj Overlay</button>
             </div>
         </div>
     </template>
 
+<section class="mod alt" id="obs" style="margin-top:60px;">
+  <div class="wrap">
+    <div class="mod-head">
+      <div>
+        <div class="eyebrow" style="color:var(--paper);">06 / System</div>
+        <h2>Integracja OBS</h2>
+      </div>
+      <p>Linki do nakładek (Browser Source). Pamiętaj, że tło każdego overlayu musi być przezroczyste w ustawieniach OBS.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:2px; border:2px solid var(--onyx-line);" id="obsFooterLinks">
+    </div>
+  </div>
+</section>
 
-    <footer class="obs-footer">
-        <h3>📡 Linki do OBS (Browser Source)</h3>
-        <div class="obs-links-grid">
-            <div class="obs-link-row">
-                <span class="obs-link-label">Karta Gracza</span>
-                <span class="obs-link-url">http://localhost:3000/overlay.html?player=ID_GRACZA&bg=on</span>
-                <button class="obs-copy-btn"
-                    onclick="copyObs(this, 'http://localhost:3000/overlay.html?player=ID_GRACZA&bg=on')">Kopiuj</button>
-            </div>
-            <div class="obs-link-row">
-                <span class="obs-link-label">Tytuł Teleturnieju</span>
-                <span class="obs-link-url">http://localhost:3000/title-overlay.html</span>
-                <button class="obs-copy-btn"
-                    onclick="copyObs(this, 'http://localhost:3000/title-overlay.html')">Kopiuj</button>
-            </div>
-            <div class="obs-link-row">
-                <span class="obs-link-label">Widok Pytania</span>
-                <span class="obs-link-url">http://localhost:3000/question.html</span>
-                <button class="obs-copy-btn"
-                    onclick="copyObs(this, 'http://localhost:3000/question.html')">Kopiuj</button>
-            </div>
-            <div class="obs-link-row">
-                <span class="obs-link-label">Dźwięki Globalne</span>
-                <span class="obs-link-url">http://localhost:3000/audio.html</span>
-                <button class="obs-copy-btn" onclick="copyObs(this, 'http://localhost:3000/audio.html')">Kopiuj</button>
-            </div>
-            <div class="obs-link-row">
-                <span class="obs-link-label">Animacja ETP</span>
-                <span class="obs-link-url">http://localhost:3000/powered-overlay.html</span>
-                <button class="obs-copy-btn"
-                    onclick="copyObs(this, 'http://localhost:3000/powered-overlay.html')">Kopiuj</button>
-            </div>
-        </div>
-    </footer>
+<footer>
+  <div class="mark">ETP Games</div>
+  <div class="fine">Hard-Edge Noir · System Designu v2.0 · Enter Talk Play</div>
+</footer>
 
-    <script src="/socket.io/socket.io.js"></script>
-    <script src="admin.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="admin.js"></script>
 </body>
-
 </html>

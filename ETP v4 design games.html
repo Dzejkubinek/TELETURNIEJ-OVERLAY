@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETP GAMES — Podręcznik Systemu Designu · Hard-Edge Noir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,700&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   0. TOKENS
+   ============================================================ */
+:root{
+  --onyx: #121110;
+  --onyx-raised: #1A1817;
+  --onyx-raised-2: #201D1B;
+  --onyx-line: #322E2A;
+  --onyx-line-soft: #262320;
+
+  --bone: #ECE7DC;
+  --bone-dim: #CFC8B6;
+  --ink: #121110;
+
+  --paper: #A79E8E;      /* muted secondary text on dark */
+  --paper-bright: #E5DFD1;
+
+  --crimson: #D91A2A;
+  --crimson-deep: #7A0E19;
+  --crimson-glow: rgba(217,26,42,.16);
+
+  --cobalt: #1D3557;
+  --cobalt-bright: #4C82BE;
+  --cobalt-glow: rgba(76,130,190,.16);
+
+  --mint: #17D9A0;
+  --mint-deep: #0C8F68;
+  --mint-glow: rgba(23,217,160,.14);
+
+  --amber: #F2B705;
+  --amber-deep: #A87C02;
+  --amber-glow: rgba(242,183,5,.16);
+
+  --shadow-hard: 6px 6px 0 rgba(0,0,0,.85);
+  --shadow-hard-sm: 4px 4px 0 rgba(0,0,0,.85);
+  --shadow-hard-lg: 10px 10px 0 rgba(0,0,0,.85);
+  --shadow-hard-press: 2px 2px 0 rgba(0,0,0,.85);
+
+  --radius-0: 0px;
+  --radius-tag: 2px;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-label: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--onyx);
+  color:var(--paper-bright);
+  font-family:var(--font-label);
+  font-size:15px;
+  line-height:1.5;
+  background-image:
+    linear-gradient(var(--onyx-line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--onyx-line-soft) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+}
+
+::selection{ background:var(--amber); color:var(--ink); }
+
+a{ color:inherit; }
+
+.wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding: 0 40px;
+}
+
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--mint);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+.eyebrow::before{
+  content:"";
+  width:22px; height:2px;
+  background:var(--mint);
+  display:inline-block;
+}
+
+h1,h2,h3,h4{ font-family:var(--font-display); font-weight:700; color:var(--bone); letter-spacing:-.01em; }
+
+/* ============================================================
+   1. STAMPED HEADER / COVER
+   ============================================================ */
+.cover{
+  position:relative;
+  padding:120px 0 90px;
+  border-bottom:2px solid var(--onyx-line);
+  overflow:hidden;
+}
+.cover::after{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    repeating-linear-gradient(115deg, rgba(217,26,42,0.035) 0 2px, transparent 2px 90px);
+  pointer-events:none;
+}
+.cover .kicker{
+  font-family:var(--font-mono);
+  color:var(--paper);
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  margin-bottom:28px;
+}
+.cover h1{
+  font-size:clamp(48px, 8vw, 96px);
+  line-height:.94;
+  max-width:900px;
+}
+.cover h1 em{
+  font-style:italic;
+  color:var(--crimson);
+}
+.cover .sub{
+  margin-top:28px;
+  max-width:560px;
+  color:var(--paper);
+  font-size:16.5px;
+  line-height:1.65;
+}
+.stamp{
+  position:absolute;
+  top:96px; right:40px;
+  border:3px solid var(--crimson);
+  color:var(--crimson);
+  font-family:var(--font-label);
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:10px 18px;
+  transform:rotate(6deg);
+  font-size:13px;
+  background:rgba(217,26,42,.05);
+}
+.stamp small{ display:block; font-family:var(--font-mono); font-weight:400; letter-spacing:.02em; font-size:10px; margin-top:4px; text-transform:none; color:var(--crimson); opacity:.85;}
+
+.meta-row{
+  display:flex; gap:36px; margin-top:56px; flex-wrap:wrap;
+}
+.meta-row div{ font-family:var(--font-mono); font-size:11.5px; color:var(--paper); text-transform:uppercase; letter-spacing:.08em;}
+.meta-row div b{ display:block; font-family:var(--font-display); font-style:italic; font-size:19px; color:var(--bone); text-transform:none; letter-spacing:0; margin-bottom:4px;}
+
+/* ============================================================
+   2. BINDER-TAB SIDE NAV (signature element)
+   ============================================================ */
+.tabnav{
+  position:fixed;
+  top:0; right:0;
+  height:100vh;
+  width:46px;
+  z-index:200;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  padding-top:120px;
+  gap:6px;
+}
+.tabnav a{
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  text-decoration:none;
+  font-family:var(--font-label);
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ink);
+  background:var(--tab-color, var(--bone));
+  padding:14px 8px;
+  width:44px;
+  border:2px solid var(--onyx);
+  border-right:none;
+  box-shadow: -4px 4px 0 rgba(0,0,0,.6);
+  transition: width .12s steps(2), transform .12s steps(2);
+  font-weight:600;
+}
+.tabnav a span{ font-family:var(--font-mono); font-weight:700; margin-right:8px; opacity:.6; font-size:10px;}
+.tabnav a:hover{ width:52px; transform: rotate(180deg) translateX(2px); }
+.tabnav a.n1{ --tab-color: var(--mint); }
+.tabnav a.n2{ --tab-color: var(--cobalt-bright); }
+.tabnav a.n3{ --tab-color: var(--bone); }
+.tabnav a.n4{ --tab-color: var(--amber); }
+.tabnav a.n5{ --tab-color: var(--crimson); }
+.tabnav a.n6{ --tab-color: var(--paper); }
+@media(max-width:900px){ .tabnav{ display:none; } }
+
+/* ============================================================
+   3. SECTION SHELL
+   ============================================================ */
+section.mod{
+  padding:100px 0;
+  border-bottom:2px solid var(--onyx-line);
+  position:relative;
+}
+section.mod.alt{ background:var(--onyx-raised); }
+.mod-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:40px;
+  margin-bottom:56px;
+  flex-wrap:wrap;
+}
+.mod-head .num{
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--paper);
+}
+.mod-head h2{ font-size:clamp(32px,4.5vw,52px); }
+.mod-head p{ color:var(--paper); max-width:480px; font-size:14.5px; line-height:1.6; }
+
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:4px 9px;
+  border:1.5px solid currentColor;
+  border-radius:var(--radius-tag);
+}
+.tag.mint{ color:var(--mint); background:var(--mint-glow); }
+.tag.cobalt{ color:var(--cobalt-bright); background:var(--cobalt-glow); }
+.tag.crimson{ color:var(--crimson); background:var(--crimson-glow); }
+.tag.amber{ color:var(--amber); background:var(--amber-glow); }
+
+/* ============================================================
+   4. TOKEN SWATCHES
+   ============================================================ */
+.swatch-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(160px,1fr));
+  gap:2px;
+  border:2px solid var(--onyx-line);
+}
+.swatch{
+  background:var(--onyx-raised);
+  padding:22px 16px 16px;
+  border-right:2px solid var(--onyx-line);
+  border-bottom:2px solid var(--onyx-line);
+}
+.swatch .chip{ width:100%; height:64px; margin-bottom:14px; border:2px solid var(--onyx); box-shadow:var(--shadow-hard-sm); }
+.swatch .name{ font-family:var(--font-label); font-weight:600; font-size:13px; color:var(--bone); text-transform:uppercase; letter-spacing:.03em;}
+.swatch .hex{ font-family:var(--font-mono); font-size:11.5px; color:var(--paper); margin-top:3px;}
+.swatch .use{ font-size:11px; color:var(--paper); margin-top:8px; line-height:1.5; }
+
+.type-row{
+  display:flex; align-items:baseline; gap:28px;
+  padding:26px 0; border-bottom:1.5px solid var(--onyx-line-soft);
+  flex-wrap:wrap;
+}
+.type-row .label{ width:150px; flex-shrink:0; font-family:var(--font-mono); font-size:11px; color:var(--mint); text-transform:uppercase; letter-spacing:.1em; }
+.type-row .sample{ flex:1; min-width:260px; }
+.type-row .meta{ font-family:var(--font-mono); font-size:11px; color:var(--paper); }
+
+/* ============================================================
+   5. GENERIC UI KIT — buttons, dropdowns, inputs, avatars
+   ============================================================ */
+.kit-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:2px; border:2px solid var(--onyx-line);
+}
+.kit-cell{
+  background:var(--onyx-raised);
+  border-right:2px solid var(--onyx-line);
+  border-bottom:2px solid var(--onyx-line);
+  padding:26px;
+}
+.kit-cell .cap{ font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--paper); margin-bottom:16px;}
+
+.btn{
+  font-family:var(--font-label);
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  font-size:12.5px;
+  padding:12px 20px;
+  border:2px solid var(--onyx);
+  background:var(--bone);
+  color:var(--ink);
+  cursor:pointer;
+  box-shadow:var(--shadow-hard-sm);
+  transition:transform .06s, box-shadow .06s;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.btn:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 rgba(0,0,0,.85); }
+.btn:active{ transform:translate(2px,2px); box-shadow:0 0 0 rgba(0,0,0,.85); }
+.btn.outline{ background:transparent; color:var(--bone); border-color:var(--bone); }
+.btn.mint{ background:var(--mint); border-color:var(--onyx); }
+.btn.cobalt{ background:var(--cobalt-bright); color:var(--onyx); }
+.btn.crimson{ background:var(--crimson); color:var(--bone); }
+.btn.amber{ background:var(--amber); }
+.btn.ghost{ background:var(--onyx-raised-2); color:var(--paper); border-color:var(--onyx-line); box-shadow:none; }
+.btn.ghost:hover{ transform:none; box-shadow:none; color:var(--bone); border-color:var(--paper); }
+.btn-row{ display:flex; gap:12px; flex-wrap:wrap; }
+
+.field{
+  display:flex; flex-direction:column; gap:8px;
+}
+.field label{ font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--paper);}
+.field input, .field select{
+  font-family:var(--font-label);
+  background:var(--onyx);
+  border:2px solid var(--onyx-line);
+  color:var(--bone);
+  padding:11px 12px;
+  font-size:13.5px;
+}
+.field select{ appearance:none; background-image:linear-gradient(45deg, transparent 50%, var(--mint) 50%), linear-gradient(135deg, var(--mint) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size:6px 6px; background-repeat:no-repeat; cursor:pointer;}
+.field input:focus, .field select:focus{ outline:none; border-color:var(--mint); box-shadow: 0 0 0 3px var(--mint-glow); }
+
+.checkbox-tag{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-label); font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.04em;
+  border:2px solid var(--onyx-line); padding:8px 12px;
+  color:var(--paper);
+}
+.checkbox-tag .box{ width:15px; height:15px; border:2px solid var(--mint); position:relative; flex-shrink:0;}
+.checkbox-tag.on .box{ background:var(--mint); }
+.checkbox-tag.on .box::after{ content:"✓"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:10px; color:var(--onyx); font-weight:900;}
+.checkbox-tag.on{ color:var(--bone); border-color:var(--mint); }
+
+.avatar-ring{
+  width:74px; height:74px; border-radius:50%;
+  border:3px solid var(--bone);
+  box-shadow:4px 4px 0 rgba(0,0,0,.85);
+  background:linear-gradient(160deg,#3a352f,#232019);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-weight:700; font-size:22px; color:var(--paper);
+  flex-shrink:0;
+  position:relative;
+}
+.avatar-ring.blue{ border-color:var(--cobalt-bright); }
+.avatar-ring.red{ border-color:var(--crimson); }
+.avatar-ring.active{ border-color:var(--mint); box-shadow:4px 4px 0 rgba(0,0,0,.85), 0 0 0 3px var(--mint-glow); }
+.avatar-ring .dot{ position:absolute; bottom:-3px; right:-3px; width:16px; height:16px; border:2px solid var(--onyx); background:var(--mint);}
+
+.obs-card{
+  border:2px solid var(--onyx-line);
+  background:var(--onyx-raised-2);
+  padding:16px 18px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.obs-card .l{ font-family:var(--font-mono); font-size:12px; color:var(--bone); }
+.obs-card .l small{ display:block; color:var(--paper); font-size:10.5px; margin-top:4px; }
+
+/* ============================================================
+   6. DEVICE FRAME — mockup wrapper styled like a monitor / capture card
+   ============================================================ */
+.frame{
+  border:2px solid var(--onyx);
+  box-shadow: var(--shadow-hard-lg);
+  background:#0B0A09;
+}
+.frame .bar{
+  background:var(--onyx);
+  border-bottom:2px solid var(--onyx-line);
+  padding:9px 16px;
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--font-mono); font-size:10.5px; color:var(--paper); letter-spacing:.05em;
+}
+.frame .bar .rec{ width:8px; height:8px; background:var(--crimson); border-radius:50%; box-shadow:0 0 0 3px var(--crimson-glow);}
+.frame .screen{ padding:28px; background:
+  radial-gradient(circle at 20% 0%, #171513 0%, #0B0A09 60%); }
+
+/* ============================================================
+   7. MODULE MOCKUP COMPONENTS
+   ============================================================ */
+
+/* --- Teleturniej queue --- */
+.queue{ display:flex; flex-direction:column; gap:2px; border:2px solid var(--onyx-line); max-width:280px;}
+.queue-row{ display:flex; align-items:center; gap:12px; padding:12px 14px; background:var(--onyx-raised); border-bottom:2px solid var(--onyx-line);}
+.queue-row:last-child{ border-bottom:none;}
+.queue-row.active{ background:var(--bone); color:var(--ink); }
+.queue-row .n{ font-family:var(--font-mono); font-size:11px; color:var(--paper); width:18px;}
+.queue-row.active .n{ color:var(--crimson); font-weight:700;}
+.queue-row .name{ font-family:var(--font-label); font-weight:600; text-transform:uppercase; font-size:13px; letter-spacing:.02em;}
+
+.question-card{
+  border:3px solid var(--bone);
+  background:var(--onyx);
+  padding:38px 34px;
+  text-align:center;
+  box-shadow: var(--shadow-hard);
+  margin:26px 0;
+}
+.question-card .kicker{ font-family:var(--font-mono); font-size:11px; color:var(--amber); letter-spacing:.15em; text-transform:uppercase; margin-bottom:16px;}
+.question-card h3{ font-family:var(--font-display); font-style:italic; font-size:26px; font-weight:600; color:var(--bone); line-height:1.35;}
+
+/* --- Familiada --- */
+.duel{ display:grid; grid-template-columns:1fr auto 1fr; gap:20px; align-items:stretch; }
+.duel-team{ border:3px solid var(--onyx-line); padding:20px; text-align:center; background:var(--onyx-raised);}
+.duel-team.left{ border-color:var(--crimson); }
+.duel-team.right{ border-color:var(--cobalt-bright); }
+.duel-team .name{ font-family:var(--font-label); font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:13px; color:var(--paper); margin-bottom:8px;}
+.duel-team .score{ font-family:var(--font-display); font-size:56px; font-weight:900; color:var(--bone); line-height:1;}
+.duel-pot{ border:2px solid var(--mint); padding:18px 22px; text-align:center; min-width:140px;}
+.duel-pot .l{ font-family:var(--font-mono); font-size:10px; color:var(--mint); text-transform:uppercase; letter-spacing:.12em;}
+.duel-pot .v{ font-family:var(--font-display); font-size:38px; color:var(--bone); font-weight:700;}
+
+.answer-board{ display:flex; flex-direction:column; gap:2px; margin-top:24px; border:2px solid var(--onyx-line);}
+.answer-row{ display:flex; align-items:center; gap:16px; background:var(--onyx); padding:14px 18px; border-bottom:2px solid var(--onyx-line);}
+.answer-row:last-child{ border-bottom:none;}
+.answer-row .idx{ font-family:var(--font-display); font-size:20px; font-weight:900; color:var(--paper); width:26px;}
+.answer-row .txt{ flex:1; font-family:var(--font-label); font-weight:500; letter-spacing:.02em; font-size:13px; text-transform:uppercase; color:var(--onyx); }
+.answer-row .pts{ font-family:var(--font-mono); font-size:13px; color:var(--ink); }
+.answer-row.revealed{ background:var(--bone); }
+.answer-row.hidden .txt, .answer-row.hidden .pts{ color:var(--onyx); }
+.answer-row.hidden{ background:var(--onyx); }
+.answer-row.hidden .txt{ color:var(--paper); }
+.answer-row.hidden .idx{ color:var(--bone); }
+.answer-row.hidden .pts{ color:var(--paper); }
+
+.strikes{ display:flex; gap:6px; justify-content:center; margin:22px 0;}
+.strike{ width:44px; height:44px; border:3px solid var(--crimson); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:900; color:var(--crimson); font-size:22px; background:var(--crimson-glow);}
+
+/* --- Grid 5x5 --- */
+.grid5{ display:grid; grid-template-columns:repeat(5,1fr); gap:2px; border:2px solid var(--onyx-line); max-width:560px;}
+.cell{ aspect-ratio:1; background:var(--bone); color:var(--ink); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:20px; border:1px solid var(--onyx); position:relative;}
+.cell.blue{ background:var(--cobalt); color:var(--bone); }
+.cell.red{ background:var(--crimson); color:var(--bone); }
+.cell.dead{ background:var(--onyx); color:var(--onyx-line); }
+.cell.dead::before, .cell.dead::after{ content:""; position:absolute; left:15%; right:15%; top:50%; height:3px; background:var(--paper);}
+.cell.dead::before{ transform:rotate(45deg);}
+.cell.dead::after{ transform:rotate(-45deg);}
+
+/* --- Zgadnij Czyje: detective desk --- */
+.desk{ position:relative; height:260px; }
+.polaroid{ position:absolute; width:150px; background:var(--bone); padding:10px 10px 34px; box-shadow: var(--shadow-hard); border:1px solid var(--onyx);}
+.polaroid .ph{ height:100px; background:repeating-linear-gradient(45deg, #3a352f, #3a352f 8px, #2c2823 8px, #2c2823 16px);}
+.polaroid figcaption{ font-family:var(--font-mono); font-size:10px; color:var(--ink); text-align:center; margin-top:8px; text-transform:uppercase; letter-spacing:.05em;}
+.slot{ border:2px dashed var(--onyx-line); width:120px; height:150px; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:10px; color:var(--paper); text-transform:uppercase; text-align:center; padding:10px;}
+.slot.filled{ border-style:solid; border-color:var(--mint); color:var(--bone);}
+
+/* --- Gorące krzesła: timer --- */
+.bomb-frame{ border:5px solid var(--bone); padding:34px; text-align:center; position:relative; transition:border-color .2s;}
+.bomb-frame.danger{ border-color:var(--crimson); animation:pulse 1s infinite;}
+@keyframes pulse{ 0%,100%{ box-shadow:0 0 0 0 var(--crimson-glow);} 50%{ box-shadow:0 0 0 14px transparent;} }
+.timer{ font-family:var(--font-mono); font-size:88px; font-weight:700; color:var(--bone); letter-spacing:.02em; line-height:1;}
+.bomb-frame.danger .timer{ color:var(--crimson); }
+.timer-label{ font-family:var(--font-label); font-size:12px; text-transform:uppercase; letter-spacing:.15em; color:var(--paper); margin-top:10px;}
+
+/* ============================================================
+   7b. OVERLAY GALERIA — dodatkowe warianty nadawcze
+   ============================================================ */
+
+.variant-tag{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.12em;
+  color:var(--paper); margin:56px 0 20px;
+}
+.variant-tag::before{ content:"◆"; color:var(--amber); font-size:9px; }
+
+/* roster strip */
+.roster-strip{ display:flex; gap:24px; flex-wrap:wrap; align-items:flex-end; }
+.roster-item{ display:flex; flex-direction:column; align-items:center; gap:10px; opacity:.4; filter:grayscale(1); transition:opacity .15s; }
+.roster-item.active{ opacity:1; filter:none; }
+.avatar-ring.sm{ width:58px; height:58px; font-size:17px; }
+.roster-item .tag2{
+  font-family:var(--font-label); font-weight:700; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em;
+  background:var(--onyx-raised-2); border:2px solid var(--onyx-line); padding:5px 10px; color:var(--paper);
+}
+.roster-item.active .tag2{ background:var(--bone); color:var(--ink); border-color:var(--onyx); }
+
+/* multiple-choice question view */
+.quiz-cat{
+  background:var(--onyx-raised-2); border:2px solid var(--onyx-line); padding:8px 16px;
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mint);
+  display:inline-block; margin-bottom:16px;
+}
+.quiz-q{
+  background:var(--onyx-line-soft); border-left:4px solid var(--amber); padding:18px 22px;
+  font-family:var(--font-label); font-weight:600; text-transform:uppercase; letter-spacing:.02em;
+  font-size:16px; color:var(--bone); margin-bottom:24px;
+}
+.quiz-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.quiz-opt{
+  display:flex; align-items:center; gap:14px; background:var(--onyx); border:2px solid var(--onyx-line);
+  padding:14px 16px; box-shadow:var(--shadow-hard-sm);
+}
+.quiz-opt .letter{
+  width:34px; height:34px; flex-shrink:0; background:var(--bone); color:var(--ink);
+  font-family:var(--font-display); font-weight:900; display:flex; align-items:center; justify-content:center; font-size:16px;
+}
+.quiz-opt .txt{ font-family:var(--font-label); font-weight:600; text-transform:uppercase; letter-spacing:.03em; font-size:13.5px; color:var(--bone); }
+.quiz-opt.correct{ border-color:var(--mint); background:var(--mint-glow); }
+.quiz-opt.correct .letter{ background:var(--mint); }
+
+/* zgadnij czyje — pełny overlay nadawczy */
+.gc-title{
+  text-align:center; font-family:var(--font-label); font-weight:700; font-size:30px; text-transform:uppercase;
+  letter-spacing:.05em; color:var(--bone); text-shadow:3px 3px 0 var(--onyx), -1px -1px 0 var(--onyx-line);
+  margin-bottom:28px;
+}
+.gc-players{ display:flex; justify-content:space-between; margin-bottom:22px; gap:16px; flex-wrap:wrap; }
+.gc-player{
+  display:flex; align-items:center; gap:12px; border:2px solid var(--mint); background:var(--onyx-raised-2);
+  padding:8px 18px 8px 8px; box-shadow:var(--shadow-hard-sm);
+}
+.gc-player.right{ border-color:var(--crimson); flex-direction:row-reverse; }
+.gc-player .nm{ font-family:var(--font-label); font-weight:700; text-transform:uppercase; font-size:13px; color:var(--bone); }
+.gc-player .pt{ font-family:var(--font-mono); font-size:11px; color:var(--amber); }
+.gc-main{ display:grid; grid-template-columns:1fr 1.7fr 1fr; gap:16px; align-items:stretch; }
+.gc-set{ border:2px solid var(--onyx-line); display:flex; flex-direction:column; }
+.gc-set .media{
+  height:150px; flex:1; background:repeating-linear-gradient(45deg,#332f29,#332f29 8px,#26221d 8px,#26221d 16px);
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:10.5px; color:var(--paper); text-transform:uppercase;
+}
+.gc-set .catbar{
+  background:var(--amber); color:var(--ink); text-align:center; font-family:var(--font-label); font-weight:700;
+  text-transform:uppercase; letter-spacing:.08em; font-size:11.5px; padding:9px;
+}
+.gc-guess{
+  border:2px solid var(--onyx-line); display:flex; align-items:center; justify-content:center; text-align:center;
+  font-family:var(--font-label); font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--paper);
+  font-size:12.5px; min-height:150px; padding:14px;
+}
+.gc-guess.left{ border-color:var(--mint); }
+.gc-guess.right{ border-color:var(--crimson); }
+
+.thumb{
+  width:52px; height:36px; background:repeating-linear-gradient(45deg,#332f29,#332f29 6px,#26221d 6px,#26221d 12px);
+  border:1px solid var(--onyx-line); display:inline-block; vertical-align:middle;
+}
+
+/* gorące krzesła — overlay z paskiem hasła */
+.hs-overlay{ border:4px solid var(--amber); padding:28px; position:relative; }
+.hs-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:38px; flex-wrap:wrap; gap:10px; }
+.hs-brand{ font-family:var(--font-label); font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:13px; color:var(--amber); }
+.hs-cat{ font-family:var(--font-mono); font-size:10.5px; color:var(--mint); border:1.5px solid var(--mint); padding:5px 10px; text-transform:uppercase; }
+.hs-progress{ height:10px; background:var(--onyx-line); margin-bottom:12px; overflow:hidden; border:1px solid var(--onyx); }
+.hs-progress i{ display:block; height:100%; width:78%; background:linear-gradient(90deg, var(--mint), var(--amber)); }
+.hs-pass{ border:2px dashed var(--amber); padding:26px; text-align:center; }
+.hs-pass small{ display:block; font-family:var(--font-mono); font-size:10px; letter-spacing:.1em; color:var(--paper); margin-bottom:10px; text-transform:uppercase; }
+.hs-pass b{ font-family:var(--font-label); font-weight:700; font-size:24px; text-transform:uppercase; letter-spacing:.04em; color:var(--amber); }
+.hs-corners{ display:flex; justify-content:space-between; margin-top:32px; gap:16px; flex-wrap:wrap; }
+.hs-mini{ display:flex; flex-direction:column; align-items:center; gap:8px; border:2px solid var(--onyx-line); padding:12px 18px; background:var(--onyx-raised-2); }
+.hs-mini.active{ border-color:var(--mint); }
+.hs-mini .badge{ font-family:var(--font-mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mint); background:var(--mint-glow); padding:3px 8px; border:1px solid var(--mint); }
+.hs-mini .nm{ font-family:var(--font-label); font-weight:700; text-transform:uppercase; font-size:13px; color:var(--bone); }
+.hs-mini .tm{ font-family:var(--font-mono); font-size:19px; color:var(--amber); }
+
+/* karta gracza — żywoty (hearts) */
+.life-card{
+  border:2px solid var(--mint); background:var(--onyx-raised-2); padding:14px 22px;
+  display:inline-flex; flex-direction:column; align-items:center; gap:10px; box-shadow:var(--shadow-hard-sm);
+}
+.life-card .nm{ font-family:var(--font-label); font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:15px; color:var(--bone); }
+.hearts{ display:flex; gap:6px; font-size:17px; line-height:1; }
+.hearts .full{ color:var(--bone); }
+.hearts .empty{ color:var(--onyx-line); }
+.pts-box{ border:2px solid var(--mint); font-family:var(--font-mono); font-weight:700; font-size:19px; color:var(--mint); padding:2px 14px; }
+
+/* ============================================================
+   7c. IKONY LUCIDE
+   ============================================================ */
+[data-lucide]{ display:inline-block; vertical-align:-3px; }
+.btn [data-lucide]{ vertical-align:-3px; }
+.ic-row{ display:flex; flex-wrap:wrap; gap:22px; }
+.ic-cell{ display:flex; flex-direction:column; align-items:center; gap:10px; width:84px; }
+.ic-cell .box{ width:52px; height:52px; border:2px solid var(--onyx-line); background:var(--onyx); display:flex; align-items:center; justify-content:center; color:var(--mint); }
+.ic-cell .lbl{ font-family:var(--font-mono); font-size:9.5px; color:var(--paper); text-transform:uppercase; letter-spacing:.04em; text-align:center; }
+
+/* ============================================================
+   7d. DROPDOWN — komponent własny (nie natywny select)
+   ============================================================ */
+.ddown{ position:relative; font-family:var(--font-label); }
+.ddown .trigger{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  background:var(--onyx); border:2px solid var(--onyx-line); color:var(--bone);
+  padding:12px 14px; font-size:13.5px; font-weight:500; cursor:pointer;
+}
+.ddown .trigger [data-lucide]{ color:var(--mint); flex-shrink:0; transition:transform .1s; }
+.ddown.master .trigger{ border-color:var(--amber); box-shadow:0 0 0 3px var(--amber-glow); }
+.ddown.master .trigger [data-lucide]{ color:var(--amber); }
+.ddown.master .trigger::before{
+  content:"★"; color:var(--amber); font-size:12px; margin-right:2px;
+}
+.ddown .panel{
+  border:2px solid var(--onyx-line); border-top:none; background:var(--onyx-raised);
+  box-shadow:var(--shadow-hard-sm);
+}
+.ddown .opt{
+  padding:11px 14px; font-size:13px; color:var(--paper); border-bottom:1.5px solid var(--onyx-line-soft);
+  display:flex; align-items:center; justify-content:space-between; cursor:pointer;
+}
+.ddown .opt:last-child{ border-bottom:none; }
+.ddown .opt:hover{ background:var(--mint-glow); color:var(--bone); }
+.ddown .opt.sel{ background:var(--bone); color:var(--ink); font-weight:600; }
+.ddown .opt.sel [data-lucide]{ color:var(--ink); }
+
+/* ============================================================
+   7e. PANEL KATEGORII
+   ============================================================ */
+.cat-panel{ border:2px solid var(--onyx-line); background:var(--onyx-raised); padding:24px; }
+.cat-panel .head{ display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+.cat-panel .head [data-lucide]{ color:var(--crimson); }
+.cat-panel .head h4{ font-family:var(--font-label); font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:15px; color:var(--bone); }
+.cat-panel .filters{ display:flex; gap:20px; align-items:flex-end; margin-bottom:20px; flex-wrap:wrap; }
+.cat-grid{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+.cat-tag{
+  display:inline-flex; align-items:center; gap:7px; font-family:var(--font-label); font-weight:600;
+  font-size:11.5px; text-transform:uppercase; letter-spacing:.03em; color:var(--mint);
+  border:1.5px solid var(--onyx-line); padding:7px 12px; cursor:pointer;
+}
+.cat-tag [data-lucide]{ color:var(--mint); width:14px; height:14px; }
+.cat-tag.master{ color:var(--onyx); background:var(--mint); border-color:var(--mint); font-weight:700; }
+.cat-tag.master [data-lucide]{ color:var(--onyx); }
+.cat-tag.off{ color:var(--paper); border-color:var(--onyx-line); }
+.cat-tag.off [data-lucide]{ display:none; }
+.cat-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+.cat-stats{
+  border-top:2px solid var(--onyx-line); padding-top:16px; display:flex; gap:32px; flex-wrap:wrap;
+  font-family:var(--font-mono); font-size:11.5px; color:var(--paper); text-transform:uppercase; letter-spacing:.05em;
+}
+.cat-stats b{ color:var(--mint); font-size:15px; font-family:var(--font-display); }
+
+/* ============================================================
+   7f. KREATOR BAZY — panel wspólny
+   ============================================================ */
+.builder{ border:2px solid var(--onyx-line); background:var(--onyx-raised); padding:32px; }
+.builder .step-lbl{
+  font-family:var(--font-mono); font-size:11px; color:var(--amber); text-transform:uppercase;
+  letter-spacing:.1em; margin-bottom:10px; display:flex; align-items:center; gap:8px;
+}
+.builder .rail{ border-left:3px solid var(--mint); padding-left:24px; margin:22px 0; display:flex; flex-direction:column; gap:20px; }
+.builder-row2{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.radio-opt{ display:flex; align-items:center; gap:10px; font-family:var(--font-label); font-weight:600; text-transform:uppercase; font-size:12.5px; letter-spacing:.03em; color:var(--paper); margin-bottom:10px; }
+.radio-opt .rb{ width:16px; height:16px; border:2px solid var(--mint); border-radius:50%; position:relative; flex-shrink:0; }
+.radio-opt.on{ color:var(--bone); }
+.radio-opt.on .rb::after{ content:""; position:absolute; inset:3px; background:var(--mint); border-radius:50%; }
+.variant-row{ display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.variant-row .vbox{ width:34px; height:34px; flex-shrink:0; border:2px solid var(--onyx-line); background:var(--onyx); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:900; color:var(--paper); }
+.variant-row.correct .vbox{ border-color:var(--mint); background:var(--mint-glow); color:var(--mint); }
+.variant-row input{ flex:1; }
+
+/* ============================================================
+   7g. OVERLAY TYTUŁU / POWERED BY
+   ============================================================ */
+.title-ov{ text-align:center; padding:50px 20px; }
+.title-ov .kick{ font-family:var(--font-mono); font-size:11px; letter-spacing:.25em; text-transform:uppercase; color:var(--paper); margin-bottom:14px; }
+.title-ov h2{ font-size:56px; font-style:italic; color:var(--bone); text-shadow:4px 4px 0 var(--crimson); }
+.title-ov .rule{ width:80px; height:2px; background:var(--mint); margin:20px auto; }
+.title-ov .sub{ font-family:var(--font-label); font-weight:600; letter-spacing:.15em; text-transform:uppercase; font-size:13px; color:var(--paper); margin-bottom:16px;}
+
+.powered-ov{
+  display:inline-flex; align-items:center; gap:12px; border:2px solid var(--onyx-line);
+  background:var(--onyx-raised-2); padding:10px 18px 10px 10px;
+}
+.powered-ov .mark{
+  width:34px; height:34px; border:2px solid var(--mint); display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-weight:900; font-size:15px; color:var(--mint); flex-shrink:0;
+}
+.powered-ov .txt{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--paper); }
+.powered-ov .txt b{ color:var(--bone); display:block; font-size:11.5px; letter-spacing:.05em; }
+
+/* ============================================================
+   7h. NAWIGACJA GŁÓWNA APLIKACJI (prawdziwy pasek produktu)
+   ============================================================ */
+.appnav{
+  display:flex; align-items:center; justify-content:space-between;
+  border:2px solid var(--onyx-line); background:var(--onyx); padding:14px 22px; flex-wrap:wrap; gap:14px;
+}
+.appnav .logo{ display:flex; align-items:center; gap:10px; font-family:var(--font-label); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:14px; color:var(--bone); }
+.appnav .logo .mark{ width:30px; height:30px; border:2px solid var(--mint); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:900; color:var(--mint); font-size:14px; }
+.appnav .logo small{ color:var(--paper); font-family:var(--font-mono); font-size:9.5px; letter-spacing:.05em; text-transform:none; margin-left:4px; }
+.appnav .tabs{ display:flex; gap:2px; flex-wrap:wrap; }
+.appnav .tabs a{ font-family:var(--font-label); font-weight:600; text-transform:uppercase; font-size:11.5px; letter-spacing:.05em; color:var(--paper); padding:10px 14px; border-bottom:3px solid transparent; text-decoration:none; }
+.appnav .tabs a.active{ color:var(--mint); border-bottom-color:var(--mint); }
+.appnav .tabs a.special{ color:var(--amber); }
+
+/* ============================================================
+   7i. TOAST / MODAL
+   ============================================================ */
+.toast{
+  display:inline-flex; align-items:center; gap:10px; background:var(--onyx-raised-2); border:2px solid var(--mint);
+  padding:12px 18px; box-shadow:var(--shadow-hard-sm); font-family:var(--font-label); font-weight:600; font-size:12.5px;
+  text-transform:uppercase; letter-spacing:.03em; color:var(--bone);
+}
+.toast [data-lucide]{ color:var(--mint); }
+.toast.err{ border-color:var(--crimson); }
+.toast.err [data-lucide]{ color:var(--crimson); }
+
+.modal-mock{ border:3px solid var(--bone); background:var(--onyx); padding:28px; max-width:360px; box-shadow:var(--shadow-hard); }
+.modal-mock h4{ font-family:var(--font-label); font-weight:700; text-transform:uppercase; font-size:14px; color:var(--bone); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+.modal-mock h4 [data-lucide]{ color:var(--crimson); }
+.modal-mock p{ font-size:12.5px; color:var(--paper); margin-bottom:22px; line-height:1.6; }
+.modal-mock .row{ display:flex; gap:10px; justify-content:flex-end; }
+
+/* ============================================================
+   7j. PRZYPISANIE GRACZA DO DRUŻYNY / STEPPER PUNKTOWY
+   ============================================================ */
+.team-assign{ display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; }
+.team-assign .ddown{ flex:1; min-width:200px; }
+.point-box{ border:2px solid currentColor; padding:14px 24px; text-align:center; }
+.point-box .v{ font-family:var(--font-display); font-weight:900; font-size:32px; color:var(--bone); }
+.point-box .ctrl{ display:flex; gap:8px; justify-content:center; margin-top:12px; }
+.point-box .ctrl button{ min-width:44px; padding:9px 14px; }
+
+/* ============================================================
+   7k. GRID — PANEL ADMINA (5 kolumn losowania)
+   ============================================================ */
+.grid-admin-row{ display:grid; grid-template-columns:repeat(5,1fr); gap:2px; border:2px solid var(--onyx-line); margin-bottom:18px; }
+.grid-admin-cell{ background:var(--onyx-raised); padding:14px; border-right:2px solid var(--onyx-line); }
+.grid-admin-cell:last-child{ border-right:none; }
+.grid-admin-cell .ddown{ margin-bottom:10px; }
+.grid-admin-cell .lbl{ font-family:var(--font-mono); font-size:9.5px; color:var(--paper); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px; }
+
+/* ============================================================
+   7l. ZGADNIJ CZYJE — PANEL ADMINA (3 kolumny)
+   ============================================================ */
+.gc-admin{ display:grid; grid-template-columns:1fr 1fr 1.3fr; gap:2px; border:2px solid var(--onyx-line); }
+.gc-admin-col{ background:var(--onyx-raised); padding:22px; border-right:2px solid var(--onyx-line); }
+.gc-admin-col:last-child{ border-right:none; }
+.gc-admin-col h5{ font-family:var(--font-label); font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:12.5px; color:var(--mint); margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+.gc-player-list{ display:flex; flex-direction:column; gap:2px; margin-bottom:16px; }
+.gc-player-row{ display:flex; align-items:center; justify-content:space-between; padding:9px 11px; background:var(--onyx); border:1.5px solid var(--onyx-line); font-family:var(--font-label); font-size:12px; color:var(--paper); text-transform:uppercase; letter-spacing:.02em; }
+.gc-player-row .pts{ font-family:var(--font-mono); color:var(--mint); }
+.gc-player-row [data-lucide]{ width:14px; height:14px; color:var(--paper); cursor:pointer; }
+.gc-set-filter{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+.gc-set-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.gc-set-thumb{ aspect-ratio:1; background:repeating-linear-gradient(45deg,#332f29,#332f29 6px,#26221d 6px,#26221d 12px); border:2px solid var(--onyx-line); position:relative; }
+.gc-set-thumb.sel{ border-color:var(--mint); box-shadow:0 0 0 2px var(--mint-glow); }
+.gc-set-thumb .cap{ position:absolute; bottom:0; left:0; right:0; background:rgba(0,0,0,.7); font-family:var(--font-mono); font-size:8px; text-align:center; padding:3px; color:var(--paper); text-transform:uppercase; }
+
+/* ============================================================
+   8. TABLE-STYLE SPEC BLOCKS
+   ============================================================ */
+.spec{ width:100%; border-collapse:collapse; margin-top:18px; }
+.spec th{ text-align:left; font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--mint); border-bottom:2px solid var(--onyx-line); padding:10px 14px;}
+.spec td{ border-bottom:1.5px solid var(--onyx-line-soft); padding:14px; font-size:13px; color:var(--paper-bright); vertical-align:top;}
+.spec td:first-child{ font-family:var(--font-label); font-weight:600; text-transform:uppercase; font-size:12px; color:var(--bone); letter-spacing:.03em; white-space:nowrap;}
+.spec tr:last-child td{ border-bottom:none;}
+
+.two-col{ display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:flex-start; }
+@media(max-width:880px){ .two-col{ grid-template-columns:1fr; } }
+
+.note{ border-left:3px solid var(--amber); background:var(--amber-glow); padding:14px 18px; font-size:13px; color:var(--bone); margin-top:20px; line-height:1.6;}
+.note b{ color:var(--amber); }
+
+/* ============================================================
+   9. FOOTER
+   ============================================================ */
+footer{ padding:70px 0 100px; text-align:center;}
+footer .mark{ font-family:var(--font-display); font-style:italic; font-size:22px; color:var(--bone);}
+footer .fine{ font-family:var(--font-mono); font-size:11px; color:var(--paper); margin-top:10px; letter-spacing:.05em;}
+
+@media(max-width:640px){
+  .wrap{padding:0 20px;}
+  .stamp{ position:static; margin-top:32px; display:inline-block; transform:rotate(-2deg);}
+  .meta-row{ gap:20px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="tabnav">
+  <a class="n1" href="#globalne"><span>00</span>Globalne</a>
+  <a class="n1" href="#kreator"><span>00</span>Kreator Bazy</a>
+  <a class="n1" href="#teleturniej"><span>01</span>Teleturniej</a>
+  <a class="n2" href="#familiada"><span>02</span>Familiada</a>
+  <a class="n3" href="#grid"><span>03</span>Grid 5×5</a>
+  <a class="n4" href="#zgadnij"><span>04</span>Zgadnij czyje</a>
+  <a class="n5" href="#krzesla"><span>05</span>Gorące krzesła</a>
+  <a class="n6" href="#obs"><span>06</span>OBS</a>
+</nav>
+
+<!-- ============================================================
+     COVER
+============================================================ -->
+<header class="cover">
+  <div class="wrap">
+    <div class="kicker">Enter Talk Play — Dokumentacja Wewnętrzna</div>
+    <h1>HARD‑EDGE<br><em>NOIR</em> — v2.0</h1>
+    <p class="sub">Kompletny podręcznik systemu designu dla konsoli operatorskiej ETP Games:
+    sześć modułów turniejowych, jedna twarda estetyka. Ostre krawędzie, offsetowe cienie,
+    zero rozmycia — projektowane pod światła studia, kamerę i presję sceny na żywo.</p>
+
+    <div class="stamp">Rev. 02<small>Zatwierdzone do produkcji</small></div>
+
+    <div class="meta-row">
+      <div><b>6</b>Modułów gry</div>
+      <div><b>4</b>Kolory funkcyjne</div>
+      <div><b>3</b>Kroje pisma</div>
+      <div><b>0px</b>Promień zaokrągleń (poza awatarami)</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     MAPA STRON — inwentarz przed komponentami
+============================================================ -->
+<section class="mod" style="padding-top:70px; padding-bottom:70px;">
+  <div class="wrap">
+    <div class="eyebrow">Zanim zaczniesz wdrażać</div>
+    <h2 style="font-size:28px; margin-bottom:18px;">Mapa stron i zależności</h2>
+    <p style="color:var(--paper); max-width:700px; font-size:14px; margin-bottom:28px;">Sześć podstron administracyjnych za jedną nawigacją, każda renderuje 1–3 osobne
+    overlaye przez Browser Source. To jest pełny inwentarz — jeśli wdrażasz redesign, każdy
+    wiersz poniżej powinien mieć swój odpowiednik w kodzie.</p>
+    <table class="spec">
+      <tr><th>Podstrona (nawigacja)</th><th>Główne komponenty</th><th>Overlaye OBS generowane z tej strony</th></tr>
+      <tr><td>Admin Graczy</td><td>Pasek uploadu gracza, siatka kart graczy, panel kategorii, kolejka + karta pytania</td><td>Karta gracza, pasek graczy (bug), widok pytań (klasyczny + ABCD), dźwięki globalne</td></tr>
+      <tr><td>Familiada</td><td>Duel drużyn, pula punktów, tablica 6 odpowiedzi, krzyżyki błędów, zarządzanie graczami w drużynie</td><td>Tablica Familiady (transparentne tło)</td></tr>
+      <tr><td>Grid</td><td>5× losowanie kolumn, siatka 5×5, panel drużyn z punktacją, zarządzanie graczami</td><td>Plansza Grid (transparentne tło)</td></tr>
+      <tr><td>Zgadnij Czyje</td><td>Kontrola gry, lista graczy z punktami, galeria zestawów + filtr kategorii, historia rund</td><td>Overlay rundy (tytuł + typowanie), historia „ostatnie rundy"</td></tr>
+      <tr><td>Gorące Krzesła</td><td>Timer, kategoria, hasło do odgadnięcia, karty żywotów graczy</td><td>Overlay pełnoekranowy z paskiem hasła</td></tr>
+      <tr><td>Edytor Pytań</td><td>Kreator Bazy JSON (formularz wieloformułowy), lista zapisanych obiektów, filtr kategorii/trudności</td><td>— (panel wyłącznie administracyjny, nic nie renderuje bezpośrednio na streamie)</td></tr>
+    </table>
+    <div class="note">Dodatkowo dwa overlaye globalne, niezależne od podstrony: <b>Tytuł Streamu</b> (dodawany raz, ręcznie aktualizowany tag modułu) i <b>Powered by Enter Talk Play</b> (stały znaczek narożnikowy).</div>
+  </div>
+</section>
+
+<!-- ============================================================
+     00 — GLOBALNE
+============================================================ -->
+<section class="mod" id="globalne">
+  <div class="wrap">
+    <div class="mod-head">
+      <div>
+        <div class="eyebrow">00 / Fundament</div>
+        <h2>Globalne komponenty</h2>
+      </div>
+      <p>Elementy powtarzalne między panelem administratora a nakładkami OBS — muszą działać
+      identycznie w każdym module, żeby operator sceny nigdy się nie zawahał.</p>
+    </div>
+
+    <h3 style="font-size:20px; margin-bottom:20px; color:var(--mint); font-family:var(--font-label); text-transform:uppercase; letter-spacing:.06em;">Paleta — funkcyjna, nie dekoracyjna</h3>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="chip" style="background:var(--onyx)"></div><div class="name">Głęboki Onyks</div><div class="hex">#121110</div><div class="use">Tło bazowe każdej strony i overlayu. Symuluje ciemnię reżyserki.</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--bone)"></div><div class="name">Alabaster</div><div class="hex">#ECE7DC</div><div class="use">Karty, panele odkryte, tekst na ciemnym tle. Nigdy czysta biel.</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--mint)"></div><div class="name">Miętowy Sygnał</div><div class="hex">#17D9A0</div><div class="use">Stan aktywny, potwierdzenie, zakładka nawigacji „na żywo".</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--crimson)"></div><div class="name">Karmazyn</div><div class="hex">#D91A2A</div><div class="use">Drużyna Czerwona, błąd, akcje niszczące (usuń, reset).</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--cobalt-bright)"></div><div class="name">Kobalt</div><div class="hex">#1D3557 / #4C82BE</div><div class="use">Drużyna Niebieska, informacja, drugorzędne akcje.</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--amber)"></div><div class="name">Bursztyn</div><div class="hex">#F2B705</div><div class="use">Zdarzenia specjalne: fanfary, edytor pytań, ostrzeżenia hosta.</div></div>
+    </div>
+
+    <div style="height:64px;"></div>
+
+    <h3 style="font-size:20px; margin-bottom:8px; color:var(--mint); font-family:var(--font-label); text-transform:uppercase; letter-spacing:.06em;">Typografia — trzy głosy</h3>
+    <p style="color:var(--paper); max-width:640px; margin-bottom:8px; font-size:13.5px;">Szeryfowy display do wyników i tytułów (dramatyzm sceny), skondensowany grotesk do etykiet i nawigacji (język pulpitu reżyserskiego), mono do danych — ID, timerów, liczników.</p>
+
+    <div class="type-row">
+      <div class="label">Display / wynik</div>
+      <div class="sample"><span style="font-family:var(--font-display); font-weight:900; font-size:52px; color:var(--bone);">Kroqiet 235</span></div>
+      <div class="meta">Fraunces · 700–900 — cyfry czytelne przy dużej skali</div>
+    </div>
+    <div class="type-row">
+      <div class="label">Label / nav</div>
+      <div class="sample"><span style="font-family:var(--font-label); font-weight:600; text-transform:uppercase; letter-spacing:.08em; font-size:20px; color:var(--bone);">Edytor Pytań</span></div>
+      <div class="meta">Oswald · 500–700, +8% tracking</div>
+    </div>
+    <div class="type-row">
+      <div class="label">Mono / dane</div>
+      <div class="sample"><span style="font-family:var(--font-mono); font-size:19px; color:var(--mint);">ID: kroqiet — 00:12:04</span></div>
+      <div class="meta">JetBrains Mono · 400–700</div>
+    </div>
+
+    <div style="height:64px;"></div>
+
+    <h3 style="font-size:20px; margin-bottom:20px; color:var(--mint); font-family:var(--font-label); text-transform:uppercase; letter-spacing:.06em;">Zestaw interfejsu</h3>
+    <div class="kit-grid">
+      <div class="kit-cell">
+        <div class="cap">Przyciski — hierarchia</div>
+        <div class="btn-row">
+          <button class="btn mint"><i data-lucide="check"></i>Zapisz</button>
+          <button class="btn crimson"><i data-lucide="trash-2"></i>Usuń</button>
+          <button class="btn cobalt"><i data-lucide="monitor-play"></i>Pokaż w OBS</button>
+          <button class="btn amber"><i data-lucide="party-popper"></i>Fanfary</button>
+        </div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn outline"><i data-lucide="x"></i>Anuluj</button>
+          <button class="btn ghost"><i data-lucide="lock-open"></i>Odblokuj historię</button>
+        </div>
+        <div class="note" style="margin-top:16px;">Ikona zawsze <b>przed</b> etykietą, ten sam rozmiar 18px i grubość kreski 2px niezależnie od koloru przycisku — spójna sylwetka czytelna z dystansu sceny.</div>
+      </div>
+      <div class="kit-cell">
+        <div class="cap">Pole i przycisk z ikoną</div>
+        <div class="field" style="margin-bottom:14px;">
+          <label>Wgraj gracza</label>
+          <input type="text" placeholder="Ksywka" value="Bogi">
+        </div>
+        <button class="btn outline" style="width:100%; justify-content:center;"><i data-lucide="image-plus"></i>Dodaj ze zdjęciem</button>
+      </div>
+      <div class="kit-cell">
+        <div class="cap">Kategorie — checkbox tag</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <div class="checkbox-tag on">Geografia</div>
+          <div class="checkbox-tag on">Historia</div>
+          <div class="checkbox-tag">Gothic</div>
+          <div class="checkbox-tag on">Anime i manga</div>
+        </div>
+      </div>
+      <div class="kit-cell">
+        <div class="cap">Awatar gracza — pierścień noir</div>
+        <div style="display:flex; gap:16px;">
+          <div class="avatar-ring active">B</div>
+          <div class="avatar-ring red">K</div>
+          <div class="avatar-ring blue">E</div>
+        </div>
+        <div class="note" style="margin-top:16px;">Koło ma zawsze <b>ostrą</b> 3px obwódkę i twardy cień — bez blura, bez gradientowej poświaty. Kolor obwódki koduje przynależność drużynową.</div>
+      </div>
+    </div>
+
+    <div style="height:64px;"></div>
+
+    <h3 style="font-size:20px; margin-bottom:8px; color:var(--mint); font-family:var(--font-label); text-transform:uppercase; letter-spacing:.06em;">Ikonografia — Lucide, nie emotki</h3>
+    <p style="color:var(--paper); max-width:640px; margin-bottom:24px; font-size:13.5px;">System rezygnuje z emoji (💾🎯🏆📷) na rzecz jednego, spójnego pakietu ikon <b style="color:var(--bone);">Lucide</b> — kreska 2px, bez wypełnienia, kolor dziedziczony z tekstu. Emoji renderuje się różnie w zależności od systemu operacyjnego streamera; ikona wektorowa wygląda identycznie u każdego.</p>
+    <div class="ic-row">
+      <div class="ic-cell"><div class="box"><i data-lucide="check"></i></div><div class="lbl">Poprawnie</div></div>
+      <div class="ic-cell"><div class="box" style="color:var(--crimson);"><i data-lucide="x"></i></div><div class="lbl">Błędnie</div></div>
+      <div class="ic-cell"><div class="box"><i data-lucide="shuffle"></i></div><div class="lbl">Losuj</div></div>
+      <div class="ic-cell"><div class="box"><i data-lucide="image-plus"></i></div><div class="lbl">Dodaj zdjęcie</div></div>
+      <div class="ic-cell"><div class="box"><i data-lucide="save"></i></div><div class="lbl">Zapisz</div></div>
+      <div class="ic-cell"><div class="box"><i data-lucide="eye"></i></div><div class="lbl">Pokaż</div></div>
+      <div class="ic-cell"><div class="box"><i data-lucide="eye-off"></i></div><div class="lbl">Schowaj</div></div>
+      <div class="ic-cell"><div class="box"><i data-lucide="lock-open"></i></div><div class="lbl">Odblokuj</div></div>
+      <div class="ic-cell"><div class="box" style="color:var(--amber);"><i data-lucide="party-popper"></i></div><div class="lbl">Fanfary</div></div>
+      <div class="ic-cell"><div class="box"><i data-lucide="copy"></i></div><div class="lbl">Kopiuj link</div></div>
+      <div class="ic-cell"><div class="box"><i data-lucide="database"></i></div><div class="lbl">Baza pytań</div></div>
+      <div class="ic-cell"><div class="box" style="color:var(--crimson);"><i data-lucide="trash-2"></i></div><div class="lbl">Usuń</div></div>
+    </div>
+
+    <div style="height:64px;"></div>
+
+    <h3 style="font-size:20px; margin-bottom:8px; color:var(--mint); font-family:var(--font-label); text-transform:uppercase; letter-spacing:.06em;">Dropdown — komponent własny</h3>
+    <p style="color:var(--paper); max-width:640px; margin-bottom:24px; font-size:13.5px;">Nigdy natywny `&lt;select&gt;` przeglądarki — zawsze własny komponent z chevronem Lucide, żeby lista otwierała się w tym samym, twardym stylu co reszta systemu. Obwódka koduje rangę pola: <b style="color:var(--mint);">mięta</b> = zwykłe pole treści, <b style="color:var(--amber);">bursztyn</b> = wybór struktury (np. formuły pytania), który zmienia layout formularza pod sobą.</p>
+    <div class="kit-grid">
+      <div class="kit-cell">
+        <div class="cap">Stan domyślny (zamknięty)</div>
+        <div class="ddown">
+          <div class="trigger">Filtruj wg trudności: Wszystkie <i data-lucide="chevron-down"></i></div>
+        </div>
+      </div>
+      <div class="kit-cell">
+        <div class="cap">Stan otwarty</div>
+        <div class="ddown">
+          <div class="trigger">Kategoria klasyczna <i data-lucide="chevron-up"></i></div>
+          <div class="panel">
+            <div class="opt sel">Wiedza ogólna <i data-lucide="check"></i></div>
+            <div class="opt">Historia Polski</div>
+            <div class="opt">Anime i manga</div>
+          </div>
+        </div>
+      </div>
+      <div class="kit-cell">
+        <div class="cap">Wariant „master" — wybór struktury</div>
+        <div class="ddown master">
+          <div class="trigger">Klasyczne (środek ekranu) <i data-lucide="chevron-down"></i></div>
+        </div>
+        <div class="note" style="margin-top:16px;">Ta sama obwódka bursztynowa, co „Krok 1" w Kreatorze Bazy — widz-operator uczy się jednego koloru raz i rozpoznaje go w każdym panelu.</div>
+      </div>
+    </div>
+
+    <div style="height:64px;"></div>
+
+    <h3 style="font-size:20px; margin-bottom:8px; color:var(--mint); font-family:var(--font-label); text-transform:uppercase; letter-spacing:.06em;">Panel kategorii</h3>
+    <p style="color:var(--paper); max-width:640px; margin-bottom:24px; font-size:13.5px;">Powtarzalny blok filtrowania, wspólny dla teleturnieju, gridu i zestawów „Zgadnij czyje". Zawsze ta sama struktura: filtr trudności → siatka tagów kategorii z tagiem nadrzędnym „Wszystko" → rząd akcji → pasek statystyk bazy.</p>
+    <div class="cat-panel">
+      <div class="head"><i data-lucide="help-circle"></i><h4>Losowanie pytań z kategorii</h4></div>
+      <div class="filters">
+        <div class="field" style="max-width:260px;">
+          <label>Filtruj wg trudności</label>
+          <div class="ddown"><div class="trigger">Wszystkie (zignoruj trudność) <i data-lucide="chevron-down"></i></div></div>
+        </div>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-tag master"><i data-lucide="layout-grid"></i>Wszystko</div>
+        <div class="cat-tag"><i data-lucide="check"></i>Geografia</div>
+        <div class="cat-tag"><i data-lucide="check"></i>Historia</div>
+        <div class="cat-tag"><i data-lucide="check"></i>Muzyka</div>
+        <div class="cat-tag off">Gothic</div>
+        <div class="cat-tag"><i data-lucide="check"></i>Anime i manga</div>
+        <div class="cat-tag"><i data-lucide="check"></i>Polska trivia</div>
+        <div class="cat-tag off">18+ dla dorosłych</div>
+        <div class="cat-tag"><i data-lucide="check"></i>Kosmos i astronomia</div>
+      </div>
+      <div class="cat-actions">
+        <button class="btn mint"><i data-lucide="eye"></i>Pokaż pytanie na ekranie</button>
+        <button class="btn crimson"><i data-lucide="eye-off"></i>Schowaj pytanie z ekranu</button>
+        <button class="btn ghost"><i data-lucide="lock-open"></i>Odblokuj historię losowań</button>
+      </div>
+      <div class="cat-stats">
+        <div>Pytań w bazie <b>1184</b></div>
+        <div>Użytych w sesji <b style="color:var(--crimson);">2</b></div>
+        <div>Pozostało dostępnych <b>1182</b></div>
+      </div>
+    </div>
+    <div class="note"><b>Zasada:</b> tag kategorii ma widoczny checkbox (Lucide „check" na tle miętowym) tylko w stanie włączonym — wyłączony tag traci ikonę zamiast pokazywać pusty kwadrat, żeby siatka 25+ kategorii nie zamieniała się w ścianę identycznych ramek.</div>
+
+    <div style="height:64px;"></div>
+
+    <h3 style="font-size:20px; margin-bottom:8px; color:var(--mint); font-family:var(--font-label); text-transform:uppercase; letter-spacing:.06em;">Nawigacja główna aplikacji</h3>
+    <p style="color:var(--paper); max-width:640px; margin-bottom:24px; font-size:13.5px;">Ten pasek — a nie zakładki-grzbiety z prawej strony tego dokumentu — jest tym, co
+    renderuje się w Twojej aplikacji, identyczny na wszystkich sześciu podstronach.</p>
+    <div class="appnav">
+      <div class="logo"><span class="mark">E</span>ETP Games <small>Admin</small></div>
+      <div class="tabs">
+        <a class="active">Admin Graczy</a>
+        <a>Familiada</a>
+        <a>Grid</a>
+        <a>Zgadnij Czyje</a>
+        <a>Gorące Krzesła</a>
+        <a class="special">Edytor Pytań</a>
+      </div>
+    </div>
+    <div class="note">Aktywna zakładka: tekst mięta + dolna kreska 3px, bez tła. „Edytor Pytań" ma stały kolor bursztynowy niezależnie od stanu — sygnalizuje, że to panel innej rangi (dane, nie rozgrywka), tak jak w oryginalnym interfejsie.</div>
+
+    <div style="height:64px;"></div>
+
+    <h3 style="font-size:20px; margin-bottom:8px; color:var(--mint); font-family:var(--font-label); text-transform:uppercase; letter-spacing:.06em;">Odstępy i punkty przełamania</h3>
+    <table class="spec">
+      <tr><th>Token</th><th>Wartość</th><th>Użycie</th></tr>
+      <tr><td>space-1 … space-8</td><td>4 / 8 / 12 / 16 / 24 / 32 / 48 / 64px</td><td>Wszystkie marginesy/paddingi — zawsze wielokrotność 4px, nigdy wartości „na oko".</td></tr>
+      <tr><td>desktop</td><td>≥1440px</td><td>Domyślny układ paneli 3‑kolumnowych (Zgadnij Czyje, Kreator Bazy + podgląd).</td></tr>
+      <tr><td>laptop</td><td>1024–1439px</td><td>3 kolumny → 2 kolumny; siatka kategorii i galeria zestawów zmniejszają liczbę kolumn, nie rozmiar kart.</td></tr>
+      <tr><td>stacked</td><td>&lt;1024px</td><td>Wszystkie kolumny administracyjne zwijają się w jedną — narzędzie zakłada pracę na streamerskim peceta, nie w trybie mobilnym, więc to raczej siatka bezpieczeństwa niż główny cel.</td></tr>
+    </table>
+
+    <div style="height:64px;"></div>
+
+    <h3 style="font-size:20px; margin-bottom:20px; color:var(--mint); font-family:var(--font-label); text-transform:uppercase; letter-spacing:.06em;">Powiadomienia i potwierdzenia</h3>
+    <div class="kit-grid">
+      <div class="kit-cell">
+        <div class="cap">Toast — sukces</div>
+        <div class="toast"><i data-lucide="check-circle-2"></i>Zapisano obiekt do bazy</div>
+      </div>
+      <div class="kit-cell">
+        <div class="cap">Toast — błąd</div>
+        <div class="toast err"><i data-lucide="alert-triangle"></i>Nie udało się połączyć z bazą</div>
+      </div>
+      <div class="kit-cell">
+        <div class="cap">Modal — akcja niszcząca</div>
+        <div class="modal-mock">
+          <h4><i data-lucide="alert-triangle"></i>Usunąć gracza „Bogi"?</h4>
+          <p>Gracz zniknie ze wszystkich aktywnych modułów, w tym z bieżącej rundy Familiady. Tej operacji nie da się cofnąć.</p>
+          <div class="row"><button class="btn ghost">Anuluj</button><button class="btn crimson"><i data-lucide="trash-2"></i>Usuń</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="note">Toasty wjeżdżają z prawego dolnego rogu panelu admina (nigdy na overlayu OBS) i znikają po 3s lub kliknięciu. Modal zawsze wymaga jawnego potwierdzenia dla akcji nieodwracalnych — kasowania gracza, resetu punktów całej sesji, nadpisania bazy pytań.</div>
+
+    <div style="height:64px;"></div>
+
+    <h3 style="font-size:20px; margin-bottom:20px; color:var(--mint); font-family:var(--font-label); text-transform:uppercase; letter-spacing:.06em;">Przypisanie gracza do drużyny · stepper punktowy</h3>
+    <div class="kit-grid">
+      <div class="kit-cell">
+        <div class="cap">Dodaj gracza do drużyny (Familiada / Grid)</div>
+        <div class="team-assign">
+          <div class="field" style="flex:2; min-width:200px;">
+            <label>Wybierz istniejącego gracza</label>
+            <div class="ddown"><div class="trigger">— wybierz gracza — <i data-lucide="chevron-down"></i></div></div>
+          </div>
+          <button class="btn crimson"><i data-lucide="user-plus"></i>Dodaj do lewej (A)</button>
+          <button class="btn cobalt"><i data-lucide="user-plus"></i>Dodaj do prawej (B)</button>
+        </div>
+      </div>
+      <div class="kit-cell">
+        <div class="cap">Stepper punktowy drużyny</div>
+        <div class="point-box" style="color:var(--crimson); display:inline-block;">
+          <div class="v">235</div>
+          <div class="ctrl"><button class="btn outline" style="border-color:var(--crimson); color:var(--crimson);">−5</button><button class="btn crimson">+5</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="note">Ten sam wzór steppera obsługuje punkty drużyny w Gridzie, pulę Familiady i punkty pojedynczego gracza w Teleturnieju — zawsze duża liczba na górze, dwa przyciski o stałej szerokości (min. 44px) pod spodem, żeby kliknięcie „na oko" ze sceny się nie mylił.</div>
+  </div>
+</section>
+
+<!-- ============================================================
+     00b — KREATOR BAZY (panel wspólny, rozszerzalny)
+============================================================ -->
+<section class="mod alt" id="kreator">
+  <div class="wrap">
+    <div class="mod-head">
+      <div>
+        <div class="eyebrow" style="color:var(--amber);">00 / Panel wspólny</div>
+        <h2>Kreator Bazy JSON</h2>
+      </div>
+      <p>Jeden formularz, wiele modułów. Krok 1 przełącza „formułę obiektu" — pytanie
+      klasyczne, zestaw Familiady, kategoria Gridu, para „Zgadnij czyje" czy hasło Gorących
+      Krzeseł — a pola poniżej przebudowują się pod wybraną formułę.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="frame">
+        <div class="bar"><span class="rec"></span> PANEL ADMINA · KREATOR BAZY JSON</div>
+        <div class="screen">
+          <div class="builder">
+            <div class="step-lbl"><i data-lucide="flag"></i>Krok 1: Wybierz formułę pytania</div>
+            <div class="ddown master">
+              <div class="trigger">Klasyczne (wyświetlane na środku ekranu) <i data-lucide="chevron-down"></i></div>
+            </div>
+
+            <div class="rail">
+              <div class="field">
+                <label>Treść pytania</label>
+                <input type="text" placeholder="Zadaj pytanie graczom…">
+              </div>
+              <div class="builder-row2">
+                <div class="field">
+                  <label>Trudność / tematyka (do filtrowania)</label>
+                  <div class="ddown"><div class="trigger">Łatwe <i data-lucide="chevron-down"></i></div></div>
+                </div>
+                <div class="field">
+                  <label>Kategoria klasyczna</label>
+                  <input type="text" value="Wiedza ogólna">
+                </div>
+              </div>
+            </div>
+
+            <div style="border-top:1.5px dashed var(--onyx-line); margin:22px 0;"></div>
+
+            <div class="radio-opt on"><span class="rb"></span>Pytanie zamknięte (warianty ABCD)</div>
+            <div class="radio-opt"><span class="rb"></span>Pytanie otwarte (bez wariantów)</div>
+
+            <div style="margin-top:18px;">
+              <div class="step-lbl" style="color:var(--paper);"><i data-lucide="list-checks"></i>Zdefiniuj warianty — zaznacz poprawne</div>
+              <div class="variant-row correct"><div class="vbox">A</div><input type="text" placeholder="Odpowiedź A"></div>
+              <div class="variant-row"><div class="vbox">B</div><input type="text" placeholder="Odpowiedź B"></div>
+              <div class="variant-row"><div class="vbox">C</div><input type="text" placeholder="Odpowiedź C"></div>
+              <div class="variant-row"><div class="vbox">D</div><input type="text" placeholder="Odpowiedź D"></div>
+            </div>
+
+            <div style="border-top:1.5px dashed var(--onyx-line); margin:22px 0;"></div>
+            <button class="btn mint" style="width:100%; justify-content:center; padding:16px;"><i data-lucide="save"></i>Zapisz obiekt do bazy</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <table class="spec">
+          <tr><th>Element</th><th>Zachowanie</th></tr>
+          <tr><td>Krok 1</td><td>Jedyny dropdown „master" (obwódka bursztynowa) w całym formularzu — to on decyduje, które pola rail'a poniżej się renderują.</td></tr>
+          <tr><td>Szyna treści</td><td>Pionowa miętowa linia grupuje wszystkie pola opisujące sam obiekt — ten sam wzór co lewa ramka drużyny w Familiadzie.</td></tr>
+          <tr><td>Warianty ABCD</td><td>Litera w kwadracie zawsze widoczna; kwadrat i input zyskują miętową obwódkę dopiero po zaznaczeniu jako poprawne — puste pole = wariant ukryty na overlayu.</td></tr>
+          <tr><td>Rozszerzalność</td><td>Dla „Zestaw Familiady" Krok 1 zamienia rail na 6 pól odpowiedzi + punkty; dla „Kategoria Gridu" — na siatkę wartości 5/10/15/25/40; dla „Zgadnij czyje" — na upload zdjęcia + przypisanie właściciela.</td></tr>
+        </table>
+        <div class="note"><b>Dlaczego jeden panel:</b> operator uczy się rozkładu pól raz. Zmienia się tylko zawartość „szyny", nigdy pozycja przycisku zapisu czy stylistyka pól.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     01 — TELETURNIEJ / ADMIN GRACZY
+============================================================ -->
+<section class="mod" id="teleturniej">
+  <div class="wrap">
+    <div class="mod-head">
+      <div>
+        <div class="eyebrow" style="color:var(--mint);">01 / Moduł</div>
+        <h2>Teleturniej <span style="color:var(--paper); font-size:.5em; font-family:var(--font-label); text-transform:uppercase; letter-spacing:.05em;">— „Jeden z dziesięciu"</span></h2>
+      </div>
+      <p>Panel Admin Graczy: kolejka pojedynczych zawodników, wgrywanie zdjęć, losowanie
+      pytań z 30+ kategorii z bazy 1184 pytań.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="frame">
+        <div class="bar"><span class="rec"></span> PODGLĄD OPERATORA · ADMIN GRACZY</div>
+        <div class="screen">
+          <div class="queue">
+            <div class="queue-row active"><span class="n">01</span><span class="name">Bogi</span></div>
+            <div class="queue-row"><span class="n">02</span><span class="name">Brunon</span></div>
+            <div class="queue-row"><span class="n">03</span><span class="name">Bukus</span></div>
+            <div class="queue-row"><span class="n">04</span><span class="name">Czarek</span></div>
+          </div>
+          <div class="question-card">
+            <div class="kicker">Kategoria — Historia Polski</div>
+            <h3>Co robi Polak, gdy słyszy angielskie słowo, którego nie zna?</h3>
+          </div>
+          <div class="btn-row">
+            <button class="btn mint"><i data-lucide="check"></i>Poprawnie</button>
+            <button class="btn crimson"><i data-lucide="x"></i>Błędnie</button>
+            <button class="btn ghost"><i data-lucide="shuffle"></i>Wylosuj kolejne</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <table class="spec">
+          <tr><th>Element</th><th>Zachowanie</th></tr>
+          <tr><td>Kolejka</td><td>Pionowa lista graczy. Aktywny wiersz zamienia tło z Onyksu na Alabaster — moment przejęcia jest natychmiastowy, bez fade.</td></tr>
+          <tr><td>Karta pytania</td><td>Fraunces italic, wyśrodkowana, gruba 3px ramka Alabaster. Cień offsetowy nadaje ciężar „wielkiej chwili".</td></tr>
+          <tr><td>Ocena</td><td>Poprawnie / Błędnie podświetlają się krótko kolorem funkcyjnym (mięta / karmazyn), po czym wracają do stanu spoczynku — brak trwałego koloru na przycisku.</td></tr>
+          <tr><td>Skala kart</td><td>Suwak globalny zmienia rozmiar wszystkich kart graczy jednocześnie — przydatne przy 12+ zawodnikach na jednym ekranie.</td></tr>
+        </table>
+        <div class="note"><b>Dlaczego to działa:</b> operator patrzy na ekran ułamek sekundy między pytaniami — kontrast Onyks/Alabaster czyta się szybciej niż jakikolwiek kolor pośredni.</div>
+      </div>
+    </div>
+
+    <div class="variant-tag">Wariant nadawczy — pasek zawodników (bug)</div>
+    <div class="frame">
+      <div class="bar"><span class="rec"></span> OVERLAY OBS · PASEK GRACZY</div>
+      <div class="screen">
+        <div class="roster-strip">
+          <div class="roster-item active"><div class="avatar-ring sm active">B</div><div class="tag2">Bogi</div></div>
+          <div class="roster-item"><div class="avatar-ring sm">B</div><div class="tag2">Brunon</div></div>
+          <div class="roster-item"><div class="avatar-ring sm">B</div><div class="tag2">Bukus</div></div>
+          <div class="roster-item"><div class="avatar-ring sm">C</div><div class="tag2">Czarek</div></div>
+          <div class="roster-item"><div class="avatar-ring sm">D</div><div class="tag2">Dzejdzej</div></div>
+          <div class="roster-item"><div class="avatar-ring sm">D</div><div class="tag2">Dzejkub</div></div>
+          <div class="roster-item"><div class="avatar-ring sm">G</div><div class="tag2">Guziec</div></div>
+          <div class="roster-item"><div class="avatar-ring sm">H</div><div class="tag2">Hoffman</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="note">Gracz „w grze" traci szarość i wyciszoną przezroczystość w tym samym momencie, w którym admin przełącza aktywny wiersz w kolejce — jeden stan, dwa miejsca renderowania.</div>
+
+    <div class="variant-tag">Wariant nadawczy — widok pytań (A/B/C/D)</div>
+    <div class="frame">
+      <div class="bar"><span class="rec"></span> OVERLAY OBS · WIDOK PYTAŃ</div>
+      <div class="screen">
+        <div class="quiz-cat">Kategoria — Historia Świata</div>
+        <div class="quiz-q">Pierwszy człowiek, który zdobył Mount Everest (1953). Jak się nazywał?</div>
+        <div class="quiz-grid">
+          <div class="quiz-opt correct"><span class="letter">A</span><span class="txt">Edmund Hillary</span></div>
+          <div class="quiz-opt correct"><span class="letter">B</span><span class="txt">Tenzing Norgay</span></div>
+          <div class="quiz-opt"><span class="letter">C</span><span class="txt">Obaj jednocześnie</span></div>
+          <div class="quiz-opt"><span class="letter">D</span><span class="txt">Reinhold Messner</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="note">Ten sam komponent obsługuje pytania jednokrotnego i wielokrotnego wyboru — poprawne odpowiedzi dostają miętową ramkę i wypełnioną literę dopiero na komendę hosta, nigdy automatycznie.</div>
+  </div>
+</section>
+
+<!-- ============================================================
+     02 — FAMILIADA
+============================================================ -->
+<section class="mod alt" id="familiada">
+  <div class="wrap">
+    <div class="mod-head">
+      <div>
+        <div class="eyebrow" style="color:var(--cobalt-bright);">02 / Moduł</div>
+        <h2>Familiada</h2>
+      </div>
+      <p>Dwie drużyny, tablica sześciu odpowiedzi i błędy liczone w krzyżykach.
+      Odkrycie odpowiedzi to twarde cięcie — 0 ms, bez przenikania.</p>
+    </div>
+
+    <div class="frame">
+      <div class="bar"><span class="rec"></span> OVERLAY OBS · FAMILIADA · RUNDA 5</div>
+      <div class="screen">
+        <div class="duel">
+          <div class="duel-team left">
+            <div class="name">Kroqiet</div>
+            <div class="score">0</div>
+          </div>
+          <div class="duel-pot">
+            <div class="l">Pula punktów</div>
+            <div class="v">100</div>
+          </div>
+          <div class="duel-team right">
+            <div class="name">Ernest</div>
+            <div class="score">0</div>
+          </div>
+        </div>
+
+        <div class="strikes">
+          <div class="strike"><i data-lucide="x" style="width:22px;height:22px;"></i></div>
+          <div class="strike"><i data-lucide="x" style="width:22px;height:22px;"></i></div>
+          <div class="strike"><i data-lucide="x" style="width:22px;height:22px;"></i></div>
+        </div>
+
+        <div class="answer-board">
+          <div class="answer-row revealed"><span class="idx">1</span><span class="txt">Kiwa głową, jakby rozumiał</span><span class="pts">38 pkt</span></div>
+          <div class="answer-row revealed"><span class="idx">2</span><span class="txt">Mówi „tak tak" i zmienia temat</span><span class="pts">26 pkt</span></div>
+          <div class="answer-row hidden"><span class="idx">3</span><span class="txt">▬▬▬▬▬▬▬▬▬▬▬▬▬▬</span><span class="pts">— pkt</span></div>
+          <div class="answer-row hidden"><span class="idx">4</span><span class="txt">▬▬▬▬▬▬▬▬▬▬▬▬▬▬</span><span class="pts">— pkt</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:48px;">
+      <table class="spec">
+        <tr><th>Element</th><th>Zachowanie</th></tr>
+        <tr><td>Awatary drużyn</td><td>Okrągłe ramki poziomo, lewa = akcent kobaltowy, prawa = karmazynowy. Kolor obwódki jest jedynym identyfikatorem drużyny — bez etykiet „A/B".</td></tr>
+        <tr><td>Tablica</td><td>Przed odkryciem: zalany Onyksem prostokąt z wielką szeryfową cyfrą. Po kliknięciu: natychmiastowa zamiana na Alabaster z treścią odpowiedzi.</td></tr>
+        <tr><td>Krzyżyki błędów</td><td>Trzy kwadraty z grubą karmazynową ramką, wypełniają się kolejno. Reset czyści wszystkie naraz.</td></tr>
+        <tr><td>Pula punktów</td><td>Centralny panel z ramką w kolorze mięty — jedyny neutralny (nie‑drużynowy) akcent na ekranie.</td></tr>
+      </table>
+      <div>
+        <div class="checkbox-tag on" style="margin-bottom:10px;">Runda 5 / 7</div>
+        <div class="obs-card">
+          <div class="l">Overlay „Tablica Familiady"<small>/overlay/familiada.html</small></div>
+          <button class="btn ghost" style="padding:8px 14px; font-size:11px;"><i data-lucide="copy"></i>Kopiuj</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     03 — GRID 5x5
+============================================================ -->
+<section class="mod" id="grid">
+  <div class="wrap">
+    <div class="mod-head">
+      <div>
+        <div class="eyebrow" style="color:var(--bone);">03 / Moduł</div>
+        <h2>Grid 5×5</h2>
+      </div>
+      <p>Plansza taktyczna — drużyny przejmują pola, by połączyć przeciwległe krawędzie
+      lub rogi. Kolor pola to jedyny wskaźnik stanu gry.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="frame">
+        <div class="bar"><span class="rec"></span> OVERLAY OBS · GRID · SZMACIANKI VS POTĘŻNE GEJE</div>
+        <div class="screen">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+            <div class="duel-team left" style="padding:10px 22px;"><div class="name" style="margin:0;">Szmacianki</div><div class="score" style="font-size:30px;">235</div></div>
+            <div class="duel-team right" style="padding:10px 22px;"><div class="name" style="margin:0;">Potężne Geje</div><div class="score" style="font-size:30px;">180</div></div>
+          </div>
+          <div class="grid5">
+            <div class="cell">5</div><div class="cell blue">5</div><div class="cell">5</div><div class="cell red">5</div><div class="cell">5</div>
+            <div class="cell dead"></div><div class="cell blue">10</div><div class="cell">10</div><div class="cell red">10</div><div class="cell">10</div>
+            <div class="cell">15</div><div class="cell blue">15</div><div class="cell red">15</div><div class="cell red">15</div><div class="cell">15</div>
+            <div class="cell">25</div><div class="cell">25</div><div class="cell blue">25</div><div class="cell dead"></div><div class="cell">25</div>
+            <div class="cell">40</div><div class="cell red">40</div><div class="cell">40</div><div class="cell blue">40</div><div class="cell">40</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <table class="spec">
+          <tr><th>Stan</th><th>Kolor</th></tr>
+          <tr><td>Nieodkryte</td><td>Alabaster, czarny tekst kategorii/wartości.</td></tr>
+          <tr><td>Drużyna Niebieska</td><td>Twardy Kobalt #1D3557, tekst biały — bez gradientu.</td></tr>
+          <tr><td>Drużyna Czerwona</td><td>Karmazyn #D91A2A, tekst Alabaster.</td></tr>
+          <tr><td>Zablokowane</td><td>Głęboki Onyks z przekreśleniem „X" w kolorze Paper — pole „martwe", nie do zdobycia.</td></tr>
+        </table>
+        <div class="note"><b>Zasada projektowa:</b> żadne dwa stany nie różnią się tylko odcieniem tego samego koloru — z rzędu widowni każdy kolor musi czytać się jako osobna kategoria informacji.</div>
+      </div>
+    </div>
+
+    <div class="variant-tag">Panel admina — losowanie i zarządzanie planszą</div>
+    <div class="frame">
+      <div class="bar"><span class="rec"></span> PANEL ADMINA · GRID</div>
+      <div class="screen">
+        <div class="grid-admin-row">
+          <div class="grid-admin-cell"><div class="lbl">Kolumna 1</div><div class="ddown"><div class="trigger">Losowa pierwsza <i data-lucide="chevron-down"></i></div></div><button class="btn ghost" style="width:100%; justify-content:center; font-size:10.5px; padding:8px;"><i data-lucide="repeat"></i>Zmień kolumnę</button></div>
+          <div class="grid-admin-cell"><div class="lbl">Kolumna 2</div><div class="ddown"><div class="trigger">Losowa druga <i data-lucide="chevron-down"></i></div></div><button class="btn ghost" style="width:100%; justify-content:center; font-size:10.5px; padding:8px;"><i data-lucide="repeat"></i>Zmień kolumnę</button></div>
+          <div class="grid-admin-cell"><div class="lbl">Kolumna 3</div><div class="ddown"><div class="trigger">Losowa trzecia <i data-lucide="chevron-down"></i></div></div><button class="btn ghost" style="width:100%; justify-content:center; font-size:10.5px; padding:8px;"><i data-lucide="repeat"></i>Zmień kolumnę</button></div>
+          <div class="grid-admin-cell"><div class="lbl">Kolumna 4</div><div class="ddown"><div class="trigger">Losowa czwarta <i data-lucide="chevron-down"></i></div></div><button class="btn ghost" style="width:100%; justify-content:center; font-size:10.5px; padding:8px;"><i data-lucide="repeat"></i>Zmień kolumnę</button></div>
+          <div class="grid-admin-cell"><div class="lbl">Kolumna 5</div><div class="ddown"><div class="trigger">Losowa piąta <i data-lucide="chevron-down"></i></div></div><button class="btn ghost" style="width:100%; justify-content:center; font-size:10.5px; padding:8px;"><i data-lucide="repeat"></i>Zmień kolumnę</button></div>
+        </div>
+        <button class="btn amber" style="margin-bottom:26px;"><i data-lucide="sparkles"></i>Generuj nowy grid z kategorii</button>
+
+        <div class="two-col" style="gap:28px;">
+          <div class="team-assign">
+            <div class="field" style="flex:2; min-width:200px;">
+              <label>Dodaj gracza do planszy</label>
+              <div class="ddown"><div class="trigger">— wybierz istniejącego gracza — <i data-lucide="chevron-down"></i></div></div>
+            </div>
+            <button class="btn crimson"><i data-lucide="user-plus"></i>Dołącz do czerwonych</button>
+            <button class="btn cobalt"><i data-lucide="user-plus"></i>Dołącz do niebieskich</button>
+          </div>
+          <div style="display:flex; gap:20px;">
+            <div class="point-box" style="color:var(--crimson);"><div class="v">235</div><div class="ctrl"><button class="btn outline" style="border-color:var(--crimson); color:var(--crimson);">−5</button><button class="btn crimson">+5</button></div></div>
+            <div class="point-box" style="color:var(--cobalt-bright);"><div class="v">180</div><div class="ctrl"><button class="btn outline" style="border-color:var(--cobalt-bright); color:var(--cobalt-bright);">−5</button><button class="btn cobalt">+5</button></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note">Nazwy drużyn („Szmacianki", „Potężne Geje") edytowalne po kliknięciu bezpośrednio na etykietę w kafelku punktowym — bez osobnego pola tekstowego gdzie indziej na stronie.</div>
+  </div>
+</section>
+
+<!-- ============================================================
+     04 — ZGADNIJ CZYJE
+============================================================ -->
+<section class="mod alt" id="zgadnij">
+  <div class="wrap">
+    <div class="mod-head">
+      <div>
+        <div class="eyebrow" style="color:var(--amber);">04 / Moduł</div>
+        <h2>Zgadnij Czyje</h2>
+      </div>
+      <p>Pojedynek 1 na 1 — kto zgadnie, do kogo należy dany wybór. Stół detektywa
+      z nakładającymi się „dokumentami" i zdjęciami polaroid.</p>
+    </div>
+
+    <div class="frame">
+      <div class="bar"><span class="rec"></span> PANEL ADMINA · ZGADNIJ CZYJE — TRZY KOLUMNY</div>
+      <div class="screen">
+        <div class="gc-admin">
+          <div class="gc-admin-col">
+            <h5><i data-lucide="gamepad-2"></i>Kontrola gry</h5>
+            <div class="field" style="margin-bottom:12px;"><label>Kategoria aktywnego zestawu</label><div style="font-family:var(--font-mono); font-size:11px; color:var(--paper);">Żabka · właściciel: Czarek</div></div>
+            <div class="btn-row" style="margin-bottom:10px;">
+              <button class="btn mint" style="flex:1; justify-content:center;"><i data-lucide="monitor-play"></i>Wyślij na OBS</button>
+              <button class="btn cobalt" style="flex:1; justify-content:center;"><i data-lucide="shuffle"></i>Zbiluj</button>
+            </div>
+            <button class="btn ghost" style="width:100%; justify-content:center; margin-bottom:8px;"><i data-lucide="check"></i>Zatwierdź</button>
+            <button class="btn amber" style="width:100%; justify-content:center; margin-bottom:8px;"><i data-lucide="shuffle"></i>Losuj odpowiadającego</button>
+            <button class="btn outline" style="width:100%; justify-content:center;"><i data-lucide="list-checks"></i>Wyświetl wszystkie poprawne</button>
+          </div>
+          <div class="gc-admin-col">
+            <h5><i data-lucide="users"></i>Lista graczy</h5>
+            <div class="gc-player-list">
+              <div class="gc-player-row">Bogi <span class="pts">0 pkt</span> <i data-lucide="pencil"></i></div>
+              <div class="gc-player-row">Brunon <span class="pts">0 pkt</span> <i data-lucide="pencil"></i></div>
+              <div class="gc-player-row">Bukus <span class="pts">0 pkt</span> <i data-lucide="pencil"></i></div>
+              <div class="gc-player-row">Czarek <span class="pts">0 pkt</span> <i data-lucide="pencil"></i></div>
+              <div class="gc-player-row">Hoffman <span class="pts">0 pkt</span> <i data-lucide="pencil"></i></div>
+            </div>
+            <div class="builder-row2">
+              <div class="field"><label>Gracz lewy</label><div class="ddown"><div class="trigger">Bogi <i data-lucide="chevron-down"></i></div></div></div>
+              <div class="field"><label>Gracz prawy</label><div class="ddown"><div class="trigger">Paweł <i data-lucide="chevron-down"></i></div></div></div>
+            </div>
+          </div>
+          <div class="gc-admin-col">
+            <h5><i data-lucide="layout-grid"></i>Zestawy i dodawanie</h5>
+            <div class="gc-set-filter">
+              <div class="cat-tag master" style="font-size:10.5px; padding:5px 10px;"><i data-lucide="layout-grid"></i>Wszystko</div>
+              <div class="cat-tag" style="font-size:10.5px; padding:5px 10px;"><i data-lucide="check"></i>Jedzenie</div>
+              <div class="cat-tag" style="font-size:10.5px; padding:5px 10px;"><i data-lucide="check"></i>Motoryzacja</div>
+            </div>
+            <div class="gc-set-grid">
+              <div class="gc-set-thumb sel"><span class="cap">Żabka</span></div>
+              <div class="gc-set-thumb"><span class="cap">Tank</span></div>
+              <div class="gc-set-thumb"><span class="cap">Pizza</span></div>
+              <div class="gc-set-thumb"><span class="cap">Motoryzacja</span></div>
+              <div class="gc-set-thumb"><span class="cap">Karolina</span></div>
+              <div class="gc-set-thumb"><span class="cap">+ Dodaj</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note">To jest strona źródłowa — trzy kolumny administracyjne z Twojego oryginalnego ekranu. Poniższy „stół detektywa" to alternatywna, bardziej teatralna wizualizacja <b>tego samego</b> stanu danych, do rozważenia jako wariant overlayu, nie jako zamiennik panelu admina.</div>
+
+    <div class="variant-tag">Wariant kreatywny — teatralny „stół detektywa" (overlay)</div>
+    <div class="frame">
+      <div class="bar"><span class="rec"></span> KONTROLA GRY · ZGADNIJ CZYJE</div>
+      <div class="screen">
+        <div style="display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:24px; align-items:start;">
+          <div>
+            <div class="cap" style="font-family:var(--font-mono); font-size:10.5px; color:var(--paper); text-transform:uppercase; letter-spacing:.1em; margin-bottom:10px;">Gracz lewy</div>
+            <div class="slot filled">Bogi</div>
+          </div>
+
+          <div class="desk">
+            <div class="polaroid" style="left:10%; top:6px; transform:rotate(-6deg);">
+              <div class="ph"></div><figcaption>Tank — gry wideo</figcaption>
+            </div>
+            <div class="polaroid" style="left:38%; top:60px; transform:rotate(4deg); z-index:2;">
+              <div class="ph"></div><figcaption>Monster + papierosy</figcaption>
+            </div>
+            <div class="polaroid" style="left:64%; top:20px; transform:rotate(-2deg);">
+              <div class="ph"></div><figcaption>Pizza margherita</figcaption>
+            </div>
+          </div>
+
+          <div>
+            <div class="cap" style="font-family:var(--font-mono); font-size:10.5px; color:var(--paper); text-transform:uppercase; letter-spacing:.1em; margin-bottom:10px;">Gracz prawy</div>
+            <div class="slot">Paweł</div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:28px; justify-content:center;">
+          <button class="btn mint"><i data-lucide="check"></i>Zatwierdź</button>
+          <button class="btn amber"><i data-lucide="shuffle"></i>Losuj odpowiadającego</button>
+          <button class="btn outline"><i data-lucide="list-checks"></i>Wyświetl wszystkie poprawne</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:48px;">
+      <table class="spec">
+        <tr><th>Element</th><th>Zachowanie</th></tr>
+        <tr><td>Zestawy</td><td>Filtrowanie kategorii (Zwierzęta, Jedzenie, Motoryzacja...) lub tryb „Wszystkie". Miniatury w siatce, kliknięcie dodaje na stół.</td></tr>
+        <tr><td>Stół detektywa</td><td>Elementy nakładają się asymetrycznie jak fizyczne dokumenty — losowa rotacja ±2–6°, ostry cień, brak wyrównania do siatki.</td></tr>
+        <tr><td>Sloty graczy</td><td>Przerywana ramka = puste; pełna ramka w kolorze mięty = przypisane.</td></tr>
+      </table>
+      <div class="note"><b>Ryzyko estetyczne:</b> to jedyny moduł, w którym świadomie łamiemy siatkę — „bałagan na biurku" kontrastuje z resztą systemu i sygnalizuje graczom „tryb śledczy". Traktuj to jako opcję do zatwierdzenia, nie domyślny stan.</div>
+    </div>
+
+    <div class="variant-tag">Wariant nadawczy — pełny overlay rundy</div>
+    <div class="frame">
+      <div class="bar"><span class="rec"></span> OVERLAY OBS · ZGADNIJ CZYJE · KATEGORIA: ŻABKA</div>
+      <div class="screen">
+        <div class="gc-title">Żabka</div>
+        <div class="gc-players">
+          <div class="gc-player"><div class="avatar-ring sm active">B</div><div><div class="nm">Bogi</div><div class="pt">??? pkt</div></div></div>
+          <div class="gc-player right"><div class="avatar-ring sm red">P</div><div><div class="nm">Paweł</div><div class="pt">??? pkt</div></div></div>
+        </div>
+        <div class="gc-main">
+          <div class="gc-guess left">Typowanie<br>lewego<br><span style="color:var(--mint); margin-top:8px; display:inline-block;">czekam…</span></div>
+          <div class="gc-set">
+            <div class="media">Zdjęcie zestawu</div>
+            <div class="catbar">Kategoria: Żabka</div>
+          </div>
+          <div class="gc-guess right">Typowanie<br>prawego<br><span style="color:var(--crimson); margin-top:8px; display:inline-block;">czekam…</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="note">Status „czekam…" zmienia się na wpisany typ w momencie odpowiedzi gracza — kolor obwódki paneli zawsze zgadza się z kolorem awatara właściciela, więc widz kojarzy je bez czytania etykiet.</div>
+
+    <div class="variant-tag">Wariant nadawczy / statystyczny — historia rund</div>
+    <div class="frame">
+      <div class="bar"><span class="rec"></span> PANEL ADMINA · ŻABKA — OSTATNIE RUNDY</div>
+      <div class="screen">
+        <table class="spec">
+          <tr><th>#</th><th>Zestaw</th><th>Kategoria</th><th>Typ Bogi</th><th>Typ Paweł</th><th>Poprawna odpowiedź</th></tr>
+          <tr><td>1</td><td><span class="thumb"></span></td><td style="color:var(--paper); text-transform:none;">Żabka</td><td style="color:var(--mint); text-transform:none;">Hoffman</td><td style="color:var(--paper); text-transform:none;">Dzejkub</td><td style="color:var(--paper); text-transform:none;">???</td></tr>
+          <tr><td>2</td><td><span class="thumb"></span></td><td style="color:var(--paper); text-transform:none;">Testowa</td><td style="color:var(--mint); text-transform:none;">Hoffman</td><td style="color:var(--paper); text-transform:none;">Kroqiet</td><td style="color:var(--paper); text-transform:none;">???</td></tr>
+          <tr><td>3</td><td><span class="thumb"></span></td><td style="color:var(--paper); text-transform:none;">Gra dzieciństwa</td><td style="color:var(--paper); text-transform:none;">Paweł</td><td style="color:var(--paper); text-transform:none;">Guziec</td><td style="color:var(--paper); text-transform:none;">???</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="note">Ta sama tabela renderuje się pusta jako „Brak rozegranych rund." — komunikat stanu pustego mówi wprost, czego brakuje, żadnej ikony-maskotki.</div>
+  </div>
+</section>
+
+<!-- ============================================================
+     05 — GORĄCE KRZESŁA
+============================================================ -->
+<section class="mod" id="krzesla">
+  <div class="wrap">
+    <div class="mod-head">
+      <div>
+        <div class="eyebrow" style="color:var(--crimson);">05 / Moduł</div>
+        <h2>Gorące Krzesła <span style="color:var(--paper); font-size:.5em; font-family:var(--font-label); text-transform:uppercase; letter-spacing:.05em;">— Pass the Bomb</span></h2>
+      </div>
+      <p>Najwyższe tempo systemu. Timer w Monospace, przekazywanie tury klawiaturą,
+      obrazy wchodzące ostrym cięciem, bez zanikania.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="frame">
+        <div class="bar"><span class="rec"></span> OVERLAY OBS · GORĄCE KRZESŁA · TURA: LESZY</div>
+        <div class="screen" style="text-align:center;">
+          <div class="bomb-frame danger">
+            <div class="timer">00:03</div>
+            <div class="timer-label">Kategorie: Żabka · Właściciel: Czarek</div>
+          </div>
+          <div class="btn-row" style="justify-content:center; margin-top:24px;">
+            <button class="btn crimson"><i data-lucide="flame"></i>Zbiluj</button>
+            <button class="btn mint"><i data-lucide="check"></i>Zatwierdź</button>
+            <button class="btn amber"><i data-lucide="shuffle"></i>Losuj odpowiadającego</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <table class="spec">
+          <tr><th>Element</th><th>Zachowanie</th></tr>
+          <tr><td>Zegar</td><td>Wielki, centralny, JetBrains Mono. Nasłuch klawiatury (spacja / strzałki) przerzuca turę bez opóźnienia klatki.</td></tr>
+          <tr><td>Zagrożenie</td><td>W ostatnich sekundach ramka ekranu gęstnieje i zmienia kolor z Onyksu na Karmazyn, z pulsem co 1s — bez dźwiękowych metafor „bomby", tylko światło.</td></tr>
+          <tr><td>Obraz</td><td>Nowe zdjęcie zastępuje poprzednie natychmiastowym cięciem — żadnego fade, żeby wzmocnić poczucie presji.</td></tr>
+          <tr><td>Scoreboard hosta</td><td>Panel „Gracz Lewy / Gracz Prawy" z licznikiem poprawnych odpowiedzi w czasie rzeczywistym, widoczny tylko operatorowi.</td></tr>
+        </table>
+        <div class="note"><b>Uwaga:</b> to jedyny moduł z animacją (puls obwódki) w całym systemie — reszta interfejsu celowo pozostaje statyczna, żeby ten jeden sygnał alarmowy nie ginął w szumie.</div>
+      </div>
+    </div>
+
+    <div class="variant-tag">Wariant nadawczy — pełnoekranowy overlay z paskiem hasła</div>
+    <div class="frame">
+      <div class="bar"><span class="rec"></span> OVERLAY OBS · GORĄCE KRZESŁA · PEŁNY EKRAN</div>
+      <div class="screen">
+        <div class="hs-overlay">
+          <div class="hs-top">
+            <div class="hs-brand">Enter Talk Play · Gorące Krzesła</div>
+            <div class="hs-cat">Kategoria: Popkultura i Film</div>
+          </div>
+          <div class="hs-progress"><i></i></div>
+          <div class="hs-pass"><small>Hasło do odgadnięcia</small><b>Czerwony Kapturek</b></div>
+          <div class="hs-corners">
+            <div class="hs-mini active"><div class="badge">Odpowiada</div><div class="avatar-ring sm active">B</div><div class="nm">Bogi</div><div class="tm">00:27</div></div>
+            <div class="hs-mini"><div class="avatar-ring sm">D</div><div class="nm">Dzejdzej</div><div class="tm" style="color:var(--paper);">00:30</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note">Ramka bursztynowa oznacza „wydarzenie specjalne w toku" na poziomie całego ekranu; pasek postępu mięta→bursztyn czyta się jak dosłowny fityl — rośnie napięcie, nie licznik.</div>
+
+    <div class="variant-tag">Komponent — karta gracza z żywotami</div>
+    <div class="kit-grid">
+      <div class="kit-cell">
+        <div class="cap">Żywoty jako serca, nie liczba</div>
+        <div class="life-card">
+          <div class="nm">Wika</div>
+          <div class="hearts"><span class="full">♥</span><span class="full">♥</span><span class="full">♥</span></div>
+          <div class="pts-box">0</div>
+        </div>
+      </div>
+      <div class="kit-cell">
+        <div class="cap">Po utracie jednego żywota</div>
+        <div class="life-card" style="border-color:var(--crimson);">
+          <div class="nm">Wika</div>
+          <div class="hearts"><span class="full">♥</span><span class="full">♥</span><span class="empty">♡</span></div>
+          <div class="pts-box" style="border-color:var(--crimson); color:var(--crimson);">40</div>
+        </div>
+      </div>
+    </div>
+    <div class="note">Serca zastępują pasek błędów tam, gdzie mechanika gry jest bardziej osobista niż drużynowa — ten sam wzór krzyżyków z Familiady, przełożony na inny rodzaj rozgrywki.</div>
+  </div>
+</section>
+
+<!-- ============================================================
+     06 — OBS / INTEGRACJA
+============================================================ -->
+<section class="mod alt" id="obs">
+  <div class="wrap">
+    <div class="mod-head">
+      <div>
+        <div class="eyebrow" style="color:var(--paper);">06 / System</div>
+        <h2>Integracja OBS</h2>
+      </div>
+      <p>Każdy panel administracyjny kończy się identyczną, wydzieloną sekcją linków
+      do Browser Source — operator nie szuka jej dwa razy tym samym miejscu.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:2px; border:2px solid var(--onyx-line);">
+      <div class="obs-card" style="border:none; border-right:2px solid var(--onyx-line); border-bottom:2px solid var(--onyx-line);"><div class="l">Karta gracza (całość)<small>/overlay.html?player=ID&bg=on</small></div><button class="btn ghost" style="padding:8px 14px; font-size:11px;"><i data-lucide="copy"></i>Kopiuj</button></div>
+      <div class="obs-card" style="border:none; border-right:2px solid var(--onyx-line); border-bottom:2px solid var(--onyx-line);"><div class="l">Dźwięki globalne<small>/audio.html — dodaj raz</small></div><button class="btn ghost" style="padding:8px 14px; font-size:11px;"><i data-lucide="copy"></i>Kopiuj</button></div>
+      <div class="obs-card" style="border:none; border-bottom:2px solid var(--onyx-line);"><div class="l">Widok pytań<small>/question.html — skalowalny</small></div><button class="btn ghost" style="padding:8px 14px; font-size:11px;"><i data-lucide="copy"></i>Kopiuj</button></div>
+      <div class="obs-card" style="border:none; border-right:2px solid var(--onyx-line);"><div class="l">Tytuł ETP Games<small>/title-overlay.html</small></div><button class="btn ghost" style="padding:8px 14px; font-size:11px;"><i data-lucide="copy"></i>Kopiuj</button></div>
+      <div class="obs-card" style="border:none;"><div class="l">Animacja „Powered by ETP"<small>/powered-overlay.html</small></div><button class="btn ghost" style="padding:8px 14px; font-size:11px;"><i data-lucide="copy"></i>Kopiuj</button></div>
+    </div>
+
+    <div class="note" style="margin-top:24px;"><b>Zasada:</b> tło każdego overlayu musi być przezroczyste w OBS — sekcja instrukcji zawsze przypomina o tym operatorowi wprost, jednym zdaniem, zamiast zakładać, że pamięta.</div>
+
+    <div class="variant-tag">Overlay — Tytuł Streamu</div>
+    <div class="frame">
+      <div class="bar"><span class="rec"></span> OVERLAY OBS · TITLE-OVERLAY.HTML</div>
+      <div class="screen">
+        <div class="title-ov">
+          <div class="kick">Enter Talk Play przedstawia</div>
+          <h2>ETP Games</h2>
+          <div class="rule"></div>
+          <div class="sub">Sezon 4 · Odcinek 12</div>
+          <span class="tag amber">Moduł: Familiada</span>
+        </div>
+      </div>
+    </div>
+    <div class="note">Jedyna dozwolona animacja przy wjeździe: przesunięcie 30px w górę + zanik 220ms, wyzwalane raz na sesję (start streamu / zmiana modułu) — nigdy w rytmie samej gry, żeby nie konkurować z twardymi cięciami reszty systemu. Podtytuł zamienia się na tag aktywnego modułu automatycznie.</div>
+
+    <div class="variant-tag">Overlay — Powered by Enter Talk Play</div>
+    <div class="frame">
+      <div class="bar"><span class="rec"></span> OVERLAY OBS · POWERED-OVERLAY.HTML</div>
+      <div class="screen" style="display:flex; justify-content:flex-end;">
+        <div class="powered-ov">
+          <div class="mark">E</div>
+          <div class="txt">Powered by<b>Enter Talk Play</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="note">Statyczny znaczek narożnikowy — bez pulsowania i bez ruchu, żeby nie odciągał uwagi od gry. Jedyny „żywy" element to opcjonalny bardzo wolny (8s) oddech obwódki o ±4% skali, ledwo zauważalny na żywym obrazie.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="mark">ETP Games</div>
+  <div class="fine">Hard‑Edge Noir · System Designu v2.0 · Enter Talk Play</div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script>
+  lucide.createIcons({ attrs: { 'stroke-width': 2, width: 18, height: 18 } });
+</script>
+</body>
+</html>
