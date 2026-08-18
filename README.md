@@ -1,79 +1,130 @@
-# 🎮 ETP GAMES (Teleturniej Overlay & Admin System)
+# 🎮 ETP GAMES v2.0 — Interaktywny System Teleturniejowy & OBS Overlays
 
-Kompletny potężny ekosystem do profesjonalnej obsługi interaktywnych teleturniejów na żywo. Aplikacja udostępnia prowadzącemu wielofunkcyjne kontrolery przeglądarkowe (zarządzane przez technologię Socket.IO i silnik Node.js), wyprowadzając jednocześnie zsynchronizowane, płynne plansze overlay dla **OBS Studio**. System został zaprojektowany w stylu ETP Brutalist (surowy, neonowy akcent `#00ffcc`).
+Kompletny, zaawansowany ekosystem do prowadzenia interaktywnych teleturniejów i streamów na żywo. Aplikacja oparta na **Node.js, Express i Socket.IO** oferuje prowadzącemu dedykowane panele sterowania w czasie rzeczywistym oraz zsynchronizowane, estetyczne nakładki wizualne (Overlays) do **OBS Studio**.
+
+Całość została zaprojektowana w nowoczesnym stylu **ETP Design System v4** (ciemny motyw Onyx, wyraziste akcenty Mint `#17D9A0`, Amber `#FFB300`, Crimson `#D91A2A` oraz ikony Lucide).
 
 ---
 
-## 🛠 Instalacja i Uruchomieni
+## 🚀 Szybki Start
 
-1. **Wymagania:** Upewnij się, że posiadasz zainstalowane środowisko `Node.js`.
-2. Otwórz terminal w katalogu głównym projektu.
-3. Przed pierwszym uruchomieniem wpisz:
+### Wymagania
+* [Node.js](https://nodejs.org/) (wersja 18+ lub nowsza)
+* OBS Studio / Streamlabs OBS
+
+### Instalacja i uruchomienie
+1. Sklonuj repozytorium lub pobierz pliki.
+2. Zainstaluj zależności:
    ```bash
    npm install
    ```
-4. **Odpalenie Systemu:**
+3. Uruchom serwer:
    ```bash
+   npm start
+   # lub
    node server.js
    ```
-   Możesz również po prostu uruchomić dwuklikiem plik `start.bat`.
-
-Serwer uaktywni się na lokalnym porcie **3000**. Nie musisz zajmować się żadnymi portami sieciowymi u routera, wszystko hula po wirtualnych socketach lokalnie!
-
----
-
-## 🎲 3 Główne Tryby Rozgrywki
-
-Aplikacja rozkłada się na 3 kluczowe panele zarządzania dostępne z poziomu nawigacji u góry. Do każdego panelu przypisana jest odpowiednia warstwa graficzna (Overlay) w przeglądarce OBS.
-
-### 1. Panel Głównego Hosta (Standard Quiz)
-Wchodzisz przez: `http://localhost:3000/admin.html`
-- Dodawanie i zarządzenie listą Graczy.
-- Przyznawanie "Żyć" i zdobytych Punktów (obsługa ułamków dziesiątnych w locie).
-- Czytanie pytań, uruchamianie Ruletki (Przycisk "Wylosuj Osobę") i puszczanie muzyki (Przycisk "Fanfary").
-- Skalowanie widoku list.
-
-### 2. Panel GRID (Zasady Jeopardy)
-Wchodzisz przez: `http://localhost:3000/grid-admin.html`
-- Bitwa dwóch drużyn Czerwona vs Niebieska na Siatce wyboru Kategorii z kafelkami.
-- Sterowanie nagłówkami, odkrywanie Odpowiedzi pod wybranym boxem na tablicy i rozliczanie nagród (Przydziel Punkty Drużynie X).
-- Dynamicznie generowana tabela ze wpiętymi odpowiedziami.
-
-### 3. Panel FAMILIADY
-Wchodzisz przez: `http://localhost:3000/familiada-admin.html`
-- Legendarna gra polegająca na zgadywaniu listy ukrytych wariantów pod jedno hasło!
-- Skrzynka Hosta pozwala w locie przyznawać "❌ BŁĘDY", pompować Pulę Punktów z mniejszych odpowiedz oraz przelewać całkowity zysk do salda Lewej albo Prawej dryżyny uderzeniem jednego przycisku!
+   *Wskazówka: W systemie Windows możesz po prostu dwukrotnie kliknąć plik `start.bat`.*
+4. Serwer wystartuje pod adresem: **`http://localhost:3000`**
 
 ---
 
-## 📺 Integracja z Obs Studio (Overlays)
+## 🕹️ Moduły i Tryby Rozgrywki
 
-Aby wyprowadzić obraz z serwera bezpośrednio dla widza, w swoim programie strimerskim (np. OBS Studio), utwórz wybrane ujęcie i dodaj nowe źródło typu **"Źródło Przeglądarki" (Browser Source)**:
+### 1. 🏆 1 z 10 / Teleturniej Klasyczny (`/admin.html`)
+* **Baza Pytań**: Rekurencyjne ładowanie tysięcy pytań z folderu `Pytania/`, filtrowanie po kategoriach i trudności.
+* **Sterowanie Odpowiedziami**: Podświetlanie prawidłowej opcji (`A/B/C/D`) w kolorze miętowym na nakładce OBS.
+* **Zarządzanie Graczami**: Dodawanie zawodników, naliczanie punktów, odejmowanie żyć z automatycznymi dźwiękami.
+* **Ukrywanie Graczy**: Nieaktywni/odpadający gracze są przenoszeni na koniec listy w formie kompaktowych kafelków z ikonami Lucide.
+* **Ruletka i Efekty**: Losowanie aktywnego gracza, wyzwalanie fanfar i dźwięków turniejowych.
 
-### Nakładki Właściwe Do Trybów
-*Pamiętaj o włączeniu opcji "Czyste tło / Clear Background"!*
-* `http://localhost:3000/overlay.html?player=ID` – Skrypt nakładki pojedynczego gracza nad kamerkę, uwzględniająca życia, nick, team i logikę bloku! Pamiętaj podmienić ID na ten obecny w Panelu z wygenerowanego konta zawodnika. Parametr `&bg=off` w adresie URL wyłącza szare tło.
-* `http://localhost:3000/grid-overlay.html` oraz `grid-overlay-right.html` – Puszczenie Siatki Jeopardy na ekran główny.
-* `http://localhost:3000/familiada-overlay.html` – Wywołana tablica zasłoniętych list dla hitowej potyczki i wyświetlania 3 Krzyżyków po kiksach.
-* `http://localhost:3000/question.html` – Dynamiczne wyrzucanie czytanego przez Hosta pytania testowego ABCD na ułamek kranu podczas trwania debaty graczy.
+### 2. 🔲 Siatka 5x5 / Grid Jeopardy (`/grid-admin.html`)
+* **Dynamiczna Siatka**: 5 kategorii x 5 pytań o wartościach punktowych `5, 10, 15, 25, 40`.
+* **Przełączanie Drużyn**: Przypisywanie kafelków do Drużyny 1 (Czerwona) lub Drużyny 2 (Niebieska) z aktualizacją wyników.
+* **Podgląd i OBS**: Wyświetlanie pytań i odkrywanie poprawnych odpowiedzi w nakładce środkowej (`/grid-overlay.html`) lub bocznej (`/grid-overlay-right.html`).
+* **Historia i Cofanie**: Możliwość cofania ostatnio podjętych akcji na siatce jednym kliknięciem.
 
-### Nakładki Pasyswne (Audio / Animacje)
-* `http://localhost:3000/audio.html` – **ZABEZPIECZ BEZPIECZNE AUDIO**: Dodaj tylko RAZ. Ukryj obraz tego źródła (oczko) lecz zaznacz "Steruj dźwiękiem przez OBS", dzięki czemu twoje kliknięcia w puszczanie muzyczek typu Win.mp3 czy Death wypuścisz na live płynnie, oddzielnie ściszając je i bez echa na desktopie!!
-* `http://localhost:3000/title-overlay.html` – Przezroczysty zintegrowany napis teleturnieju.
+### 3. 👨‍👩‍👧‍👦 Familiada (`/familiada-admin.html`)
+* **Tablica Haseł**: Wczytywanie pytań z listy z ukrytymi odpowiedziami i przypisaną punktacją.
+* **Pula Punktów & Przekazywanie**: Odkrywanie haseł dodaje punkty do puli, którą host jednym kliknięciem przelewa wybranej drużynie.
+* **System ❌ Błędów**: Trzystopniowe błędy z dźwiękiem i animacją krzyżyków na OBS (`/familiada-overlay.html`).
+* **Zarządzanie Składami**: Przypisywanie zawodników do lewej i prawej drużyny.
+
+### 4. 🕵️ Zgadnij Czyje (`/zgadnij-admin.html`)
+* **Zestawy Graczy**: Wczytywanie zestawów tematycznych ze zdjęciami z folderu `public/sets/`.
+* **Typowanie w Czasie Rzeczywistym**: Wybór zawodników i ich typów bez możliwości wybrania samego siebie.
+* **Bezpieczna Historia OBS**: 
+  - W trakcie gry nakładka historii pokazuje rundy i typy z ukrytym właścicielem (`Właściciel: Ukryte`).
+  - Po kliknięciu *"Wyświetl wszystkie poprawne odpowiedzi"* nakładka ujawnia właścicieli w kolorze złotym oraz podświetla trafienia (`✓ Dobrze`) i pomyłki (`✗ Źle`).
+* **Paginacja & Auto-Rotacja**: Obsługa stron historii (po 5 czytelnych kart na stronę) z możliwością włączenia automatycznej rotacji co 5 sekund na OBS.
+* **Nakładka Graczy**: Wyróżnienie aktywnych graczy i ich aktualnych typów z wyrazistymi obramowaniami (`/zgadnij-players-overlay.html`).
+
+### 5. 🔥 Gorące Krzesło (`/gorace-krzeslo-admin.html`)
+* **Pojedynki 1v1**: Wybór Gracza A i Gracza B, ustawianie limitu czasu tury.
+* **Zsynchronizowany Timer**: Licznik czasu z płynną zmianą aktywnej tury (`/gorace-krzeslo-overlay.html`).
+* **Baza Haseł**: Losowanie kolejnych haseł z wybranej kategorii, pomijanie i reset.
+
+### 6. ✏️ Kreator Pytań / Edytor (`/editor.html`)
+* Narzędzie do szybkiego tworzenia, edycji i testowania własnych zestawów pytań z podglądem na żywo.
 
 ---
 
-## 📁 Wzorce Pytań – Jak zbudować własną bazę?
+## 📺 Przewodnik po Nakładkach OBS Studio
 
-Dla bezpieczeństwa, domyślna pula dodanych wpisów nie jest przesyłana na to repozytorium GitHub i jest izolowana lokalnie w twoich zrzutach. Masz za to swobodny wgląd w matryce do układania struktury `.json`. 
-Twórz własne kolekcje naśladując plik: `WZOR_PYTAN_...json` z odpowiednich podzespołów.
+W OBS Studio dodaj źródło **Browser Source (Źródło Przeglądarki)** i ustaw rozdzielczość **1920x1080**:
 
-1. **Standardowe (Karty ABCD)**: Ładuj pliki json ze standardowego szablonu do folderu `/Pytania`
-2. **Tablica Kafli (Jeopardy)**: Ładuj jsony do katalogu `/Pytania_Grid`
-3. **Pule Pytań Ukrytych**: Zapełniaj strefę w katalogu `/Pytania_Familiada`
+| Nakładka | Adres URL | Zastosowanie |
+| :--- | :--- | :--- |
+| **Karty Gracza** | `http://localhost:3000/overlay.html?player=ID` | Licznik punktów, życia i nick nad kamerkę gracza |
+| **Pytanie 1 z 10** | `http://localhost:3000/question.html` | Wyświetlanie aktualnego pytania testowego z opcjami ABCD |
+| **Grid Środek** | `http://localhost:3000/grid-overlay.html` | Główna tablica 5x5 siatki pytań na środku ekranu |
+| **Grid Prawa Strona**| `http://localhost:3000/grid-overlay-right.html` | Boczna tablica siatki pytań |
+| **Familiada Tablica**| `http://localhost:3000/familiada-overlay.html` | Tablica familiady z odpowiedziami i krzyżykami błędów |
+| **Zgadnij Zestaw** | `http://localhost:3000/zgadnij-overlay.html` | Główny kadr z prezentacją zestawu zdjęć |
+| **Zgadnij Historia** | `http://localhost:3000/zgadnij-history-overlay.html`| Panel historii rund ze stronicowaniem i rotacją |
+| **Zgadnij Gracze** | `http://localhost:3000/zgadnij-players-overlay.html`| Lista graczy ze statusem typowania w rundzie |
+| **Gorące Krzesło** | `http://localhost:3000/gorace-krzeslo-overlay.html`| Pasek pojedynku 1v1 z timerem i aktualnym hasłem |
+| **Dźwięki (Audio)** | `http://localhost:3000/audio.html` | Niewidoczne źródło do odtwarzania efektów SFX |
+| **Logo / Branding** | `http://localhost:3000/title-overlay.html` | Przezroczysty pasek tytułowy ETP Games |
 
-Wrzucaj pliki wizualne (Jeżeli jakieś pytania ich wymagają od prefixa "img:") w gniazdo `/public/img_cache/`. Jeśli Twoja baza zawiedzie z odnalezieniem zdjęcia z json, algorytm zapamięta je wyrzucając brak do logów `missing_images.txt` w głównym folderze!
+*Wskazówka: Na dole każdego panelu administracyjnego znajduje się sekcja **Integracja OBS** z gotowymi przyciskami do kopiowania linków i otwierania podglądu jednym kliknięciem.*
 
 ---
 
-*(System jest w pełni przygotowany do hostowania turniejów i zaimplementował wszelkie wymagane techniki ochrony danych na dyskach twardych "wspomaganych" w chmurach w razie awarii serwera lokalnego).* 🚀
+## 📁 Struktura Folderów i Baz Danych
+
+```
+TELETURNIEJ OVERLAY/
+├── server.js                     # Główny serwer Express + Socket.IO
+├── start.bat                     # Skrypt szybkiego uruchomienia
+├── public/                       # Panele administracyjne, nakładki i style
+│   ├── global.css                # Design System ETP v4 (zmienne, tokeny, reset)
+│   ├── admin.html / admin.js     # Panel 1 z 10
+│   ├── familiada-*.html / *.js   # Panel i nakładka Familiady
+│   ├── grid-*.html / *.js        # Panel i nakładki Siatki 5x5
+│   ├── zgadnij-*.html / *.js     # Panel i nakładki Zgadnij Czyje
+│   ├── gorace-krzeslo-*.html     # Panel i nakładka Gorącego Krzesła
+│   ├── editor.html / editor.js   # Edytor pytań
+│   ├── players/                  # Awatary zawodników
+│   └── sets/                     # Zdjęcia zestawów do Zgadnij Czyje
+├── data/                         # Pliki stanu sesji gry (JSON)
+├── Pytania/                      # Bazy pytań 1 z 10 (JSON)
+├── Pytania_Familiada/            # Bazy pytań Familiady (JSON)
+├── Pytania_Grid/                 # Bazy pytań do Gridu (JSON)
+├── Pytania_Gorace_Krzesla/       # Hasła do Gorącego Krzesła (JSON)
+└── Sound/                        # Efekty dźwiękowe (good, wrong, win, death, roll)
+```
+
+---
+
+## 🛡️ Bezpieczeństwo i Prywatność Danych (.gitignore)
+Plik `.gitignore` został skonfigurowany w taki sposób, aby wrażliwe i produkcyjne dane nie trafiały do repozytorium:
+* Zdjęcia i awatary graczy są ignorowane (zachowany jest wzorzec testowy).
+* Zestawy zdjęć są ignorowane (z wyjątkiem folderu `Testowa/`).
+* Duże archiwa i bazy pytań są ignorowane (szablony `WZOR_*.json` są zachowane).
+* Pliki stanu gry w folderze `data/` są ignorowane, zapobiegając nadpisywaniu stanu sesji.
+
+---
+
+## 📜 Licencja
+Projekt stworzony dla ekosystemu **ETP Games**. Wszelkie prawa zastrzeżone.
