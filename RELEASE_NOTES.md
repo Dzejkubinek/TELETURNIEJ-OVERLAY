@@ -1,73 +1,88 @@
-# 🚀 Wersja 2.0.0 — ETP Games (Wydanie Główne)
+# Release Notes — ETP Games v2.0.0
 
-Data wydania: **18 sierpnia 2026**
-
-Wydanie **v2.0.0** to kompleksowy redesign i rozbudowa całego ekosystemu teleturniejowego ETP Games. Wprowadzono ujednolicony design system, dwa zupełnie nowe moduły gier, pełną integrację OBS, zaawansowane mechanizmy paginacji oraz gruntowny audyt stabilności.
+Wydanie 2.0.0 stanowi gruntowną modernizację architektury systemu teleturniejowego ETP Games. Wprowadzono nowy standard wizualny ETP Design System, zaimplementowano dwa nowe moduły rozgrywki, zoptymalizowano warstwę komunikacji WebSocket oraz wdrożono zaawansowane mechanizmy sterowania nakładkami transmisyjnymi w OBS Studio.
 
 ---
 
-## 🌟 Najważniejsze Nowości i Zmiany
+## 1. System Wizualny i Interfejs (ETP Design System)
 
-### 🎨 1. Ujednolicony Design System ETP v4
-* Nowoczesny, ciemny motyw oparty na barwach Onyx (`#161A23`, `#1F2430`, `#2A303F`) z neonowymi akcentami Mint (`#17D9A0`), Amber Gold (`#FFB300`) oraz Crimson (`#D91A2A`).
-* Globalna typografia oparta na nowoczesnych krojach (`Inter`, `Syne`, `Space Grotesk`, `JetBrains Mono`).
-* Wprowadzenie ikon SVG z biblioteki **Lucide Icons** we wszystkich panelach i kartach graczy.
-* Spójna stopka we wszystkich panelach z gotowymi linkami i funkcją kopiowania adresów do OBS Browser Source.
-
-### 🕵️ 2. Nowy Moduł: Zgadnij Czyje (`zgadnij-admin.html`)
-* Sterowanie zestawami zdjęć z folderu `public/sets/`.
-* Blokada uniemożliwiająca aktywnym graczom typowanie samych siebie.
-* Wyróżnienie aktywnych graczy i ich wyborów z wyrazistymi ramkami (`zgadnij-players-overlay.html`).
-* **Nakładka Historii Rund (`zgadnij-history-overlay.html`)**:
-  - Domyślnie w trakcie gry nazwy właścicieli są ukryte (`Właściciel: Ukryte`), a ramki typowań zachowują neutralny wygląd.
-  - Dopiero po kliknięciu przycisku ujawnienia odpowiedzi, nakładka odkrywa prawdziwych autorów i oznacza trafienia (`✓`) lub błędy (`✗`).
-  - **Paginacja i Auto-Rotacja**: Możliwość ręcznego przełączania stron z panelu oraz automatyczna rotacja widoku na OBS co 5 sekund (po 5 pełnowymiarowych kart na stronę bez konieczności używania scrollbara).
-
-### 🔥 3. Nowy Moduł: Gorące Krzesło (`gorace-krzeslo-admin.html`)
-* Tryb pojedynków 1 na 1 z wyborem zawodników.
-* Zsynchronizowane timery i automatyczne przekazywanie tury po kliknięciu.
-* Baza haseł z możliwością pomijania, losowania i resetu.
-* Dynamiczna nakładka pojedynku z paskiem czasu (`gorace-krzeslo-overlay.html`).
-
-### 🔲 4. Poprawki w Module Siatki 5x5 (Grid Jeopardy)
-* Poprawny odczyt i renderowanie wartości punktowych (`5, 10, 15, 25, 40`) na nakładkach OBS (środkowa i boczna).
-* Nowy mechanizm odkrywania poprawnej odpowiedzi z poziomu panelu z natychmiastowym wyświetleniem na strumieniu OBS (`showGridCorrectAnswer`).
-* Panel podglądu graczy w drużynach oraz funkcja cofania ostatniej akcji.
-
-### 👨‍👩‍👧‍👦 5. Poprawki w Familiadzie
-* Nowy, stabilny kontroler WebSocket eliminujący błędy synchronizacji stanu.
-* Poprawne naliczanie i przelewanie puli punktów do salda drużyny.
-* Pełna synchronizacja 3 krzyżyków błędów z animacjami i dźwiękami na OBS.
-
-### 🏆 6. Poprawki w 1 z 10 (Teleturniej Klasyczny)
-* Bezpośrednie podświetlanie poprawnej odpowiedzi ABCD na nakładce OBS (`question.html`) w kolorze miętowym (`#17D9A0`).
-* Nowy sposób wyświetlania nieaktywnych graczy (przenoszenie na koniec listy w formie minimalistycznych kart ze statusem).
-* Bezpieczne usuwanie zbędnych akcji z kafelków graczy.
-
-### 🛡️ 7. Git & Bezpieczeństwo Danych
-* Rozbudowane reguły `.gitignore` chroniące prywatne awatary graczy, bazy pytań i zrzuty danych sesji przy zachowaniu zestawów testowych.
-* Usunięcie zbędnych makiet i plików roboczych z repozytorium.
-* Przeprowadzony pełny audyt składni JS (`node --check`) oraz dostępności wszystkich endpointów (100% testów zdanych).
+* **Jednolita paleta kolorystyczna:** Wdrożono spójny motyw ciemny oparty na barwach Onyx (`#161A23`, `#1F2430`, `#2A303F`) z akcentami funkcjonalnymi Mint (`#17D9A0`), Amber Gold (`#FFB300`) oraz Crimson (`#D91A2A`).
+* **Nowoczesna typografia:** Standaryzacja krojów pisma (Inter, Syne, Space Grotesk, JetBrains Mono) zapewniająca wysoką czytelność na ekranach podglądu i w transmisji wideo.
+* **Integracja biblioteki Lucide Icons:** Zastąpienie dotychczasowych symboli systemowych wektorowymi ikonami SVG.
+* **Stopka integracyjna OBS:** Każdy panel administracyjny został wyposażony w dedykowany moduł szybkiego kopiowania adresów URL i bezpośredniego podglądu nakładek transmisyjnych.
 
 ---
 
-## 📦 Skrót Endpointów i Stron v2.0
-* **Panele Sterowania**:
-  - `http://localhost:3000/admin.html`
-  - `http://localhost:3000/grid-admin.html`
-  - `http://localhost:3000/familiada-admin.html`
-  - `http://localhost:3000/zgadnij-admin.html`
-  - `http://localhost:3000/gorace-krzeslo-admin.html`
-  - `http://localhost:3000/editor.html`
-* **Nakładki OBS Studio**:
-  - `http://localhost:3000/overlay.html`
-  - `http://localhost:3000/question.html`
-  - `http://localhost:3000/grid-overlay.html`
-  - `http://localhost:3000/grid-overlay-right.html`
-  - `http://localhost:3000/familiada-overlay.html`
-  - `http://localhost:3000/zgadnij-overlay.html`
-  - `http://localhost:3000/zgadnij-history-overlay.html`
-  - `http://localhost:3000/zgadnij-players-overlay.html`
-  - `http://localhost:3000/gorace-krzeslo-overlay.html`
-  - `http://localhost:3000/audio.html`
-  - `http://localhost:3000/title-overlay.html`
+## 2. Moduł: Zgadnij Czyje
+
+* **Zarządzanie zestawami multimedialnymi:** Obsługa dynamicznego skanowania i wczytywania zestawów graficznych z dysku.
+* **Mechanizm typowania na żywo:** Interaktywne formularze wyboru typów dla zawodników z blokadą uniemożliwiającą wytypowanie samego siebie.
+* **Dwuetapowa ochrona danych na transmisji:**
+  * W trakcie trwania rundy nakładka historii prezentuje wyłącznie rozegrane pozycje z ukrytą tożsamością właściciela (`Właściciel: Ukryte`) oraz neutralnym statusem typowań, eliminując ryzyko ujawnienia podpowiedzi uczestnikom.
+  * Po wywołaniu akcji ujawnienia odpowiedzi, nakładka płynnie odkrywa autorów zestawów oraz oznacza trafienia i pomyłki odpowiednimi znacznikami weryfikacyjnymi.
+* **Paginacja i automatyczna rotacja:**
+  * Podział historii na zoptymalizowane strony po 5 pełnowymiarowych kart, co eliminuje konieczność przewijania (scrollowania) w źródłach przeglądarkowych OBS.
+  * Opcjonalny tryb automatycznej rotacji stron co 5 sekund, synchronizowany po stronie serwera.
+* **Nakładka stanu graczy (`zgadnij-players-overlay.html`):** Wizualne wyróżnienie aktywnych graczy i ich bieżących wyborów na dynamicznej liście.
+
+---
+
+## 3. Moduł: Gorące Krzesło
+
+* **Format pojedynków 1v1:** Konfiguracja starć bezpośrednich z wyborem zawodników i precyzyjnym limitem czasowym tury.
+* **Zsynchronizowany zegar turniejowy:** Centralnie kontrolowany licznik czasu z płynną zmianą aktywnej tury i obsługą stanów pauzy/resetu.
+* **Katalog haseł tematycznych:** Losowanie, pomijanie i zarządzanie pulą haseł z podziałem na kategorie.
+* **Dedykowana nakładka transmisyjna (`gorace-krzeslo-overlay.html`):** Pasek pojedynku z animowanym wskaźnikiem czasu i podglądem aktualnego hasła.
+
+---
+
+## 4. Moduł: Siatka Pytań 5x5 (Grid Jeopardy)
+
+* **Korekta mapowania danych:** Poprawiono odczyt struktury kafelków oraz renderowanie nominalnych wartości punktowych (5, 10, 15, 25, 40) na nakładkach OBS.
+* **Prezentacja poprawnej odpowiedzi:** Wdrożono zdarzenie `showGridCorrectAnswer` umożliwiające prowadzącemu natychmiastowe wyświetlenie poprawnej odpowiedzi na środku ekranu transmisyjnego.
+* **Zarządzanie drużynami i historia:** Wizualizacja składów drużyn w panelu administracyjnym oraz funkcja cofania ostatnio zarejestrowanej akcji punktowej.
+
+---
+
+## 5. Moduł: Familiada
+
+* **Refaktoryzacja kontrolera WebSocket:** Wyeliminowano błędy desynchronizacji stanu między panelem prowadzącego a nakładką transmisyjną.
+* **System puli punktów:** Usprawniono gromadzenie punktów z odkrywanych odpowiedzi oraz ich jednorazowy transfer do salda wybranej drużyny.
+* **Wizualizacja błędów:** Pełna synchronizacja trzystopniowego systemu błędów (krzyżyków) wraz z przypisanymi sygnałami dźwiękowymi.
+
+---
+
+## 6. Moduł: 1 z 10 (Teleturniej Klasyczny)
+
+* **Podświetlanie wariantu odpowiedzi:** Wprowadzono zdarzenie `showCorrectAnswerClassic`, podświetlające poprawną opcję (A/B/C/D) na zielono bezpośrednio na nakładce pytania (`question.html`).
+* **Zarządzanie listą uczestników:** Nieaktywni zawodnicy są automatycznie przenoszeni na koniec listy w formie uproszczonych, kompaktowych kart statusowych.
+* **Wydajność bazy pytań:** Zoptymalizowano rekurencyjne wczytywanie i filtrowanie bazy pytań według kategorii i poziomów trudności.
+
+---
+
+## 7. Architektura, Bezpieczeństwo i Repozytorium
+
+* **Konfiguracja .gitignore:** 
+  * Wyizolowano prywatne avatary graczy, lokalne bazy pytań oraz pliki sesji JSON, zachowując w repozytorium wzorce szablonowe (`WZOR_*.json`) oraz zestawy testowe.
+  * Wykluczono pliki makiet projektowych i dokumentacji roboczej.
+* **Weryfikacja jakościowa:**
+  * 100% poprawności składniowej kodu JavaScript potwierdzone procedurą `node --check`.
+  * Pełna dostępność wszystkich 22 endpointów HTTP i nakładek OBS (kody odpowiedzi HTTP 200).
+
+---
+
+## 8. Zestawienie Adresów Transmisyjnych (OBS Browser Source)
+
+| Moduł | Ścieżka | Rozdzielczość bazowa |
+| :--- | :--- | :--- |
+| Karta Gracza | `/overlay.html?player=ID` | 320x160 |
+| Pytanie Klasyczne | `/question.html` | 1920x1080 |
+| Siatka 5x5 (Środek) | `/grid-overlay.html` | 1920x1080 |
+| Siatka 5x5 (Prawa strona) | `/grid-overlay-right.html` | 1920x1080 |
+| Familiada | `/familiada-overlay.html` | 1920x1080 |
+| Zgadnij Czyje (Kadr główny) | `/zgadnij-overlay.html` | 1920x1080 |
+| Zgadnij Czyje (Historia) | `/zgadnij-history-overlay.html` | 1920x1080 |
+| Zgadnij Czyje (Gracze) | `/zgadnij-players-overlay.html` | 1920x1080 |
+| Gorące Krzesło | `/gorace-krzeslo-overlay.html` | 1920x1080 |
+| Odtwarzacz Dźwięków | `/audio.html` | 100x100 (źródło ukryte) |
+| Belka Tytułowa | `/title-overlay.html` | 1920x1080 |
