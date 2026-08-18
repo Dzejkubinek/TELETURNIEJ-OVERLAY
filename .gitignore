@@ -13,6 +13,11 @@ missing_images.txt
 .DS_Store
 scratch/
 
+# Makiety i pliki projektowe designu
+ETP v4 design games.html
+ETP*design*.html
+docs/
+
 # Pytania użytkownika (pozostaw wzory / szablony)
 Pytania/*.json
 Pytania/Archive/
