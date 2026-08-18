@@ -17,6 +17,8 @@ scratch/
 ETP v4 design games.html
 ETP*design*.html
 docs/
+RELEASE_NOTES.md
+RELEASE_NOTES*.md
 
 # Pytania użytkownika (pozostaw wzory / szablony)
 Pytania/*.json
