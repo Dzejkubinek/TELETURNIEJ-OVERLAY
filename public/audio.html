@@ -9,13 +9,13 @@
 
 <body
     style="background: transparent; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; font-family: sans-serif; text-shadow: 1px 1px 2px black;">
-    <div id="status">🎵 Ustaw jako przezroczyste i połącz aplikację i audio w OBS (Włącz: Steruj dźwiękiem przez OBS).
-        Ukryj to okno z oczu widza!🎵</div>
+    <div id="status">🎵 Ustaw jako przezroczyste i połącz aplikację i audio w OBS (Włącz: Steruj dźwiękiem przez OBS). Ukryj to okno z oczu widza! 🎵</div>
 
-    <!-- Odtwarzacze audio (korzystanie z plików umieszczonych w systemie) -->
+    <!-- Odtwarzacze audio z folderu Sound -->
     <audio id="audio-good" src="/sounds/good anwser.mp3" preload="auto"></audio>
     <audio id="audio-wrong" src="/sounds/wrong.mp3" preload="auto"></audio>
     <audio id="audio-death" src="/sounds/death.mp3" preload="auto"></audio>
+    <audio id="audio-win" src="/sounds/Win.mp3" preload="auto"></audio>
 
     <script src="/socket.io/socket.io.js"></script>
     <script>
@@ -24,19 +24,25 @@
         const audioGood = document.getElementById('audio-good');
         const audioWrong = document.getElementById('audio-wrong');
         const audioDeath = document.getElementById('audio-death');
+        const audioWin = document.getElementById('audio-win');
 
         const mapSound = {
             'good': audioGood,
+            'correct': audioGood,
             'wrong': audioWrong,
-            'death': audioDeath
+            'incorrect': audioWrong,
+            'death': audioDeath,
+            'win': audioWin,
+            'fanfare': audioWin,
+            'roll': audioWin
         };
 
         socket.on('playSound', (type) => {
-            if (mapSound[type]) {
-                // Przewinięcie dźwięku i próba zrestartu (przydatne przy szybkim dodawaniu i zabieraniu żyć/punktów)
-                mapSound[type].currentTime = 0;
-                mapSound[type].play().catch(e => {
-                    console.error("Autoplay prevents audio playback. Require user interaction depending on browser.", e);
+            const player = mapSound[type] || audioGood;
+            if (player) {
+                player.currentTime = 0;
+                player.play().catch(e => {
+                    console.warn("Autoplay polityka przeglądarki OBS:", e.message);
                 });
             }
         });
@@ -45,7 +51,7 @@
         socket.on('playCustomSound', (filename) => {
             const customAudio = new Audio(`/sounds/${filename}`);
             customAudio.play().catch(e => {
-                console.error("Autoplay prevents custom audio playback.", e);
+                console.warn("Autoplay dźwięku custom:", e.message);
             });
         });
     </script>

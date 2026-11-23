@@ -28,10 +28,12 @@ Pytania_Familiada/Archive/
 Pytania_Grid/*.json
 Pytania_Grid/Archive/
 Pytania_Gorace_Krzesla/Archive/
+Pytania_Gorace_Krzesla/*.json
 
 !Pytania/WZOR_*.json
 !Pytania_Familiada/WZOR_*.json
 !Pytania_Grid/WZOR_*.json
+!Pytania_Gorace_Krzesla/WZOR_*.json
 !Pytania/.gitkeep
 !Pytania_Familiada/.gitkeep
 !Pytania_Grid/.gitkeep

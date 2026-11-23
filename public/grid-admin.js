@@ -275,7 +275,7 @@ function renderGrid() {
 
     for (let c = 0; c < 5; c++) {
         let h = document.createElement('div');
-        h.className = 'grid-header';
+        h.className = 'jeopardy-header grid-header';
         h.textContent = categories[c]?.name || 'Puste';
         jeopardyGrid.appendChild(h);
     }

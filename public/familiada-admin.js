@@ -24,7 +24,18 @@ socket.on('familiadaState', (state) => {
     if (rS) rS.textContent = state.teamRightScore;
     if (lN && document.activeElement !== lN) lN.value = state.teamLeftName;
     if (rN && document.activeElement !== rN) rN.value = state.teamRightName;
-    if (rI) rI.textContent = 'RUNDA ' + state.round;
+    const mult = state.multiplier || (state.round >= 4 ? 3 : (state.round === 3 ? 2 : 1));
+    familiadaState.multiplier = mult;
+    if (rI) rI.textContent = 'RUNDA ' + state.round + ' (x' + mult + ')';
+    for (let m = 1; m <= 3; m++) {
+        const mBtn = document.getElementById('mult' + m);
+        if (mBtn) {
+            mBtn.style.background = m === mult ? 'var(--amber)' : '';
+            mBtn.style.color = m === mult ? 'var(--onyx)' : '';
+            mBtn.style.borderColor = m === mult ? 'var(--amber)' : '';
+            mBtn.style.fontWeight = m === mult ? '700' : '';
+        }
+    }
     if (pV) pV.textContent = state.pointPool || 0;
     if (cQ && state.currentQuestion) cQ.textContent = state.currentQuestion;
     
@@ -122,8 +133,12 @@ window.assignPool = function(side) {
 
 window.changeRound = function(delta) {
     familiadaState.round = Math.max(1, familiadaState.round + delta);
-    const rI = document.getElementById('roundIndicator');
-    if (rI) rI.textContent = 'RUNDA ' + familiadaState.round;
+    familiadaState.multiplier = familiadaState.round >= 4 ? 3 : (familiadaState.round === 3 ? 2 : 1);
+    emitState();
+};
+
+window.setMultiplier = function(m) {
+    familiadaState.multiplier = m;
     emitState();
 };
 

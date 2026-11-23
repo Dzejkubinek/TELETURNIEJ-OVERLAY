@@ -2,12 +2,32 @@ const socket = io();
 const playersGrid = document.getElementById('playersGrid');
 const addPlayerBtn = document.getElementById('addPlayerBtn');
 const playerNameInput = document.getElementById('playerName');
+const spinWheelBtn = document.getElementById('spinWheelBtn');
+const rouletteResult = document.getElementById('rouletteResult');
+const rouletteWinnerName = document.getElementById('rouletteWinnerName');
 
 let playersData = {};
 
 socket.on('stateUpdate', (players) => {
     playersData = players;
     renderPlayers();
+});
+
+if (spinWheelBtn) {
+    spinWheelBtn.addEventListener('click', () => {
+        socket.emit('startPlayerRoulette');
+    });
+}
+
+socket.on('runPlayerRoulette', (data) => {
+    if (rouletteResult && rouletteWinnerName) {
+        rouletteWinnerName.textContent = data.winnerName || data.winnerId;
+        rouletteResult.style.display = 'inline-flex';
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        setTimeout(() => {
+            rouletteResult.style.display = 'none';
+        }, 6000);
+    }
 });
 
 if (addPlayerBtn) {

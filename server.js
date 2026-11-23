@@ -271,6 +271,7 @@ let familiadaState = {
     teamRightPlayers: [],
     mistakes: 0,
     round: 1,
+    multiplier: 1,
     currentQuestion: null,
     answers: [],
     boardVisible: false,
@@ -997,13 +998,19 @@ io.on('connection', (socket) => {
         const winnerIndex = Math.floor(Math.random() * playerList.length);
         const winner = playerList[winnerIndex];
 
-        // Do wyrenderowania obróbki pola zwycięscy na Nakładce OBS wysyłamy tylko ID Wygranego 
+        // Do wyrenderowania obróbki pola zwycięzcy na Nakładce OBS wysyłamy ID i nazwę
         io.emit('runPlayerRoulette', {
             winnerId: winner.id,
+            winnerName: winner.name,
             totalPlayers: playerList.length,
             playersListIds: playerList.map(p => p.id)
         });
-        
+        io.emit('playSound', 'win');
+    });
+
+    // Podświetlenie gracza (np. wywołanie do odpowiedzi 1 z 10)
+    socket.on('playerHighlighted', (playerId) => {
+        io.emit('playerHighlighted', playerId);
     });
 
     // GRID 5x5 Odpowiedź na OBS
@@ -1179,8 +1186,9 @@ io.on('connection', (socket) => {
         if (familiadaState.answers[index] && !familiadaState.answers[index].revealed) {
             familiadaState.answers[index].revealed = true;
             const points = parseInt(familiadaState.answers[index].points) || 0;
-            // Dodaj do puli przy odkryciu - bez resetu (Pula jest niezależna, można ją ręcznie przekazać)
-            familiadaState.pointPool += points;
+            const mult = parseInt(familiadaState.multiplier) || 1;
+            // Dodaj do puli przy odkryciu z uwzględnieniem mnożnika rundy
+            familiadaState.pointPool += points * mult;
             
             saveFamiliada();
             io.emit('familiadaState', familiadaState);
@@ -1221,6 +1229,7 @@ io.on('connection', (socket) => {
         familiadaState.teamRightPlayers = state.teamRightPlayers || familiadaState.teamRightPlayers;
         familiadaState.mistakes = state.mistakes !== undefined ? state.mistakes : familiadaState.mistakes;
         familiadaState.round = state.round !== undefined ? state.round : familiadaState.round;
+        familiadaState.multiplier = state.multiplier !== undefined ? state.multiplier : (familiadaState.round >= 4 ? 3 : (familiadaState.round === 3 ? 2 : 1));
         saveFamiliada();
         io.emit('familiadaState', familiadaState);
     });
@@ -1247,6 +1256,7 @@ io.on('connection', (socket) => {
         if (familiadaState.mistakes < 3) {
             familiadaState.mistakes++;
             saveFamiliada();
+            io.emit('familiadaMistakeTriggered', { count: familiadaState.mistakes });
             io.emit('familiadaState', familiadaState);
             io.emit('playSound', 'wrong');
         }

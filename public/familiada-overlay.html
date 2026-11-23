@@ -9,38 +9,298 @@
     <link rel="stylesheet" href="global.css">
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     <style>
-        body { background: transparent !important; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
-        .familiada-wrapper { display: flex; flex-direction: column; width: 100%; max-width: 1400px; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s; transform: scale(1.05); opacity: 0; pointer-events: none; }
-        .familiada-wrapper.visible { transform: scale(1); opacity: 1; }
+        body {
+            background: transparent !important;
+            margin: 0;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        .familiada-wrapper {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 1460px;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+            transform: scale(0.95);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .familiada-wrapper.visible {
+            transform: scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
         
-        .f-top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-end; margin-bottom: 20px; }
-        .f-team { background: var(--onyx-raised-2); border: 4px solid var(--onyx-line); padding: 20px; text-align: center; flex: 1; text-transform: uppercase; }
-        .f-team.red { border-color: var(--crimson); color: var(--crimson); }
-        .f-team.blue { border-color: var(--cobalt); color: var(--cobalt); }
-        .f-team .name { font-family: var(--font-label); font-weight: 700; font-size: 28px; }
-        .f-team .score { font-family: var(--font-display); font-weight: 900; font-size: 80px; line-height: 1; margin-top: 10px; }
+        /* GÓRNY PASEK WYNIKÓW I PULI */
+        .f-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: stretch;
+            margin-bottom: 16px;
+        }
+        .f-team {
+            background: var(--onyx-raised-2);
+            border: 4px solid var(--onyx-line);
+            padding: 18px 24px;
+            text-align: center;
+            flex: 1;
+            text-transform: uppercase;
+            box-shadow: var(--shadow-hard-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+        .f-team.red {
+            border-color: var(--crimson);
+            color: var(--crimson);
+        }
+        .f-team.blue {
+            border-color: var(--cobalt-bright);
+            color: var(--cobalt-bright);
+        }
+        .f-team .name {
+            font-family: var(--font-label);
+            font-weight: 700;
+            font-size: 26px;
+            letter-spacing: .04em;
+            color: var(--bone);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .f-team .score {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 76px;
+            line-height: 1;
+            margin: 8px 0;
+        }
+        .f-team.red .score { color: var(--crimson); }
+        .f-team.blue .score { color: var(--cobalt-bright); }
         .f-team.active { animation: pop 0.4s ease-out; }
-        
-        .f-pool { background: var(--onyx-raised-2); border: 4px solid var(--mint); padding: 20px 40px; text-align: center; color: var(--mint); display:flex; flex-direction:column; justify-content:center;}
-        .f-pool .lbl { font-family: var(--font-label); font-weight: 700; font-size: 18px; letter-spacing: .1em; }
-        .f-pool .val { font-family: var(--font-display); font-weight: 900; font-size: 90px; line-height: 1; }
-        
-        .f-board { background: var(--onyx); border: 4px solid var(--onyx-line); padding: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; position:relative;}
-        .f-ans { background: var(--onyx-line); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-label); font-size: 32px; font-weight: 700; color: var(--onyx); text-transform: uppercase; position: relative; overflow:hidden;}
-        .f-ans.revealed { background: var(--paper); color: var(--onyx); border-bottom: 4px solid var(--mint);}
-        .f-ans .pts { font-family: var(--font-mono); font-weight: 700; color: var(--onyx-raised-1); }
-        .f-ans.revealed .pts { color: var(--mint); }
-        
-        .f-mistakes { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; gap: 40px; font-size: 180px; color: var(--crimson); opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index:10;}
-        .f-mistakes.show { opacity: 1; }
-        .f-mistakes i { filter: drop-shadow(0 0 40px var(--crimson)); }
-        
-        @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        /* PULA CENTRALNA */
+        .f-pool {
+            background: var(--onyx-raised-2);
+            border: 4px solid var(--mint);
+            padding: 16px 36px;
+            text-align: center;
+            color: var(--mint);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 0 25px rgba(23, 217, 160, 0.15), var(--shadow-hard-sm);
+            min-width: 240px;
+        }
+        .f-pool .lbl {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--amber);
+        }
+        .f-pool .val {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 76px;
+            line-height: 1;
+            margin-top: 4px;
+            color: var(--mint);
+        }
+
+        /* PASEK Z PYTANIEM */
+        .f-question-bar {
+            background: var(--onyx-raised-1);
+            border: 3px solid var(--amber);
+            border-left-width: 8px;
+            padding: 14px 24px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow-hard-sm);
+        }
+        .f-question-bar .q-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            color: var(--onyx);
+            background: var(--amber);
+            padding: 4px 10px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .f-question-bar .q-val {
+            font-family: var(--font-label);
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--bone);
+            text-transform: uppercase;
+            letter-spacing: .03em;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* TABLICA ODPOWIEDZI */
+        .f-board {
+            background: var(--onyx);
+            border: 4px solid var(--onyx-line);
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            position: relative;
+            box-shadow: var(--shadow-hard);
+        }
+        .f-ans {
+            background: var(--onyx-raised-2);
+            border: 2px solid var(--onyx-line);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-label);
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--paper);
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            min-height: 64px;
+            box-sizing: border-box;
+            transition: all 0.25s ease;
+        }
+        .f-ans.revealed {
+            background: var(--bone);
+            color: var(--onyx);
+            border-color: var(--bone);
+            border-bottom: 4px solid var(--mint);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            animation: flipIn 0.35s ease-out;
+        }
+        .f-ans .num {
+            font-family: var(--font-mono);
+            font-weight: 900;
+            margin-right: 12px;
+            color: var(--amber);
+        }
+        .f-ans.revealed .num {
+            color: var(--crimson);
+        }
+        .f-ans .text {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            letter-spacing: .03em;
+        }
+        .f-ans .pts {
+            font-family: var(--font-mono);
+            font-weight: 900;
+            font-size: 28px;
+            color: var(--onyx-line);
+            background: var(--onyx);
+            padding: 2px 14px;
+            border: 1px solid var(--onyx-line);
+            margin-left: 12px;
+        }
+        .f-ans.revealed .pts {
+            color: var(--mint);
+            background: var(--onyx);
+            border-color: var(--onyx);
+        }
+
+        /* KRZYŻYKI (BŁĘDY) — TRWAŁE WSKAŹNIKI NA TABLICY */
+        .f-strikes-bar {
+            grid-column: span 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding-top: 10px;
+            border-top: 2px solid var(--onyx-line);
+        }
+        .f-strike-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-label);
+            font-size: 13px;
+            color: var(--paper);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .strike-x {
+            font-family: var(--font-mono);
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--onyx-line);
+            transition: color 0.2s, transform 0.2s;
+            line-height: 1;
+        }
+        .strike-x.active {
+            color: var(--crimson);
+            text-shadow: 0 0 12px var(--crimson);
+            transform: scale(1.15);
+        }
+
+        /* GIGANTYCZNY FLASH BŁĘDU (NA EKRAN) */
+        .f-mistakes {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(18, 17, 16, 0.88);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            font-size: 180px;
+            color: var(--crimson);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            z-index: 10;
+        }
+        .f-mistakes.show {
+            opacity: 1;
+        }
+        .f-mistakes i {
+            filter: drop-shadow(0 0 50px var(--crimson));
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+        @keyframes flipIn {
+            0% { transform: rotateX(-90deg); opacity: 0; }
+            100% { transform: rotateX(0deg); opacity: 1; }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-10px, 5px); }
+            40% { transform: translate(10px, -5px); }
+            60% { transform: translate(-8px, 2px); }
+            80% { transform: translate(8px, -2px); }
+        }
     </style>
 </head>
 <body class="transparent-bg">
 
     <div class="familiada-wrapper" id="familiadaWrapper">
+        <!-- WYNIKI I PULA -->
         <div class="f-top">
             <div class="f-team red" id="teamLeftBox">
                 <div class="name" id="teamLeftName">DRUŻYNA A</div>
@@ -48,7 +308,7 @@
             </div>
             
             <div class="f-pool">
-                <div class="lbl" id="roundLabel">RUNDA 1</div>
+                <div class="lbl" id="roundLabel">RUNDA 1 (x1)</div>
                 <div class="val" id="poolValue">0</div>
             </div>
             
@@ -58,10 +318,28 @@
             </div>
         </div>
 
+        <!-- BELKA Z TREŚCIĄ PYTANIA DLA WIDZÓW -->
+        <div class="f-question-bar" id="questionBar">
+            <span class="q-label">PYTANIE</span>
+            <span class="q-val" id="questionText">Oczekiwanie na wylosowanie pytania...</span>
+        </div>
+
+        <!-- GŁÓWNA TABLICA ODPOWIEDZI -->
         <div class="f-board" id="boardGrid">
-            <!-- 6 lub więcej odpowiedzi generowanych dynamicznie -->
-            <div class="f-mistakes" id="mistakesOverlay">
+            <!-- 6 kafelków odpowiedzi generowanych dynamicznie -->
+            
+            <!-- WSKAŹNIK KRZYŻYKÓW BŁĘDÓW -->
+            <div class="f-strikes-bar" id="strikesBar">
+                <div class="f-strike-box">
+                    <span>Utracone Szanse:</span>
+                    <span class="strike-x" id="strikeX1">✕</span>
+                    <span class="strike-x" id="strikeX2">✕</span>
+                    <span class="strike-x" id="strikeX3">✕</span>
+                </div>
             </div>
+
+            <!-- GIGANTYCZNY FLASH BŁĘDU (POJAWIA SIĘ TYLKO PRZY NOWYM BŁĘDZIE) -->
+            <div class="f-mistakes" id="mistakesOverlay"></div>
         </div>
     </div>
 
@@ -76,8 +354,17 @@
         const teamRightScore = document.getElementById('teamRightScore');
         const poolValue = document.getElementById('poolValue');
         const roundLabel = document.getElementById('roundLabel');
+        const questionText = document.getElementById('questionText');
         const boardGrid = document.getElementById('boardGrid');
+        const strikesBar = document.getElementById('strikesBar');
         const mistakesOverlay = document.getElementById('mistakesOverlay');
+
+        const strikeX1 = document.getElementById('strikeX1');
+        const strikeX2 = document.getElementById('strikeX2');
+        const strikeX3 = document.getElementById('strikeX3');
+
+        let lastMistakesCount = 0;
+        let mistakeTimeout = null;
 
         socket.on('connect', () => {
             socket.emit('requestState');
@@ -91,16 +378,37 @@
                 wrapper.classList.remove('visible');
             }
 
-            teamLeftName.textContent = state.teamLeftName || (state.teamLeft && state.teamLeft.name) || 'DRUŻYNA A';
-            teamLeftScore.textContent = state.teamLeftScore !== undefined ? state.teamLeftScore : ((state.teamLeft && state.teamLeft.score) || 0);
-            teamRightName.textContent = state.teamRightName || (state.teamRight && state.teamRight.name) || 'DRUŻYNA B';
-            teamRightScore.textContent = state.teamRightScore !== undefined ? state.teamRightScore : ((state.teamRight && state.teamRight.score) || 0);
+            teamLeftName.textContent = state.teamLeftName || 'DRUŻYNA A';
+            teamLeftScore.textContent = state.teamLeftScore !== undefined ? state.teamLeftScore : 0;
+            teamRightName.textContent = state.teamRightName || 'DRUŻYNA B';
+            teamRightScore.textContent = state.teamRightScore !== undefined ? state.teamRightScore : 0;
 
-            poolValue.textContent = state.pointPool !== undefined ? state.pointPool : (state.pool || 0);
-            roundLabel.textContent = "RUNDA " + (state.round || 1);
+            poolValue.textContent = state.pointPool !== undefined ? state.pointPool : 0;
+            
+            const r = state.round || 1;
+            const mult = state.multiplier || (r >= 4 ? 3 : (r === 3 ? 2 : 1));
+            roundLabel.textContent = `RUNDA ${r} (x${mult})`;
+
+            if (state.currentQuestion) {
+                questionText.textContent = state.currentQuestion;
+            } else {
+                questionText.textContent = "Oczekiwanie na wylosowanie pytania...";
+            }
 
             renderBoard(state.answers || []);
-            renderMistakes(state.mistakes || 0, true);
+            updatePersistentStrikes(state.mistakes || 0);
+
+            // Błyskaj wielkim X tylko jeśli liczba błędów wzrosła
+            const currentMistakes = state.mistakes || 0;
+            if (currentMistakes > lastMistakesCount) {
+                flashMistakesOverlay(currentMistakes);
+            }
+            lastMistakesCount = currentMistakes;
+        });
+
+        socket.on('familiadaMistakeTriggered', (data) => {
+            const count = (data && data.count) || 1;
+            flashMistakesOverlay(count);
         });
 
         function triggerHighlight(team) {
@@ -115,7 +423,7 @@
         socket.on('familiadaHighlightTeam', triggerHighlight);
 
         function renderBoard(answers) {
-            // Remove all existing answer elements, keep mistakes overlay
+            // Usuń stare kafelki odpowiedzi, zachowaj belkę błędów i overlay
             const existing = boardGrid.querySelectorAll('.f-ans');
             existing.forEach(e => e.remove());
             
@@ -124,33 +432,42 @@
                 el.className = 'f-ans ' + (ans.revealed ? 'revealed' : '');
                 
                 if (ans.revealed) {
-                    el.innerHTML = `<span>${idx + 1}. ${ans.text}</span> <span class="pts">${ans.points}</span>`;
+                    el.innerHTML = `
+                        <span class="num">${idx + 1}.</span>
+                        <span class="text">${ans.text}</span>
+                        <span class="pts">${ans.points}</span>
+                    `;
                 } else {
-                    el.innerHTML = `<span style="opacity:0.3;">${idx + 1}</span> <span class="pts" style="opacity:0;">0</span>`;
+                    el.innerHTML = `
+                        <span class="num" style="opacity:0.4;">${idx + 1}.</span>
+                        <span class="text" style="opacity:0.25;">————————————</span>
+                        <span class="pts" style="opacity:0;">--</span>
+                    `;
                 }
                 
-                // insert before mistakes overlay
-                boardGrid.insertBefore(el, mistakesOverlay);
+                // Wstaw przed belką ze strajkami
+                boardGrid.insertBefore(el, strikesBar);
             });
         }
 
-        let mistakeTimeout = null;
-        function renderMistakes(count, show) {
+        function updatePersistentStrikes(count) {
+            strikeX1.classList.toggle('active', count >= 1);
+            strikeX2.classList.toggle('active', count >= 2);
+            strikeX3.classList.toggle('active', count >= 3);
+        }
+
+        function flashMistakesOverlay(count) {
             mistakesOverlay.innerHTML = '';
-            for(let i=0; i<count; i++){
+            for (let i = 0; i < count; i++) {
                 mistakesOverlay.innerHTML += '<i data-lucide="x" style="width:180px; height:180px; stroke-width:3;"></i>';
             }
-            if(typeof lucide !== 'undefined') lucide.createIcons();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
 
-            if(show && count > 0) {
-                mistakesOverlay.classList.add('show');
-                if (mistakeTimeout) clearTimeout(mistakeTimeout);
-                mistakeTimeout = setTimeout(() => {
-                    mistakesOverlay.classList.remove('show');
-                }, 2000);
-            } else {
+            mistakesOverlay.classList.add('show');
+            if (mistakeTimeout) clearTimeout(mistakeTimeout);
+            mistakeTimeout = setTimeout(() => {
                 mistakesOverlay.classList.remove('show');
-            }
+            }, 1800);
         }
     </script>
 </body>
