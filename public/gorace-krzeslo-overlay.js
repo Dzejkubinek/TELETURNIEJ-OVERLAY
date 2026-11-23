@@ -80,8 +80,10 @@ socket.on('goraceKrzesloStateUpdate', (data) => {
     // Reset Danger classes
     obsTimerA.classList.remove('danger');
     obsTimerB.classList.remove('danger');
+    obsTimerFill.classList.remove('danger');
 
     if (curTime <= 5 && curTime > 0 && state.phase === 'active') {
+        obsTimerFill.classList.add('danger');
         if (state.activeTurn === 'A') {
             obsTimerA.classList.add('danger');
         } else {

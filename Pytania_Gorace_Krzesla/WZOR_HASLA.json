@@ -1,0 +1,87 @@
+{
+    "Popkultura i Film": [
+        "Władca Pierścieni", "Harry Potter", "Gwiezdne Wojny", "Matrix", "Królik Bugs",
+        "Piraci z Karaibów", "Shrek", "Spider-Man", "Batman", "Złoty Puchar",
+        "Świat według Kiepskich", "Ranczo", "Ojciec Mateusz", "SpongeBob", "Czerwony Kapturek",
+        "Wiedźmin", "Gra o Tron", "Avatar", "Park Jurajski", "Szczęki",
+        "Titanic", "Forrest Gump", "Pulp Fiction", "Incepcja", "Interstellar",
+        "Avengers", "Gladiator", "Kiler", "Chłopaki nie płaczą", "Dzień Świra",
+        "Psy", "Jak rozpętałem II wojnę światową", "Miś", "Sami swoi", "Znachor"
+    ],
+    "Gry i Gaming": [
+        "Minecraft", "League of Legends", "Counter-Strike", "Fortnite", "Grand Theft Auto",
+        "Super Mario Bros", "Tetris", "Pac-Man", "Cyberpunk 2077", "The Sims",
+        "Roblox", "Valorant", "FIFA / EA FC", "Dark Souls", "Overwatch",
+        "World of Warcraft", "Diablo", "Pokemon", "Fall Guys", "Among Us",
+        "Wiedźmin 3: Dziki Gon", "Red Dead Redemption 2", "God of War", "Elden Ring", "Apex Legends",
+        "Need for Speed", "Mortal Kombat", "Call of Duty", "Gothic", "Heroes of Might and Magic III",
+        "Portal", "Half-Life", "Skyrim", "Baldur's Gate 3", "Rocket League"
+    ],
+    "Jedzenie i Kuchnia": [
+        "Pierogi z mięsem", "Naleśniki z dżemem", "Zapiekanka z pieczarkami", "Pizza Pepperoni", "Frytki z majonezem",
+        "Kotlet Schabowy", "Barszcz Czerwony", "Zupa Ogórkowa", "Kebab w cienkim cieście", "Lody waniliowe",
+        "Burger z bekonem", "Ramen z jajkiem", "Sushi z łososiem", "Pączek z różą", "Gofr z bitą śmietaną",
+        "Placki ziemniaczane", "Bigos staropolski", "Szarlotka na ciepło", "Kawa Mrożona", "Herbata z cytryną",
+        "Oscypek z żurawiną", "Żurek w chlebku", "Gołąbki w sosie pomidorowym", "Sernik z rodzynkami", "Krokiety z kapustą",
+        "Kluski śląskie", "Rosół z makaronem", "Tatar wołowy", "Galareta wieprzowa", "Tiramisu"
+    ],
+    "Polski Internet i Memy": [
+        "Dobre pomarańczowe", "Ale urwał", "Paweł i Gaweł", "Gdzie jest krzyż", "Brak słów",
+        "Papaj", "Chytry Miś z Zakopanego", "Typowy Janusz", "Pieseł", "Nosacz Sundajski",
+        "Włączamy niskie ceny", "Co tam sąsiedzie", "Jestem hardkorem", "Nie wiem ale się domyślam", "Pan Paweł",
+        "Testoviron", "Magia Świąt", "Grażyna daj spokój", "To uczucie gdy", "Sigma male",
+        "Dżem z cebuli", "Kapitan Bomba", "Kurvinox", "Egzorcysta za 200", "Brak sygnału"
+    ],
+    "Przysłowia i Powiedzenia": [
+        "Co ma wisieć nie utonie", "Lepszy wróbel w garści niż gołąb na dachu", "Nie od razu Kraków zbudowano",
+        "Gdzie kucharek sześć tam nie ma co jeść", "Cicha woda brzegi rwie", "Kto pod kim dołki kopie ten sam w nie wpada",
+        "Apetyt rośnie w miarę jedzenia", "Brodacz z brodą", "Baba z wozu koniom lżej", "Dzieci i ryby głosu nie mają",
+        "Jak Kuba Bogu tak Bóg Kubie", "Kłamstwo ma krótkie nogi", "Darowanemu koniowi w zęby się nie zagląda",
+        "Gdyby kózka nie skakała toby nóżki nie złamała", "Nie chwal dnia przed zachodem słońca", "Ziarnko do ziarnka a zbierze się miarka",
+        "Strach ma wielkie oczy", "Niedaleko pada jabłko od jabłoni", "Kto rano wstaje temu Pan Bóg daje", "Mądry Polak po szkodzie"
+    ],
+    "Sport i Rekreacja": [
+        "Piłka Nożna", "Siatkówka", "Koszykówka", "Skoki Narciarskie", "Formuła 1",
+        "Tenis Ziemny", "Boks zawodowy", "Pływanie stylem motylkowym", "Biegi przełajowe", "Jazda na rowerze",
+        "Rzut oszczepem", "Hokej na lodzie", "Szachy szybkie", "Skok wzwyż", "Żeglarstwo",
+        "Pchnięcie kulą", "Wioślarstwo", "Karate", "Judo", "Wspinaczka sportowa",
+        "Snooker", "Badminton", "Tenis stołowy", "Bieg maratoński", "Łyżwiarstwo figurowe"
+    ],
+    "Sławne Postacie i Bajki": [
+        "Myszka Miki", "Kaczor Donald", "Kubuś Puchatek", "Królowa Elżbieta", "Mikołaj Kopernik",
+        "Maria Skłodowska-Curie", "Napoleon Bonaparte", "Juliusz Cezar", "Sherlock Holmes", "Zorro",
+        "Królewna Śnieżka", "Kopciuszek", "Pinokio", "Piotruś Pan", "Tarzan",
+        "Albert Einstein", "Leonardo da Vinci", "Marilyn Monroe", "Bolek i Lolek", "Reksio",
+        "Koziołek Matołek", "Miś Uszatek", "Smok Wawelski", "Pan Twardowski", "Syrenka Warszawska"
+    ],
+    "Przedmioty Codziennego Użytku": [
+        "Czajnik elektryczny", "Pilot do telewizora", "Szczoteczka do zębów", "Klucze do mieszkania", "Ładowarka do telefonu",
+        "Parasolka przeciwdeszczowa", "Odkurzacz bezprzewodowy", "Patelnia teflonowa", "Korkociąg do wina", "Latarka kieszonkowa",
+        "Żelazko parowe", "Długopis automatyczny", "Nożyczki kuchenne", "Koc termiczny", "Poduszka ortopedyczna",
+        "Budzik wskazówkowy", "Okulary przeciwsłoneczne", "Zegarek na rękę", "Portfel skórzany", "Kuchenka mikrofalowa"
+    ],
+    "Geografia i Miejsca na Świecie": [
+        "Piramidy w Gizie", "Wieża Eiffla", "Wielki Mur Chiński", "Koloseum w Rzymie", "Statua Wolności",
+        "Wodospad Niagara", "Wielki Kanion Kolorado", "Mount Everest", "Kanał Panamski", "Luwr w Paryżu",
+        "Wawel w Krakowie", "Kopalnia Soli w Wieliczce", "Zamek w Malborku", "Giewont w Tatrach", "Morskie Oko",
+        "Rzeka Wisła", "Pustynia Sahara", "Las Amazoński", "Biegun Północny", "Krzywa Wieża w Pizie"
+    ],
+    "Zwierzęta i Przyroda": [
+        "Niedźwiedź brunatny", "Wilk szary", "Żubr puszczański", "Bocian biały", "Orzeł bielik",
+        "Królik europejski", "Lis rudy", "Ryś euroazjatycki", "Delfin butlonosy", "Płetwal błękitny",
+        "Słoń afrykański", "Żyrafa sawannowa", "Kangur rudy", "Koala australijski", "Panda wielka",
+        "Kameleon jemeński", "Żmija zygzakowata", "Sowa pójdźka", "Pingwin cesarski", "Foka szara"
+    ],
+    "Muzyka i Polskie Hity": [
+        "Autobiografia", "Mniej niż zero", "Wehikuł czasu", "Cykady na Cykladach", "Dni których nie znamy",
+        "Biała armia", "Kryzysowa narzeczona", "Jolka Jolka pamiętasz", "Sen o Warszawie", "Prawy do lewego",
+        "Przez twe oczy zielone", "Małomiasteczkowy", "Początek", "Czerwone korale", "Boso",
+        "Zegarmistrz światła", "Nie pytaj o Polskę", "Arahja", "Baranek", "Konik na biegunach"
+    ],
+    "Zawody i Profesje": [
+        "Strażak", "Policjant", "Lekarz chirurg", "Nauczyciel matematyki", "Pilot samolotu",
+        "Marynarz", "Architekt wnętrz", "Programista komputerowy", "Kucharz szef kuchni", "Mechanik samochodowy",
+        "Kosmonauta", "Dentysta", "Fryzjer stylista", "Aktor teatralny", "Prawnik adwokat",
+        "Fotograf ślubny", "Dziennikarz śledczy", "Weterynarz", "Górnik w kopalni", "Kierowca ciężarówki"
+    ]
+}

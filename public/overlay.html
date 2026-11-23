@@ -8,13 +8,95 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,700&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="global.css">
     <style>
-        body { background: transparent !important; overflow: hidden; margin:0; padding:20px; display:flex; align-items:center; justify-content:center; height: 100vh; }
-        .life-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); transform: scale(1); opacity: 1; }
-        .life-card.hidden { transform: scale(0.9); opacity: 0; pointer-events:none; }
+        body {
+            background: transparent !important;
+            overflow: hidden;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .life-card {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: scale(1);
+            opacity: 1;
+            position: relative;
+        }
+        .life-card.hidden {
+            transform: scale(0.85);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .life-card.active-turn {
+            border-color: var(--amber) !important;
+            box-shadow: 0 0 24px rgba(242, 183, 5, 0.6), var(--shadow-hard) !important;
+            animation: pulseTurn 1s infinite alternate;
+        }
+        .life-card.winner-roulette {
+            border-color: var(--mint) !important;
+            box-shadow: 0 0 35px rgba(23, 217, 160, 0.8), var(--shadow-hard) !important;
+            animation: winnerPop 0.6s ease-out 3;
+        }
+        .life-card.eliminated {
+            border-color: var(--crimson) !important;
+            opacity: 0.75;
+            box-shadow: 0 0 15px rgba(217, 26, 42, 0.4), var(--shadow-hard-sm) !important;
+        }
+        .life-card.eliminated .nm {
+            color: var(--paper);
+        }
+        .life-card.eliminated .pts-box {
+            border-color: var(--crimson) !important;
+            color: var(--crimson) !important;
+        }
+        .hearts .full {
+            color: var(--crimson);
+            text-shadow: 0 0 8px rgba(217, 26, 42, 0.5);
+            transition: transform 0.2s;
+        }
+        .hearts .empty {
+            color: var(--onyx-line);
+        }
+        .pts-box.pop {
+            animation: popScore 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .turn-tag {
+            display: none;
+            position: absolute;
+            top: -12px;
+            background: var(--amber);
+            color: var(--onyx);
+            font-family: var(--font-label);
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: .08em;
+            padding: 2px 8px;
+            text-transform: uppercase;
+        }
+        .life-card.active-turn .turn-tag {
+            display: block;
+        }
+        @keyframes pulseTurn {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+        @keyframes winnerPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+        @keyframes popScore {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); color: var(--amber); }
+            100% { transform: scale(1); }
+        }
     </style>
 </head>
 <body>
     <div class="life-card hidden" id="card-container">
+        <div class="turn-tag" id="turn-tag">ODPOWIADA</div>
         <div class="nm" id="player-name">NAZWA</div>
         <div class="hearts" id="lives-container">
             <!-- Serca generowane dynamicznie -->
@@ -26,7 +108,7 @@
     <script>
         const socket = io();
         const urlParams = new URLSearchParams(window.location.search);
-        const playerId = urlParams.get('player');
+        let playerId = urlParams.get('player');
 
         const cardContainer = document.getElementById('card-container');
         const nameEl = document.getElementById('player-name');
@@ -34,34 +116,73 @@
         const livesContainer = document.getElementById('lives-container');
 
         let currentLivesCount = -1;
+        let highlightTimeout = null;
 
-        if (playerId) {
-            socket.on('stateUpdate', (players) => {
-                if (players[playerId]) {
-                    cardContainer.classList.remove('hidden');
-                    nameEl.textContent = players[playerId].name;
-                    updatePointsUI(players[playerId].points);
-                    updateLivesUI(players[playerId].lives);
-                } else {
-                    cardContainer.classList.add('hidden');
-                }
-            });
+        socket.on('connect', () => {
+            socket.emit('requestState');
+        });
 
-            socket.on('pointsUpdate', (data) => {
-                if (data.id === playerId) {
-                    updatePointsUI(data.points);
-                }
-            });
+        socket.on('stateUpdate', (players) => {
+            if (!playerId && Object.keys(players).length > 0) {
+                // Tryb testowy / preview: jeśli nie podano gracza w URL, pokaż pierwszego dostępnego
+                playerId = Object.keys(players)[0];
+            }
 
-            socket.on('livesUpdate', (data) => {
-                if (data.id === playerId) {
-                    updateLivesUI(data.lives);
-                }
-            });
+            if (playerId && players[playerId]) {
+                cardContainer.classList.remove('hidden');
+                nameEl.textContent = players[playerId].name;
+                updatePointsUI(players[playerId].points);
+                updateLivesUI(players[playerId].lives);
+            } else {
+                cardContainer.classList.add('hidden');
+            }
+        });
+
+        socket.on('pointsUpdate', (data) => {
+            if (data.id === playerId) {
+                updatePointsUI(data.points, true);
+            }
+        });
+
+        socket.on('livesUpdate', (data) => {
+            if (data.id === playerId) {
+                updateLivesUI(data.lives);
+            }
+        });
+
+        // Obsługa wywołania gracza do odpowiedzi
+        socket.on('playerHighlighted', (targetId) => {
+            if (targetId === playerId) {
+                triggerActiveTurn();
+            }
+        });
+
+        // Obsługa wylosowania gracza przez maszynę losującą
+        socket.on('runPlayerRoulette', (data) => {
+            if (data && data.winnerId === playerId) {
+                cardContainer.classList.remove('active-turn');
+                cardContainer.classList.add('winner-roulette');
+                setTimeout(() => {
+                    cardContainer.classList.remove('winner-roulette');
+                }, 4000);
+            }
+        });
+
+        function triggerActiveTurn() {
+            cardContainer.classList.add('active-turn');
+            if (highlightTimeout) clearTimeout(highlightTimeout);
+            highlightTimeout = setTimeout(() => {
+                cardContainer.classList.remove('active-turn');
+            }, 3500);
         }
 
-        function updatePointsUI(points) {
+        function updatePointsUI(points, animate = false) {
             pointsEl.textContent = points;
+            if (animate) {
+                pointsEl.classList.remove('pop');
+                void pointsEl.offsetWidth;
+                pointsEl.classList.add('pop');
+            }
         }
 
         function updateLivesUI(lives) {
@@ -70,18 +191,12 @@
             
             livesContainer.innerHTML = '';
             
-            if (lives === 0) {
-                // Gdy brak żyć czerwona ramka 
-                cardContainer.style.borderColor = 'var(--crimson)';
-                pointsEl.style.borderColor = 'var(--crimson)';
-                pointsEl.style.color = 'var(--crimson)';
+            if (lives <= 0) {
+                cardContainer.classList.add('eliminated');
             } else {
-                cardContainer.style.borderColor = 'var(--onyx-line)';
-                pointsEl.style.borderColor = 'var(--onyx-line)';
-                pointsEl.style.color = 'var(--paper)';
+                cardContainer.classList.remove('eliminated');
             }
 
-            // Standardowo 3 życia - zakładamy, że max 3? Jeśli więcej, rysujemy tyle ile trzeba.
             const totalSlots = Math.max(3, lives); 
             for (let i = 0; i < totalSlots; i++) {
                 if (i < lives) {

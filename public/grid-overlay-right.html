@@ -122,8 +122,9 @@
             <div class="grid5" id="jeopardyGridOBS"></div>
 
             <div id="activeQuestionOverlay">
+                <div class="q-cat" id="overlayQCat" style="font-family:var(--font-mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--mint); background:var(--onyx-raised-2); border:2px solid var(--onyx-line); padding:6px 16px; margin-bottom:16px; display:inline-block;">KATEGORIA</div>
                 <div class="big-q-text" id="overlayQText">Treść pytania</div>
-                <img id="overlayQImage" src="" style="display:none; max-width:80%; max-height:40vh; border:2px solid var(--onyx-line); margin-bottom: 20px; object-fit: contain;">
+                <img id="overlayQImage" src="" style="display:none; max-width:80%; max-height:40vh; border:2px solid var(--onyx-line); margin-bottom: 20px; object-fit: contain;" onerror="this.style.display='none';">
                 <div id="overlayQAnswers" style="font-family:var(--font-mono); font-size:18px; color:var(--mint); font-weight:700;"></div>
             </div>
         </div>
@@ -158,6 +159,7 @@
         const team1Score = document.getElementById('team1Score');
         const team2Score = document.getElementById('team2Score');
         const activeQuestionOverlay = document.getElementById('activeQuestionOverlay');
+        const overlayQCat = document.getElementById('overlayQCat');
         const overlayQText = document.getElementById('overlayQText');
         const overlayQImage = document.getElementById('overlayQImage');
         const overlayQAnswers = document.getElementById('overlayQAnswers');
@@ -172,12 +174,12 @@
                 if (p.team === 1) {
                     let div = document.createElement('div');
                     div.className = 'team-player red';
-                    div.innerHTML = `<img src="${p.image || '/Images/logo.png'}"> <span>${p.name}</span>`;
+                    div.innerHTML = `<img src="${p.image || '/Images/logo.png'}" onerror="this.src='/Images/logo.png'"> <span>${p.name}</span>`;
                     redTeamPlayers.appendChild(div);
                 } else if (p.team === 2) {
                     let div = document.createElement('div');
                     div.className = 'team-player blue';
-                    div.innerHTML = `<img src="${p.image || '/Images/logo.png'}"> <span>${p.name}</span>`;
+                    div.innerHTML = `<img src="${p.image || '/Images/logo.png'}" onerror="this.src='/Images/logo.png'"> <span>${p.name}</span>`;
                     blueTeamPlayers.appendChild(div);
                 }
             });
@@ -193,6 +195,7 @@
         });
 
         socket.on('displayGridQuestion', (qData) => {
+            if (overlayQCat) overlayQCat.textContent = qData.kategoria || 'Kategoria';
             overlayQText.textContent = qData.pytanie;
             const img = qData.zdjecie || qData.img_url || '';
             if (img) {

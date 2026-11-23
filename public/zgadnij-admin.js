@@ -245,28 +245,37 @@ function updateUI() {
     if (gameState.isSetVisible) {
         visibilityBadge.textContent = "OBS: Widoczny";
         visibilityBadge.classList.add('visible');
-        toggleObsVisibilityBtn.textContent = "👁️ Ukryj z OBS";
-        toggleObsVisibilityBtn.style.background = '#e74c3c';
-        toggleObsVisibilityBtn.style.borderColor = '#e74c3c';
+        toggleObsVisibilityBtn.innerHTML = '<i data-lucide="tv-off"></i> Ukryj z OBS';
+        toggleObsVisibilityBtn.className = 'btn crimson';
+        toggleObsVisibilityBtn.style.flex = '1';
     } else {
         visibilityBadge.textContent = "OBS: Ukryty";
         visibilityBadge.classList.remove('visible');
-        toggleObsVisibilityBtn.textContent = "👁️ Wyślij na OBS";
-        toggleObsVisibilityBtn.style.background = '';
-        toggleObsVisibilityBtn.style.borderColor = '';
+        toggleObsVisibilityBtn.innerHTML = '<i data-lucide="tv"></i> Na OBS';
+        toggleObsVisibilityBtn.className = 'btn mint';
+        toggleObsVisibilityBtn.style.flex = '1';
     }
 
     if (gameState.showAnswers) {
-        showAnswersBtn.textContent = "🙈 Ukryj wszystkie poprawne odpowiedzi";
+        showAnswersBtn.innerHTML = '<i data-lucide="eye-off"></i> Ukryj poprawne odpowiedzi';
+        showAnswersBtn.style.color = 'var(--crimson)';
+        showAnswersBtn.style.borderColor = 'var(--crimson)';
     } else {
-        showAnswersBtn.textContent = "👁️ Wyświetl wszystkie poprawne odpowiedzi";
+        showAnswersBtn.innerHTML = '<i data-lucide="list-checks"></i> Wyświetl poprawne odpowiedzi';
+        showAnswersBtn.style.color = 'var(--mint)';
+        showAnswersBtn.style.borderColor = 'var(--mint)';
     }
 
     if (gameState.showPoints) {
-        showPointsBtn.textContent = "🙈 Ukryj punkty";
+        showPointsBtn.innerHTML = '<i data-lucide="award"></i> Ukryj punkty na OBS';
+        showPointsBtn.style.color = 'var(--paper)';
+        showPointsBtn.style.borderColor = 'var(--onyx-line)';
     } else {
-        showPointsBtn.textContent = "👁️ Pokaż punkty";
+        showPointsBtn.innerHTML = '<i data-lucide="award"></i> Pokaż punkty na OBS';
+        showPointsBtn.style.color = 'var(--cobalt)';
+        showPointsBtn.style.borderColor = 'var(--cobalt)';
     }
+    if (typeof lucide !== 'undefined') lucide.createIcons();
 
     // Active responder
     activeResponderIndicator.textContent = gameState.activeResponder ? `Odpowiada: ${gameState.activeResponder}` : 'Odpowiada: Nikt';
@@ -476,43 +485,6 @@ function renderScoreboardStats() {
         rightCompStat.innerHTML = `<strong>Gracz Prawy: Brak</strong>
                                    <div>Punkty: 0 | (0 dobrze, 0 źle)</div>`;
     }
-}
-
-function renderPlayers() {
-    playersList.innerHTML = '';
-    
-    currentPlayers.forEach(p => {
-        const pts = (gameState.scores && gameState.scores[p.name]) || 0;
-        
-        const row = document.createElement('div');
-        row.className = 'player-item-row';
-        row.draggable = true;
-
-        row.innerHTML = `
-            <div class="player-item-left" style="opacity: ${p.visible !== false ? '1' : '0.4'}">
-                <button class="btn small" style="padding: 2px 6px; font-size: 11px; margin-right: 5px;" onclick="togglePlayerVisibility('${p.id}')">
-                    ${p.visible !== false ? '👁️' : '🙈'}
-                </button>
-                <img src="${p.image}" class="player-item-avatar" alt="${p.name}">
-                <span class="player-item-name">${p.name}</span>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-                <div class="player-item-score" id="score-val-${p.name}">${pts} pkt</div>
-                <button class="btn small minus" style="padding: 2px 6px; font-size: 10px;" onclick="updateScore('${p.name}', -1)">-1</button>
-                <button class="btn small plus" style="padding: 2px 6px; font-size: 10px;" onclick="updateScore('${p.name}', 1)">+1</button>
-            </div>
-        `;
-
-        row.addEventListener('dragstart', () => {
-            draggedPlayerName = p.name;
-        });
-
-        row.addEventListener('dragend', () => {
-            draggedPlayerName = null;
-        });
-
-        playersList.appendChild(row);
-    });
 }
 
 window.togglePlayerVisibility = function(id) {
