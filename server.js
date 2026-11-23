@@ -168,7 +168,26 @@ const io = new Server(server, {
 
 app.use(cors());
 app.use(express.static(path.join(__dirname, 'public')));
-app.use('/sounds', express.static(path.join(__dirname, 'Sound')));
+
+// Obsługa dźwięków oraz aliasów dźwiękowych
+const SOUNDS_DIR = path.join(__dirname, 'Sound');
+const SOUND_ALIASES = {
+    'correct.mp3': 'good anwser.mp3',
+    'good.mp3': 'good anwser.mp3',
+    'whoosh.mp3': 'good anwser.mp3',
+    'drumroll.mp3': 'Win.mp3',
+    'win.mp3': 'Win.mp3'
+};
+app.use(['/sounds', '/Sounds'], (req, res, next) => {
+    const requested = decodeURIComponent(req.path.replace(/^\//, ''));
+    const target = SOUND_ALIASES[requested.toLowerCase()] || requested;
+    const fullPath = path.join(SOUNDS_DIR, target);
+    if (fs.existsSync(fullPath) && !fs.statSync(fullPath).isDirectory()) {
+        return res.sendFile(fullPath);
+    }
+    next();
+});
+app.use(['/sounds', '/Sounds'], express.static(SOUNDS_DIR));
 app.use(express.json());
 
 // Przekierowania dla wygody
@@ -255,9 +274,7 @@ let familiadaState = {
     currentQuestion: null,
     answers: [],
     boardVisible: false,
-    pointPool: 0,
-    teamLeftPlayers: [],
-    teamRightPlayers: []
+    pointPool: 0
 };
 if (fs.existsSync(FAMILIADA_FILE)) {
     try {
@@ -334,23 +351,29 @@ function drawNextPhrase(categoryName) {
     return drawn;
 }
 
-function checkMissingImage(filename) {
+function checkMissingImage(filename, qId) {
     if (!filename) return;
+    if (filename.startsWith('http://') || filename.startsWith('https://')) {
+        // Obraz zewnętrzny - obsługiwany przez imageCache
+        return;
+    }
     const cleanName = filename.replace('img:', '');
     const imgPath = path.join(__dirname, 'public', 'img_cache', cleanName);
     if (!fs.existsSync(imgPath)) {
-        const txtPath = path.join(__dirname, 'missing_images.txt');
+        const logsDir = path.join(__dirname, 'logs');
+        if (!fs.existsSync(logsDir)) fs.mkdirSync(logsDir, { recursive: true });
+        const txtPath = path.join(logsDir, 'missing_images.txt');
         const content = fs.existsSync(txtPath) ? fs.readFileSync(txtPath, 'utf8') : '';
         if (!content.includes(cleanName)) {
             fs.appendFileSync(txtPath, cleanName + '\n');
-            console.warn(`Brak obrazka! Zapisano do txt: ${cleanName}`);
+            console.warn(`Brak obrazka lokalnego! Zapisano do logs/missing_images.txt: ${cleanName}`);
         }
     }
 }
 
 function verifyImages(questions) {
     questions.forEach(q => {
-        if (q.img_url) checkMissingImage(q.img_url);
+        if (q.img_url) checkMissingImage(q.img_url, q.id);
         if (q.warianty) {
             Object.values(q.warianty).forEach(w => {
                 if (w && typeof w === 'string' && w.startsWith('img:')) {
@@ -368,36 +391,39 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });
 
-app.get('/api/questions', (req, res) => {
-    const dir = path.join(__dirname, 'Pytania');
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir);
-
+function loadAllJsonQuestionsFromDir(dirPath) {
     let questionsData = [];
     let allParsedQuestions = [];
-
-    function readQuestionsDir(d) {
+    function scanDir(d) {
         if (!fs.existsSync(d)) return;
         const entries = fs.readdirSync(d, { withFileTypes: true });
-        entries.forEach(entry => {
+        for (const entry of entries) {
             const fullPath = path.join(d, entry.name);
             if (entry.isDirectory()) {
-                readQuestionsDir(fullPath);
+                scanDir(fullPath);
             } else if (entry.name.endsWith('.json')) {
                 try {
                     const content = fs.readFileSync(fullPath, 'utf8');
                     let parsed = JSON.parse(content);
                     if (!Array.isArray(parsed)) parsed = [parsed];
-                    questionsData.push({ file: entry.name, data: parsed });
+                    questionsData.push({ file: entry.name, path: fullPath, data: parsed });
                     allParsedQuestions.push(...parsed);
                 } catch (e) {
-                    questionsData.push({ file: entry.name, error: 'Błąd parsowania JSON' });
+                    questionsData.push({ file: entry.name, path: fullPath, error: 'Błąd parsowania JSON' });
                 }
             }
-        });
+        }
     }
+    scanDir(dirPath);
+    return { questionsData, allParsedQuestions };
+}
+
+app.get('/api/questions', (req, res) => {
+    const dir = path.join(__dirname, 'Pytania');
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 
     try {
-        readQuestionsDir(dir);
+        const { questionsData, allParsedQuestions } = loadAllJsonQuestionsFromDir(dir);
         verifyImages(allParsedQuestions);
         res.json({ files: questionsData, allLoadedQuestions: allParsedQuestions });
     } catch (err) {
@@ -408,63 +434,30 @@ app.get('/api/questions', (req, res) => {
 // Endpoint dedykowany dla Trybu Siatki (Pytania Otwarte i Zdjęcia)
 app.get('/api/grid-questions', (req, res) => {
     const dir = path.join(__dirname, 'Pytania_Grid');
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir); // Automatycznie stworzy nowy folder jeśli nie ma
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 
-    fs.readdir(dir, (err, files) => {
-        if (err) return res.status(500).json({ error: 'Błąd odczytu folderu z pytaniami siatki' });
-
-        const jsonFiles = files.filter(f => f.endsWith('.json'));
-        const questionsData = jsonFiles.map(file => {
-            try {
-                const content = fs.readFileSync(path.join(dir, file), 'utf8');
-                let parsed = JSON.parse(content);
-                // Wymuszenie formy Array nawet jak ktos rzuci pojedynczy json obiekt okienko
-                if (!Array.isArray(parsed)) parsed = [parsed];
-                return { file, data: parsed };
-            } catch (e) {
-                return { file, error: 'Błąd parsowania JSON' };
-            }
-        });
-
-        const allParsedQuestions = questionsData
-            .filter(d => !d.error)
-            .flatMap(d => d.data);
-
+    try {
+        const { questionsData, allParsedQuestions } = loadAllJsonQuestionsFromDir(dir);
         verifyImages(allParsedQuestions);
-
         res.json({ files: questionsData, allLoadedQuestions: allParsedQuestions });
-    });
+    } catch (err) {
+        res.status(500).json({ error: 'Błąd odczytu folderu z pytaniami siatki' });
+    }
 });
 
 // Endpoint dedykowany dla Familiady
 app.get('/api/familiada-questions', (req, res) => {
     const dir = path.join(__dirname, 'Pytania_Familiada');
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 
-    fs.readdir(dir, (err, files) => {
-        if (err) return res.status(500).json({ error: 'Błąd odczytu folderu z pytaniami familiady' });
-
-        const jsonFiles = files.filter(f => f.endsWith('.json'));
-        const questionsData = jsonFiles.map(file => {
-            try {
-                const content = fs.readFileSync(path.join(dir, file), 'utf8');
-                let parsed = JSON.parse(content);
-                if (!Array.isArray(parsed)) parsed = [parsed];
-                return { file, data: parsed };
-            } catch (e) {
-                return { file, error: 'Błąd parsowania JSON' };
-            }
-        });
-
-        const allParsedQuestions = questionsData
-            .filter(d => !d.error)
-            .flatMap(d => d.data);
-
+    try {
+        const { questionsData, allParsedQuestions } = loadAllJsonQuestionsFromDir(dir);
         verifyImages(allParsedQuestions);
-
         familiadaAllQuestions = allParsedQuestions;
-        res.json({ allLoadedQuestions: allParsedQuestions });
-    });
+        res.json({ files: questionsData, allLoadedQuestions: allParsedQuestions });
+    } catch (err) {
+        res.status(500).json({ error: 'Błąd odczytu folderu z pytaniami familiady' });
+    }
 });
 
 // Endpoint zapisujący nowe pytania z Edytora (zapisuje tylko do custom_pytania.json w danym folderze)
@@ -1016,6 +1009,15 @@ io.on('connection', (socket) => {
     // GRID 5x5 Odpowiedź na OBS
     socket.on('showGridCorrectAnswer', (ansText) => {
         io.emit('showGridCorrectAnswerToOBS', ansText);
+        io.emit('displayGridCorrectAnswer', ansText);
+        io.emit('playSound', 'good');
+    });
+
+    socket.on('markGridQuestionsUsed', (questions) => {
+        if (Array.isArray(questions)) {
+            questions.forEach(q => usedQuestions.add(q));
+            io.emit('usedQuestionsUpdate', Array.from(usedQuestions));
+        }
     });
 
     // Pokaż poprawną odpowiedź (Tryb 1)
@@ -1117,11 +1119,6 @@ io.on('connection', (socket) => {
         io.emit('hideGridQuestion');
     });
 
-    socket.on('showGridCorrectAnswer', (ansText) => {
-        io.emit('displayGridCorrectAnswer', ansText);
-        io.emit('playSound', 'good');
-    });
-
     // =============================
     //  FAMILIADA — Socket Events
     // =============================
@@ -1206,19 +1203,6 @@ io.on('connection', (socket) => {
         }
     });
 
-    socket.on('familiadaAddPlayerToTeam', ({ id, name, side }) => {
-        familiadaState.teamLeftPlayers = familiadaState.teamLeftPlayers.filter(p => p.id !== id);
-        familiadaState.teamRightPlayers = familiadaState.teamRightPlayers.filter(p => p.id !== id);
-        
-        if (side === 'left') {
-            familiadaState.teamLeftPlayers.push({ id, name });
-        } else if (side === 'right') {
-            familiadaState.teamRightPlayers.push({ id, name });
-        }
-        saveFamiliada();
-        io.emit('familiadaState', familiadaState);
-    });
-
     socket.on('familiadaResetPoolState', () => {
         familiadaState.pointPool = 0;
         saveFamiliada();
@@ -1255,6 +1239,7 @@ io.on('connection', (socket) => {
     // Podświetlenie drużyny
     socket.on('familiadaHighlightTeam', (side) => {
         io.emit('familiadaHighlightTeam', side);
+        io.emit('familiadaHighlight', side);
     });
 
     // Błąd drużyny

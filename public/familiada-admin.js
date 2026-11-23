@@ -52,6 +52,7 @@ socket.on('familiadaState', (state) => {
     
     updateMistakesDisplay();
     renderAnswers();
+    if (typeof lucide !== 'undefined') lucide.createIcons();
 });
 
 socket.on('stateUpdate', (players) => {
@@ -239,6 +240,7 @@ function initFooterOverlayLinks() {
 
 document.addEventListener('DOMContentLoaded', () => {
     initFooterOverlayLinks();
+    if (typeof lucide !== 'undefined') lucide.createIcons();
     
     document.getElementById('loadQuestionBtn')?.addEventListener('click', () => {
         socket.emit('familiadaLoadQuestion');

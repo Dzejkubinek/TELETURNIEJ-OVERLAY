@@ -80,10 +80,10 @@
     </div>
 
     <!-- Audio -->
-    <audio id="sfxWhoosh" src="/Sounds/whoosh.mp3" preload="auto"></audio>
-    <audio id="sfxCorrect" src="/Sounds/correct.mp3" preload="auto"></audio>
-    <audio id="sfxWrong" src="/Sounds/wrong.mp3" preload="auto"></audio>
-    <audio id="sfxDrumroll" src="/Sounds/drumroll.mp3" preload="auto"></audio>
+    <audio id="sfxWhoosh" src="/sounds/whoosh.mp3" preload="auto"></audio>
+    <audio id="sfxCorrect" src="/sounds/correct.mp3" preload="auto"></audio>
+    <audio id="sfxWrong" src="/sounds/wrong.mp3" preload="auto"></audio>
+    <audio id="sfxDrumroll" src="/sounds/drumroll.mp3" preload="auto"></audio>
 
     <script src="/socket.io/socket.io.js"></script>
     <script>
@@ -117,12 +117,52 @@
         let lastSetId = null;
         let lastOwnerRevealState = false;
 
-        function playSound(audioEl, volume = 0.5, enabled = true) {
-            if(!enabled) return;
-            audioEl.volume = volume;
-            audioEl.currentTime = 0;
-            audioEl.play().catch(e => console.log('Audio error', e));
+        let audioCtx = null;
+        function playSynthFallback(type, volume = 0.5) {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(volume * 0.25, audioCtx.currentTime);
+                if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(784, audioCtx.currentTime + 0.3);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(280, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.35);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+                }
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.36);
+            } catch(e) {}
         }
+
+        function playSound(audioEl, volume = 0.5, enabled = true, synthType = '') {
+            if(!enabled) return;
+            if (audioEl) {
+                audioEl.volume = volume;
+                audioEl.currentTime = 0;
+                audioEl.play().catch(e => {
+                    if (synthType) playSynthFallback(synthType, volume);
+                });
+            } else if (synthType) {
+                playSynthFallback(synthType, volume);
+            }
+        }
+
+        socket.on('zgadnijSoundTriggered', (data) => {
+            if (data && data.type === 'correct') playSound(sfxCorrect, 0.5, true, 'correct');
+            else if (data && data.type === 'roll') playSound(sfxDrumroll, 0.5, true, 'roll');
+            else playSound(sfxWrong, 0.5, true, 'wrong');
+        });
 
         socket.on('zgadnijStateUpdate', (data) => {
             const state = data.state || {};
