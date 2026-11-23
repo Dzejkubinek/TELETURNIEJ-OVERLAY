@@ -392,8 +392,27 @@ function initFooterOverlayLinks() {
     });
 }
 
-document.addEventListener('DOMContentLoaded', initFooterOverlayLinks);
+if (btnCopyOverlay) {
+    btnCopyOverlay.addEventListener('click', () => {
+        const urlToCopy = window.location.origin + '/grid-overlay.html';
+        navigator.clipboard.writeText(urlToCopy).then(() => {
+            const original = btnCopyOverlay.innerHTML;
+            btnCopyOverlay.innerHTML = '<i data-lucide="check"></i> Skopiowano!';
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            setTimeout(() => {
+                btnCopyOverlay.innerHTML = original;
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }, 2000);
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initFooterOverlayLinks();
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+});
 initFooterOverlayLinks();
+if (typeof lucide !== 'undefined') lucide.createIcons();
 
 socket.on('connect', () => {
     socket.emit('requestState');

@@ -4,7 +4,8 @@
   "description": "ETP Games v2.0 - Interaktywny System Teleturniejowy & OBS Overlays",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "test": "node scripts/test.js"
   },
   "keywords": [],
   "author": "",

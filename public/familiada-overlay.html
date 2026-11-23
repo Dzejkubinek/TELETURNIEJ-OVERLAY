@@ -103,12 +103,16 @@
             renderMistakes(state.mistakes || 0, true);
         });
 
-        socket.on('familiadaHighlight', (team) => {
+        function triggerHighlight(team) {
             const el = team === 'left' ? document.getElementById('teamLeftBox') : document.getElementById('teamRightBox');
-            el.classList.remove('active');
-            void el.offsetWidth;
-            el.classList.add('active');
-        });
+            if (el) {
+                el.classList.remove('active');
+                void el.offsetWidth;
+                el.classList.add('active');
+            }
+        }
+        socket.on('familiadaHighlight', triggerHighlight);
+        socket.on('familiadaHighlightTeam', triggerHighlight);
 
         function renderBoard(answers) {
             // Remove all existing answer elements, keep mistakes overlay
@@ -130,6 +134,7 @@
             });
         }
 
+        let mistakeTimeout = null;
         function renderMistakes(count, show) {
             mistakesOverlay.innerHTML = '';
             for(let i=0; i<count; i++){
@@ -139,6 +144,10 @@
 
             if(show && count > 0) {
                 mistakesOverlay.classList.add('show');
+                if (mistakeTimeout) clearTimeout(mistakeTimeout);
+                mistakeTimeout = setTimeout(() => {
+                    mistakesOverlay.classList.remove('show');
+                }, 2000);
             } else {
                 mistakesOverlay.classList.remove('show');
             }
