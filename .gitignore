@@ -1,61 +1,49 @@
-# Dependencies
+# ===== Zależności =====
 node_modules/
 package-lock.json
 
-# Pliki danych sesji / runtime state
-data/*.json
-!data/.gitkeep
-data_*.json
-
-# Logi i pliki tymczasowe
-missing_images.txt
-*.log
-.DS_Store
-scratch/
-
-# Makiety i pliki projektowe designu
-ETP v4 design games.html
-ETP*design*.html
-docs/
-RELEASE_NOTES.md
-RELEASE_NOTES*.md
-
-# Pytania użytkownika (pozostaw wzory / szablony)
-Pytania/*.json
-Pytania/Archive/
-Pytania_Familiada/*.json
-Pytania_Familiada/Archive/
-Pytania_Grid/*.json
-Pytania_Grid/Archive/
-Pytania_Gorace_Krzesla/Archive/
-Pytania_Gorace_Krzesla/*.json
-
-!Pytania/WZOR_*.json
-!Pytania/BAZA_PYTAN_ZDJECIA.json
-!Pytania_Familiada/WZOR_*.json
-!Pytania_Grid/WZOR_*.json
-!Pytania_Gorace_Krzesla/WZOR_*.json
-!Pytania/.gitkeep
-!Pytania_Familiada/.gitkeep
-!Pytania_Grid/.gitkeep
-!Pytania_Gorace_Krzesla/.gitkeep
-
-# Zdjęcia graczy (avatary) - ignoruj produkcyjne
-public/players/*
-!public/players/.gitkeep
-!public/players/Dzejkub.png
-
-# Zestawy Zgadnij Czyje (pozostaw testowe)
-public/sets/*
-!public/sets/Testowa/
-!public/sets/Testowa/**
-!public/sets/.gitkeep
-
-# Cache obrazów OBS
-public/img_cache/*
-!public/img_cache/.gitkeep
-
-# Sekrety / klucze API
+# ===== Sekrety / klucze API =====
 .env
 .env.*
 !.env.example
+
+# ===== Stan gier i logi (tworzone w trakcie działania) =====
+data/*
+!data/.gitkeep
+*.log
+.DS_Store
+
+# ===== Skróty "Z palca" (generowane przy starcie, ścieżki zależą od komputera) =====
+Z palca/
+
+# ===== Dokumenty robocze (makiety, notatki) =====
+docs/*
+!docs/.gitkeep
+
+# ===== Treści rdzenia (content/) — prywatne pliki użytkownika, w repo tylko wzory =====
+content/gracze/*
+!content/gracze/.gitkeep
+!content/gracze/Dzejkub.png
+
+content/pytania/*
+!content/pytania/.gitkeep
+!content/pytania/WZOR_*.json
+!content/pytania/BAZA_PYTAN_ZDJECIA.json
+
+content/obrazki-pytan/*
+!content/obrazki-pytan/.gitkeep
+
+# Dźwięki są częścią aplikacji (w repo)
+
+# ===== Treści gier (games/<gra>/content/) =====
+games/*/content/pytania/*
+!games/*/content/pytania/.gitkeep
+!games/*/content/pytania/WZOR_*.json
+
+games/gorace-krzeslo/content/hasla/*
+!games/gorace-krzeslo/content/hasla/WZOR_HASLA.json
+
+games/zgadnij/content/zestawy/*
+!games/zgadnij/content/zestawy/.gitkeep
+!games/zgadnij/content/zestawy/Testowa/
+!games/zgadnij/content/zestawy/Testowa/**

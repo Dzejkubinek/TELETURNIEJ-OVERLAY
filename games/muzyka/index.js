@@ -10,7 +10,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const musicApi = require('../../lib/musicApi');
+const musicApi = require('./musicApi');
 
 const DEFAULT_STATE = {
     phase: 'idle',          // idle | loading | ready | playing | revealed

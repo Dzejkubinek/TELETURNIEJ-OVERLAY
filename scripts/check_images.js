@@ -1,5 +1,5 @@
 /**
- * Sprawdza zdjęcia we wszystkich bazach pytań (Pytania, Pytania_Grid, Pytania_Familiada) i hasłach Gorących Krzeseł.
+ * Sprawdza zdjęcia we wszystkich bazach pytań (content/pytania oraz games/<gra>/content/pytania) i hasłach Gorących Krzeseł.
  *
  *  - lokalne ścieżki (/img_cache/...) — czy plik istnieje i czy jego zawartość zgadza się z rozszerzeniem
  *    (np. PNG zapisany jako .svg nie wyświetli się w przeglądarce),
@@ -15,15 +15,26 @@ const https = require('https');
 const http = require('http');
 
 const ROOT = path.join(__dirname, '..');
-const PUBLIC = path.join(ROOT, 'public');
+// Adres URL -> folder na dysku (tak jak serwuje je serwer)
+const URL_ROOTS = [
+    ['/img_cache/', path.join(ROOT, 'content', 'obrazki-pytan')],
+    ['/players/', path.join(ROOT, 'content', 'gracze')],
+    ['/sets/', path.join(ROOT, 'games', 'zgadnij', 'content', 'zestawy')],
+    ['/', path.join(ROOT, 'src', 'public')]
+];
+const localPath = (url) => { const [prefix, dir] = URL_ROOTS.find(([p]) => url.startsWith(p)) || URL_ROOTS[URL_ROOTS.length - 1]; return path.join(dir, decodeURIComponent(url.slice(prefix.length))); };
 const CHECK_REMOTE = process.argv.includes('--remote');
-const DIRS = ['Pytania', 'Pytania_Grid', 'Pytania_Familiada'];
+const GAMES_DIR = path.join(ROOT, 'games');
+const DIRS = [
+    path.join(ROOT, 'content', 'pytania'),
+    ...(fs.existsSync(GAMES_DIR) ? fs.readdirSync(GAMES_DIR).map(id => path.join(GAMES_DIR, id, 'content', 'pytania')) : [])
+];
 
 function jsonFiles(dir) {
     if (!fs.existsSync(dir)) return [];
     return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
         const full = path.join(dir, e.name);
-        if (e.isDirectory()) return e.name === 'Archive' ? [] : jsonFiles(full);
+        if (e.isDirectory()) return e.name === 'archiwum' ? [] : jsonFiles(full);
         return e.name.endsWith('.json') ? [full] : [];
     });
 }
@@ -57,7 +68,7 @@ async function main() {
     // Zbierz wszystkie odwołania do zdjęć: [źródło, id, url]
     const refs = [];
     for (const d of DIRS) {
-        for (const file of jsonFiles(path.join(ROOT, d))) {
+        for (const file of jsonFiles(d)) {
             let data;
             try { data = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { continue; }
             const list = Array.isArray(data) ? data : [data];
@@ -67,7 +78,7 @@ async function main() {
             }
         }
     }
-    const hasla = path.join(ROOT, 'Pytania_Gorace_Krzesla', 'hasla.json');
+    const hasla = path.join(GAMES_DIR, 'gorace-krzeslo', 'content', 'hasla', 'hasla.json');
     if (fs.existsSync(hasla)) {
         for (const [cat, items] of Object.entries(JSON.parse(fs.readFileSync(hasla, 'utf8')))) {
             for (const it of items) if (it && typeof it === 'object' && it.image) refs.push(['hasla.json', `${cat} / ${it.text}`, it.image]);
@@ -83,7 +94,7 @@ async function main() {
             await new Promise(r => setTimeout(r, 1000));
             continue;
         }
-        const local = path.join(PUBLIC, url.replace(/^\//, ''));
+        const local = localPath(url);
         if (!fs.existsSync(local)) { console.log(`[BRAK PLIKU] ${src} :: ${id} :: ${url}`); problems++; continue; }
         const expected = EXT_TYPE[path.extname(local).toLowerCase()];
         const actual = sniffType(local);

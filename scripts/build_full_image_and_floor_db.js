@@ -1,6 +1,6 @@
 /**
- * Generator bazy pytań ze zdjęciami (Pytania/BAZA_PYTAN_ZDJECIA.json)
- * oraz kategorii "The Floor" dla Gorących Krzeseł (Pytania_Gorace_Krzesla/hasla.json + WZOR_HASLA.json).
+ * Generator bazy pytań ze zdjęciami (content/pytania/BAZA_PYTAN_ZDJECIA.json)
+ * oraz kategorii "The Floor" dla Gorących Krzeseł (games/gorace-krzeslo/content/hasla/hasla.json + WZOR_HASLA.json).
  *
  * Zasady:
  *  - wyłącznie pytania ABCD i TAK/NIE (żadnych otwartych, żadnych ciekawostek),
@@ -159,7 +159,7 @@ for (const [kategoria, items] of Object.entries(ITEMS)) {
     floorCategories[cat.floor] = [];
 
     for (const [file, correct, wrong, opts = {}] of items) {
-        const imgPath = path.join(ROOT, 'public', 'img_cache', file);
+        const imgPath = path.join(ROOT, 'content', 'obrazki-pytan', file);
         if (!fs.existsSync(imgPath)) {
             console.warn(`[WARN] Brak pliku ${file} — pomijam`);
             continue;
@@ -204,7 +204,7 @@ for (const [kategoria, items] of Object.entries(ITEMS)) {
     }
 }
 
-const imageQuestionsPath = path.join(ROOT, 'Pytania', 'BAZA_PYTAN_ZDJECIA.json');
+const imageQuestionsPath = path.join(ROOT, 'content', 'pytania', 'BAZA_PYTAN_ZDJECIA.json');
 fs.writeFileSync(imageQuestionsPath, JSON.stringify(imageQuestions, null, 2), 'utf8');
 const nAbcd = imageQuestions.filter(q => q.typ === 'ABCD').length;
 console.log(`[OK] Zapisano ${imageQuestions.length} pytań ze zdjęciami (${nAbcd} ABCD + ${imageQuestions.length - nAbcd} TAK/NIE) do BAZA_PYTAN_ZDJECIA.json`);
@@ -212,8 +212,8 @@ console.log(`[OK] Zapisano ${imageQuestions.length} pytań ze zdjęciami (${nAbc
 // ==========================================
 // 2. GORĄCE KRZESŁA - KATEGORIE THE FLOOR
 // ==========================================
-const haslaPath = path.join(ROOT, 'Pytania_Gorace_Krzesla', 'hasla.json');
-const wzorPath = path.join(ROOT, 'Pytania_Gorace_Krzesla', 'WZOR_HASLA.json');
+const haslaPath = path.join(ROOT, 'games', 'gorace-krzeslo', 'content', 'hasla', 'hasla.json');
+const wzorPath = path.join(ROOT, 'games', 'gorace-krzeslo', 'content', 'hasla', 'WZOR_HASLA.json');
 
 function updateHaslaFile(file) {
     let existing = {};

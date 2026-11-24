@@ -1,6 +1,7 @@
 /**
- * Moduł gry "Zgadnij Czyje" — zgadywanie właściciela zestawu (zdjęcia z public/sets).
- * Stan: data/data_zgadnij.json. Zestawy wgrywane przez /api/zgadnij/upload-set.
+ * Moduł gry "Zgadnij Czyje" — zgadywanie właściciela zestawu zdjęć.
+ * Stan: data/data_zgadnij.json. Zestawy: content/zestawy/<kategoria>/<właściciel>__<opis>.<ext>
+ * (serwowane pod /sets/, wgrywane też przez /api/zgadnij/upload-set).
  */
 const fs = require('fs');
 const path = require('path');
@@ -29,12 +30,14 @@ const DEFAULT_STATE = {
 module.exports = function registerZgadnij(ctx) {
     const { app, io, players, bus } = ctx;
     const STATE_FILE = path.join(ctx.dataDir, 'data_zgadnij.json');
-    const SETS_DIR = path.join(ctx.rootDir, 'public', 'sets');
+    const SETS_DIR = path.join(__dirname, 'content', 'zestawy');
+    fs.mkdirSync(SETS_DIR, { recursive: true });
+    ctx.serveStatic('/sets', SETS_DIR);
 
     let state = { ...DEFAULT_STATE, ...ctx.loadJson(STATE_FILE, {}) };
     const save = () => ctx.saveJson(STATE_FILE, state);
 
-    // Zestawy: public/sets/<kategoria>/<właściciel>__<opis>.<ext>
+    // Zestawy: content/zestawy/<kategoria>/<właściciel>__<opis>.<ext>
     function scanSets(dir = SETS_DIR, baseDir = '') {
         let results = [];
         if (!fs.existsSync(dir)) {

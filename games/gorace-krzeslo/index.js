@@ -1,6 +1,6 @@
 /**
  * Moduł gry "Gorące Krzesła" — pojedynek 1v1 na czas, hasła (także ze zdjęciami w formacie The Floor).
- * Stan: data/data_gorace_krzeslo.json, hasła: Pytania_Gorace_Krzesla/hasla.json.
+ * Stan: data/data_gorace_krzeslo.json, hasła: content/hasla/hasla.json (gdy brak — wzór WZOR_HASLA.json).
  */
 const fs = require('fs');
 const path = require('path');
@@ -27,8 +27,9 @@ const DEFAULT_STATE = {
 };
 
 module.exports = function registerGoraceKrzeslo(ctx) {
-    const { app, io, rootDir, players, bus } = ctx;
+    const { app, io, players, bus } = ctx;
     const STATE_FILE = path.join(ctx.dataDir, 'data_gorace_krzeslo.json');
+    const HASLA_DIR = path.join(__dirname, 'content', 'hasla');
 
     let state = { ...DEFAULT_STATE, ...ctx.loadJson(STATE_FILE, {}) };
     // Kara za PAS nie może przetrwać restartu serwera (inaczej przyciski zostałyby zablokowane)
@@ -40,8 +41,8 @@ module.exports = function registerGoraceKrzeslo(ctx) {
     const activeTimer = () => (state.activeTurn === 'A' ? state.timerA : state.timerB);
 
     function loadCategories() {
-        let file = path.join(rootDir, 'Pytania_Gorace_Krzesla', 'hasla.json');
-        if (!fs.existsSync(file)) file = path.join(rootDir, 'Pytania_Gorace_Krzesla', 'Archive', 'hasla.json');
+        let file = path.join(HASLA_DIR, 'hasla.json');
+        if (!fs.existsSync(file)) file = path.join(HASLA_DIR, 'WZOR_HASLA.json');
         return ctx.loadJson(file, {});
     }
 

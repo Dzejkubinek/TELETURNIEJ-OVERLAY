@@ -6,8 +6,8 @@ async function runE2ETest() {
     const fs = require('fs'), os = require('os'), path = require('path');
     process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'etp-e2e-data-'));
     process.on('exit', () => { try { fs.rmSync(process.env.DATA_DIR, { recursive: true, force: true }); } catch (e) {} });
-    require('../server.js');
-    const triviaApi = require('../lib/triviaApi.js');
+    require('../src/server.js');
+    const triviaApi = require('../src/lib/triviaApi.js');
     await new Promise(r => setTimeout(r, 1500));
 
     console.log('--- TEST 1: GET /api/trivia-categories ---');

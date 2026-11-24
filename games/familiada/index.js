@@ -1,6 +1,6 @@
 /**
  * Moduł gry "Familiada" — tablica odpowiedzi, pula punktów, błędy, drużyny z globalnej puli graczy.
- * Stan: data/data_familiada.json, pytania: Pytania_Familiada/.
+ * Stan: data/data_familiada.json, pytania: content/pytania/.
  */
 const path = require('path');
 
@@ -23,7 +23,7 @@ const DEFAULT_STATE = {
 module.exports = function registerFamiliada(ctx) {
     const { app, io, players, bus, questions } = ctx;
     const STATE_FILE = path.join(ctx.dataDir, 'data_familiada.json');
-    const QUESTIONS_DIR = path.join(ctx.rootDir, 'Pytania_Familiada');
+    const QUESTIONS_DIR = path.join(__dirname, 'content', 'pytania');
 
     let state = { ...DEFAULT_STATE, ...ctx.loadJson(STATE_FILE, {}) };
     const update = () => {
@@ -67,7 +67,7 @@ module.exports = function registerFamiliada(ctx) {
         socket.on('familiadaLoadQuestion', () => {
             const all = questions.loadDir(QUESTIONS_DIR).allParsedQuestions.filter(q => q && (q.question || q.pytanie));
             if (all.length === 0) {
-                socket.emit('familiadaError', 'Brak poprawnych pytań w folderze Pytania_Familiada/ !!!');
+                socket.emit('familiadaError', 'Brak poprawnych pytań w folderze games/familiada/content/pytania!');
                 return;
             }
             const q = all[Math.floor(Math.random() * all.length)];

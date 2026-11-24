@@ -1,9 +1,8 @@
 /**
  * Moduł gry "Siatka 5x5" (Grid Jeopardy) — dwie drużyny, kafelki z pytaniami otwartymi i zdjęciami.
- * Stan: data/data_grid.json, pytania: Pytania_Grid/.
+ * Stan: data/data_grid.json, pytania: content/pytania/.
  */
 const path = require('path');
-const { ensureCached } = require('../../lib/imageCache');
 
 const DEFAULT_STATE = {
     teams: {
@@ -16,7 +15,7 @@ const DEFAULT_STATE = {
 module.exports = function registerGrid(ctx) {
     const { app, io, questions } = ctx;
     const STATE_FILE = path.join(ctx.dataDir, 'data_grid.json');
-    const QUESTIONS_DIR = path.join(ctx.rootDir, 'Pytania_Grid');
+    const QUESTIONS_DIR = path.join(__dirname, 'content', 'pytania');
 
     let state = { ...DEFAULT_STATE, ...ctx.loadJson(STATE_FILE, {}) };
     const history = []; // cofanie akcji (tylko w pamięci)
@@ -62,7 +61,7 @@ module.exports = function registerGrid(ctx) {
             if (!questionData) return;
             if (questionData.img_url && questionData.id) {
                 try {
-                    questionData.img_url = await ensureCached(questionData.img_url, questionData.id);
+                    questionData.img_url = await ctx.images.ensureCached(questionData.img_url, questionData.id);
                 } catch (e) {
                     console.error('[GRID] Błąd cache obrazka:', e.message);
                 }

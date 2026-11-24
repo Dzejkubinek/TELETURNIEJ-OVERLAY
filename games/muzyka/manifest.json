@@ -4,6 +4,17 @@
   "order": 60,
   "admin": "/muzyka-admin.html",
   "overlays": [
-    { "name": "Zgadnij Melodię", "url": "/muzyka-overlay.html", "desc": "Płyta, odpowiedzi ABCD i wyniki; odtwarza fragmenty (włącz „Steruj dźwiękiem przez OBS”)" }
+    {
+      "name": "Zgadnij Melodię",
+      "url": "/muzyka-overlay.html",
+      "desc": "Płyta, odpowiedzi ABCD i wyniki; odtwarza fragmenty (włącz „Steruj dźwiękiem przez OBS”)"
+    }
+  ],
+  "content": [
+    {
+      "name": "Zgadnij Melodię - lista artystów",
+      "path": "content",
+      "info": "polskie_hity.json generuje: npm run build:music (listę artystów zmieniasz w scripts/build_music_db.js)."
+    }
   ]
 }

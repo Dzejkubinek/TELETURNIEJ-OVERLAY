@@ -2,7 +2,7 @@
  * imageCache.js — Moduł proxy/cache dla obrazów z Wikimedia Commons
  * 
  * Zamiast przekazywać do OBS bezpośrednie URLe Wikimedia (redirect 302, CORS, 403),
- * pobieramy obraz na dysk do public/img_cache/ i serwujemy lokalnie.
+ * pobieramy obraz na dysk do content/obrazki-pytan/ i serwujemy lokalnie pod /img_cache/.
  */
 
 const fs = require('fs');
@@ -10,7 +10,7 @@ const path = require('path');
 const https = require('https');
 const http = require('http');
 
-const CACHE_DIR = path.resolve(__dirname, '..', 'public', 'img_cache');
+const CACHE_DIR = path.resolve(__dirname, '..', '..', 'content', 'obrazki-pytan');
 
 // Upewnij się że folder istnieje
 if (!fs.existsSync(CACHE_DIR)) {
@@ -202,7 +202,7 @@ async function ensureCached(originalUrl, questionId) {
  * Pre-cache: pobierz wszystkie brakujące obrazy przy starcie serwera
  */
 async function precacheAllImages(questionsDir) {
-    const dir = path.resolve(__dirname, '..', questionsDir);
+    const dir = path.resolve(questionsDir); // ścieżka bezwzględna do folderu z pytaniami
     if (!fs.existsSync(dir)) return;
 
     function getJsonFiles(d) {
@@ -211,7 +211,7 @@ async function precacheAllImages(questionsDir) {
         for (const entry of entries) {
             const fullPath = path.join(d, entry.name);
             if (entry.isDirectory()) {
-                if (entry.name !== 'Archive' && entry.name !== 'node_modules' && !entry.name.startsWith('.')) {
+                if (entry.name !== 'archiwum' && entry.name !== 'node_modules' && !entry.name.startsWith('.')) {
                     results = results.concat(getJsonFiles(fullPath));
                 }
             } else if (entry.name.endsWith('.json')) {

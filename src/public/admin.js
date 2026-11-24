@@ -13,7 +13,7 @@ socket.on('stateUpdate', (players) => {
 
 socket.on('playerError', (msg) => alert(msg));
 
-// Dodawanie gracza (ksywka + zdjęcie) — zapis do public/players przez rdzeń
+// Dodawanie gracza (ksywka + zdjęcie) — zapis do content/gracze przez rdzeń
 const uploadPlayerForm = document.getElementById('uploadPlayerForm');
 if (uploadPlayerForm) {
     uploadPlayerForm.addEventListener('submit', async (e) => {

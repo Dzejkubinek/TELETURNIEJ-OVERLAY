@@ -1,5 +1,5 @@
 /**
- * Buduje bazę polskich artystów dla trybu "Zgadnij Melodię" (Pytania_Audio/polskie_hity.json).
+ * Buduje bazę polskich artystów dla trybu "Zgadnij Melodię" (games/muzyka/content/polskie_hity.json).
  *
  * Dla każdego artysty wyszukuje jego ID w Deezer API (darmowe, bez klucza) i zapisuje je w bazie,
  * żeby w trakcie gry nie trafić na zagranicznego wykonawcę o tej samej nazwie.
@@ -10,9 +10,9 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { deezerGet, getTopTracks } = require('../lib/musicApi');
+const { deezerGet, getTopTracks } = require('../games/muzyka/musicApi');
 
-const OUT = path.join(__dirname, '..', 'Pytania_Audio', 'polskie_hity.json');
+const OUT = path.join(__dirname, '..', 'games', 'muzyka', 'content', 'polskie_hity.json');
 const CHECK = process.argv.includes('--check');
 
 const CATEGORIES = {
