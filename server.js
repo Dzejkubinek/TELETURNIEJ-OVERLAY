@@ -5,6 +5,7 @@ const path = require('path');
 const cors = require('cors');
 const fs = require('fs');
 const { ensureCached, precacheAllImages } = require('./lib/imageCache');
+const triviaApi = require('./lib/triviaApi');
 const multer = require('multer');
 
 // Configure multer storage for Zgadnij mode
@@ -167,7 +168,18 @@ const io = new Server(server, {
 });
 
 app.use(cors());
-app.use(express.static(path.join(__dirname, 'public')));
+
+// Optymalizacja serwowania statycznego i nagłówki cache dla przeglądarki i OBS
+app.use((req, res, next) => {
+    if (req.url.startsWith('/img_cache/') || req.url.startsWith('/Images/') || req.url.startsWith('/sounds/') || req.url.startsWith('/Sounds/')) {
+        res.setHeader('Cache-Control', 'public, max-age=86400, immutable');
+    } else if (req.url.endsWith('.css') || req.url.endsWith('.js')) {
+        res.setHeader('Cache-Control', 'public, max-age=3600');
+    }
+    next();
+});
+
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
 
 // Obsługa dźwięków oraz aliasów dźwiękowych
 const SOUNDS_DIR = path.join(__dirname, 'Sound');
@@ -429,6 +441,74 @@ app.get('/api/questions', (req, res) => {
         res.json({ files: questionsData, allLoadedQuestions: allParsedQuestions });
     } catch (err) {
         res.status(500).json({ error: 'Błąd odczytu folderu z pytaniami' });
+    }
+});
+
+// Endpoint dla kategorii Open Trivia DB
+app.get('/api/trivia-categories', (req, res) => {
+    res.json({ categories: triviaApi.TRIVIA_CATEGORIES });
+});
+
+// Endpoint do losowania i tłumaczenia pytania przez Open Trivia DB + Groq LLM
+app.post('/api/draw-trivia', async (req, res) => {
+    try {
+        const { categoryId, difficulty } = req.body || {};
+        const question = await triviaApi.drawAndTranslate({ categoryId, difficulty });
+        usedQuestions.add(question.id);
+        io.emit('usedQuestionsUpdate', Array.from(usedQuestions));
+        res.json({ success: true, question });
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// Endpoint kategorii pytań ze zdjęciami
+app.get('/api/image-categories', (req, res) => {
+    const dir = path.join(__dirname, 'Pytania');
+    const { allParsedQuestions } = loadAllJsonQuestionsFromDir(dir);
+    const imgQ = allParsedQuestions.filter(q => q.img_url || q.image || q.zdjecie);
+    const catCounts = {};
+    imgQ.forEach(q => {
+        const c = q.kategoria || 'Inne';
+        catCounts[c] = (catCounts[c] || 0) + 1;
+    });
+    res.json({ categories: catCounts, total: imgQ.length });
+});
+
+// Endpoint do losowania pytania ze zdjęciem
+app.post('/api/draw-image-question', async (req, res) => {
+    try {
+        const { kategoria = 'Wszystko', trudnosc = 'Wszystkie' } = req.body || {};
+        const { allParsedQuestions } = loadAllJsonQuestionsFromDir(path.join(__dirname, 'Pytania'));
+        const imagePool = allParsedQuestions.filter(q => q.img_url || q.image || q.zdjecie);
+        let available = imagePool.filter(q =>
+            !usedQuestions.has(q.id) &&
+            (kategoria === 'Wszystko' || q.kategoria === kategoria) &&
+            (trudnosc === 'Wszystkie' || !trudnosc || q.trudnosc === trudnosc)
+        );
+        if (available.length === 0 && trudnosc !== 'Wszystkie') {
+            available = imagePool.filter(q =>
+                !usedQuestions.has(q.id) &&
+                (kategoria === 'Wszystko' || q.kategoria === kategoria)
+            );
+        }
+        if (available.length === 0) {
+            return res.status(404).json({ success: false, error: 'Brak dostępnych pytań ze zdjęciem' });
+        }
+        const drawnQuestion = available[Math.floor(Math.random() * available.length)];
+        usedQuestions.add(drawnQuestion.id);
+        io.emit('usedQuestionsUpdate', Array.from(usedQuestions));
+        if (drawnQuestion.img_url) {
+            const localFile = path.join(__dirname, 'public', drawnQuestion.img_url);
+            if (!fs.existsSync(localFile) && drawnQuestion.remote_url) {
+                try {
+                    drawnQuestion.img_url = await ensureCached(drawnQuestion.remote_url, drawnQuestion.id);
+                } catch (e) {}
+            }
+        }
+        res.json({ success: true, question: drawnQuestion });
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
     }
 });
 
@@ -976,9 +1056,83 @@ io.on('connection', (socket) => {
         socket.emit('questionDrawn', drawnQuestion);
     });
 
+    // Losowanie pytania z Open Trivia DB i tłumaczenie przez Groq AI
+    socket.on('drawQuestionFromApi', async ({ categoryId = 0, difficulty = 'Wszystkie', autoShow = true } = {}) => {
+        try {
+            const drawnQuestion = await triviaApi.drawAndTranslate({ categoryId, difficulty });
+            usedQuestions.add(drawnQuestion.id);
+            io.emit('usedQuestionsUpdate', Array.from(usedQuestions));
+
+            if (autoShow) {
+                io.emit('showQuestion', drawnQuestion);
+                io.emit('displayQuestion', drawnQuestion);
+            }
+
+            // Zwróć pytanie do panelu admina
+            socket.emit('questionDrawn', drawnQuestion);
+        } catch (err) {
+            console.error('[TRIVIA_API] Błąd losowania z API:', err);
+            socket.emit('drawError', `Błąd pobierania pytania z API: ${err.message}`);
+        }
+    });
+
+    // Losowanie pytania ze zdjęciem
+    socket.on('drawImageQuestion', async ({ kategoria = 'Wszystko', trudnosc = 'Wszystkie', autoShow = true } = {}) => {
+        try {
+            const { allParsedQuestions } = loadAllJsonQuestionsFromDir(path.join(__dirname, 'Pytania'));
+            const imagePool = allParsedQuestions.filter(q => q.img_url || q.image || q.zdjecie);
+
+            let available = imagePool.filter(q =>
+                !usedQuestions.has(q.id) &&
+                (kategoria === 'Wszystko' || q.kategoria === kategoria) &&
+                (trudnosc === 'Wszystkie' || !trudnosc || q.trudnosc === trudnosc)
+            );
+
+            if (available.length === 0 && trudnosc !== 'Wszystkie') {
+                available = imagePool.filter(q =>
+                    !usedQuestions.has(q.id) &&
+                    (kategoria === 'Wszystko' || q.kategoria === kategoria)
+                );
+            }
+
+            if (available.length === 0) {
+                socket.emit('drawError', 'Brak pytań ze zdjęciem w tej kategorii (lub wszystkie zostały zużyte)!');
+                return;
+            }
+
+            const randomIndex = Math.floor(Math.random() * available.length);
+            const drawnQuestion = available[randomIndex];
+
+            usedQuestions.add(drawnQuestion.id);
+            io.emit('usedQuestionsUpdate', Array.from(usedQuestions));
+
+            if (drawnQuestion.img_url) {
+                const localFile = path.join(__dirname, 'public', drawnQuestion.img_url);
+                if (!fs.existsSync(localFile) && drawnQuestion.remote_url) {
+                    try {
+                        drawnQuestion.img_url = await ensureCached(drawnQuestion.remote_url, drawnQuestion.id);
+                    } catch (e) {
+                        console.error('[IMG_CACHE] Błąd:', e.message);
+                    }
+                }
+            }
+
+            if (autoShow) {
+                io.emit('showQuestion', drawnQuestion);
+                io.emit('displayQuestion', drawnQuestion);
+            }
+
+            socket.emit('questionDrawn', drawnQuestion);
+        } catch (err) {
+            console.error('[IMAGE_QUESTION] Błąd losowania:', err);
+            socket.emit('drawError', `Błąd losowania pytania ze zdjęciem: ${err.message}`);
+        }
+    });
+
     // Resetowanie pamięci użytych pytań z panelu admina
     socket.on('resetUsedQuestions', () => {
         usedQuestions.clear();
+        triviaApi.clearUsed?.();
         io.emit('usedQuestionsUpdate', Array.from(usedQuestions));
     });
 
@@ -1435,8 +1589,6 @@ server.listen(PORT, async () => {
         }
     }, 1000);
 
-    // Pre-cache obrazów z pytań gridowych w tle
-    console.log('[IMG_CACHE] Rozpoczynam pre-cache obrazów...');
-    await precacheAllImages('Pytania_Grid');
-    console.log('[IMG_CACHE] Pre-cache zakończony.');
+    // Pre-cache obrazów w tle bez blokowania startu serwera
+    precacheAllImages('Pytania').catch(e => console.warn('[IMG_CACHE] Błąd w tle:', e.message));
 });

@@ -23,6 +23,48 @@
         .p-stat .val { font-family: var(--font-display); font-size: 24px; color: var(--bone); line-height:1; font-weight: 700; }
         
         .cat-actions .btn { font-size: 11.5px; padding: 10px 16px; }
+        
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .spin { animation: spin 1s linear infinite; display: inline-block; }
+        .source-tab-btn {
+            background: var(--onyx-raised);
+            border: 2px solid var(--onyx-line);
+            color: var(--paper);
+            padding: 8px 16px;
+            font-family: var(--font-label);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+        }
+        .source-tab-btn:hover {
+            color: var(--bone);
+            border-color: var(--bone);
+        }
+        .source-tab-btn.active {
+            background: var(--mint);
+            color: var(--onyx);
+            border-color: var(--mint);
+            box-shadow: 0 0 15px rgba(23, 217, 160, 0.35);
+        }
+        .api-badge {
+            background: rgba(23, 217, 160, 0.15);
+            border: 1px solid var(--mint);
+            color: var(--mint);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
     </style>
 </head>
 <body>
@@ -93,9 +135,27 @@
     <section class="mod alt">
         <div class="wrap" style="max-width: 1400px;">
             <div class="cat-panel">
-              <div class="head"><i data-lucide="help-circle"></i><h4>Losowanie pytań z kategorii</h4></div>
-              <div class="filters">
-                <div class="field" style="max-width:260px;">
+              <div class="head" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <i data-lucide="help-circle"></i>
+                    <h4 style="margin:0;">Losowanie pytań</h4>
+                </div>
+                <!-- ŹRÓDŁO PYTAŃ: LOKALNE TEKST vs ZE ZDJĘCIAMI vs OPEN TRIVIA + AI -->
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" id="sourceLocalBtn" class="source-tab-btn active">
+                        <i data-lucide="file-text"></i> Pytania Tekstowe
+                    </button>
+                    <button type="button" id="sourceImageBtn" class="source-tab-btn">
+                        <i data-lucide="image"></i> 📸 Pytania ze Zdjęciami
+                    </button>
+                    <button type="button" id="sourceApiBtn" class="source-tab-btn">
+                        <i data-lucide="sparkles"></i> Open Trivia DB + AI
+                    </button>
+                </div>
+              </div>
+
+              <div class="filters" style="display:flex; align-items:flex-end; gap:15px; flex-wrap:wrap;">
+                <div class="field" style="max-width:240px; margin-bottom:0;">
                   <label>Filtruj wg trudności</label>
                   <div class="ddown">
                     <select id="difficultySelect" class="trigger" style="width: 100%; -webkit-appearance: none; appearance: none; cursor:pointer;">
@@ -106,10 +166,37 @@
                     </select>
                   </div>
                 </div>
+
+                <button id="quickRandomBtn" type="button" class="btn mint" style="height:44px; display:inline-flex; align-items:center; gap:8px; font-weight:700;">
+                    <i data-lucide="shuffle"></i> 🎲 Szybkie losowanie
+                </button>
+
+                <label style="display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:12px; color:var(--paper); cursor:pointer; height:44px;">
+                    <input type="checkbox" id="autoShowObsCheck" checked style="accent-color:var(--mint); width:18px; height:18px; cursor:pointer;">
+                    Pokaż od razu na OBS
+                </label>
               </div>
+
+              <!-- Pasek ładowania API -->
+              <div id="apiLoader" style="display:none; padding:14px 20px; margin-bottom:16px; background:rgba(23, 217, 160, 0.08); border:2px solid var(--mint); color:var(--mint); font-family:var(--font-mono); font-size:13px; align-items:center; gap:12px;">
+                  <i data-lucide="loader" class="spin" style="width:20px; height:20px;"></i>
+                  <span>Pobieranie pytania i przetwarzanie przez <b>AI</b>...</span>
+              </div>
+
+              <!-- Siatka kategorii: Pliki lokalne tekstowe -->
               <div class="cat-grid" id="categoryButtons">
                 <!-- Przyciski kategorii wygenerują się tu -->
                 <span style="font-family: var(--font-mono); color: var(--paper); font-size:11px;">Ładowanie danych z plików...</span>
+              </div>
+
+              <!-- Siatka kategorii: Pytania ze zdjęciami -->
+              <div class="cat-grid" id="imageCategoryButtons" style="display:none;">
+                <!-- Przyciski kategorii zdjęciowych -->
+              </div>
+
+              <!-- Siatka kategorii: Open Trivia DB -->
+              <div class="cat-grid" id="apiCategoryButtons" style="display:none;">
+                <!-- Przyciski kategorii API wygenerują się tu -->
               </div>
               
               <div class="cat-actions">
@@ -129,9 +216,11 @@
               </div>
 
               <div class="cat-stats">
-                <div>Pytań w bazie <b id="statTotal">0</b></div>
-                <div>Użytych w sesji <b style="color:var(--crimson);" id="statUsed">0</b></div>
-                <div>Pozostało dostępnych <b id="statLeft">0</b></div>
+                <div id="statBoxTotal">Pytań w bazie <b id="statTotal">0</b></div>
+                <div id="statBoxUsed">Użytych w sesji <b style="color:var(--crimson);" id="statUsed">0</b></div>
+                <div id="statBoxLeft">Pozostało dostępnych <b id="statLeft">0</b></div>
+                <div id="statBoxImages" style="display:none; color:var(--amber);">Dostępnych ze zdjęciami: <b id="statImagesCount">0</b></div>
+                <div id="statBoxApi" style="display:none; color:var(--mint);">Pobranych z API: <b id="statApiCount">0</b></div>
                 <div style="margin-left: 20px;">Liczba graczy: <b id="statPlayerCount">0</b></div>
               </div>
             </div>

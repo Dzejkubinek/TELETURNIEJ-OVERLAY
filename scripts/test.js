@@ -23,6 +23,7 @@ console.log('--- 1. SPRAWDZANIE SKŁADNI JS ---');
 const jsFiles = [
     'server.js',
     'lib/imageCache.js',
+    'lib/triviaApi.js',
     'public/admin.js',
     'public/editor.js',
     'public/familiada-admin.js',
@@ -143,7 +144,8 @@ async function testServer() {
         '/api/questions',
         '/api/grid-questions',
         '/api/familiada-questions',
-        '/api/gorace-krzeslo-categories'
+        '/api/gorace-krzeslo-categories',
+        '/api/trivia-categories'
     ];
 
     for (const urlPath of testUrls) {

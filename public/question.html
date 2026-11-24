@@ -73,6 +73,9 @@
     <div class="question-card" id="qCard">
         <div class="kicker" id="qKicker">KATEGORIA</div>
         <h3 id="qContent">Treść pytania</h3>
+        <div id="qImageBox" style="display:none; margin: 20px auto 10px auto; text-align:center;">
+            <img id="qImage" src="" alt="Zdjęcie do pytania" onerror="this.parentElement.style.display='none'" style="max-height: 440px; max-width: 100%; border: 3px solid var(--amber); border-radius: 4px; box-shadow: var(--shadow-hard-md); object-fit: contain; background: #000; display: inline-block;">
+        </div>
         <div id="qVariants" class="quiz-grid" style="margin-top: 35px;">
             <!-- Warianty generowane tutaj -->
         </div>
@@ -89,6 +92,8 @@
         const qKicker = document.getElementById('qKicker');
         const qContent = document.getElementById('qContent');
         const qVariants = document.getElementById('qVariants');
+        const qImageBox = document.getElementById('qImageBox');
+        const qImage = document.getElementById('qImage');
         const openAnswerBox = document.getElementById('openAnswerBox');
         const openAnswerText = document.getElementById('openAnswerText');
 
@@ -99,6 +104,16 @@
             qKicker.textContent = q.kategoria || 'Wiedza Ogólna';
             qContent.textContent = q.pytanie;
             
+            // Obsługa zdjęcia
+            const imgUrl = q.img_url || q.image || q.zdjecie || '';
+            if (imgUrl) {
+                qImage.src = imgUrl;
+                qImageBox.style.display = 'block';
+            } else {
+                qImage.src = '';
+                qImageBox.style.display = 'none';
+            }
+
             qVariants.innerHTML = '';
             openAnswerBox.style.display = 'none';
             openAnswerText.textContent = '';
@@ -123,6 +138,8 @@
 
         socket.on('hideQuestion', () => {
             qCard.classList.remove('show');
+            if (qImageBox) qImageBox.style.display = 'none';
+            if (qImage) qImage.src = '';
         });
 
         function revealCorrectAnswer(ans) {
