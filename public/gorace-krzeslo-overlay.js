@@ -18,6 +18,13 @@ const obsTimerDisplay = document.getElementById('obsTimerDisplay');
 const obsTimerFill = document.getElementById('obsTimerFill');
 const obsPhraseText = document.getElementById('obsPhraseText');
 
+const obsSkipBanner = document.getElementById('obsSkipBanner');
+const obsSkipAnswer = document.getElementById('obsSkipAnswer');
+const obsPhraseContainer = document.getElementById('obsPhraseContainer');
+const obsPhraseImageBox = document.getElementById('obsPhraseImageBox');
+const obsPhraseImage = document.getElementById('obsPhraseImage');
+const obsPhraseLabel = document.getElementById('obsPhraseLabel');
+
 const obsGameOverScreen = document.getElementById('obsGameOverScreen');
 const obsLoserName = document.getElementById('obsLoserName');
 
@@ -93,7 +100,29 @@ socket.on('goraceKrzesloStateUpdate', (data) => {
 
     // Category & Phrase
     gkCategoryBadge.textContent = `KATEGORIA: ${state.selectedCategory || 'DOWOLNA'}`;
-    obsPhraseText.textContent = state.currentPhrase || 'OCZEKIWANIE NA START...';
+
+    // Obsługa zdjęcia w formacie "The Floor"
+    if (state.currentImage) {
+        obsPhraseImage.src = state.currentImage;
+        obsPhraseImageBox.style.display = 'block';
+        obsPhraseLabel.textContent = 'ROZPOZNAJ ZE ZDJĘCIA (THE FLOOR):';
+    } else {
+        obsPhraseImage.src = '';
+        obsPhraseImageBox.style.display = 'none';
+        obsPhraseLabel.textContent = 'HASŁO DO ODGADNIĘCIA:';
+    }
+
+    // Obsługa 2-sekundowej kary za PAS z ujawnioną odpowiedzią
+    if (state.isSkipping) {
+        obsSkipBanner.classList.remove('hidden');
+        obsSkipAnswer.textContent = state.skippedPhrase || state.currentPhrase || '';
+        obsPhraseContainer.classList.add('skipping-active');
+        obsPhraseText.textContent = state.skippedPhrase || state.currentPhrase || '';
+    } else {
+        obsSkipBanner.classList.add('hidden');
+        obsPhraseContainer.classList.remove('skipping-active');
+        obsPhraseText.textContent = state.currentPhrase || 'OCZEKIWANIE NA START...';
+    }
 
     // Game Over / End Phase (Faza 3)
     if (state.phase === 'ended') {

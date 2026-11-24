@@ -1,3 +1,17 @@
+// Wczytaj zmienne środowiskowe z .env (np. GROQ_API_KEY) — wbudowane w Node 20.12+/22, bez dodatkowych paczek
+try {
+    process.loadEnvFile(require('path').join(__dirname, '.env'));
+} catch (e) {
+    if (e.code !== 'ENOENT') console.warn('[ENV] Nie udało się wczytać .env:', e.message);
+}
+if (!process.env.GROQ_API_KEY) {
+    console.warn('[ENV] Brak GROQ_API_KEY w .env — pytania z Open Trivia DB nie będą tłumaczone przez Groq AI.');
+}
+
+// Katalog stanu gier (testy ustawiają DATA_DIR na katalog tymczasowy, żeby nie nadpisywać prawdziwych danych)
+const DATA_DIR = process.env.DATA_DIR || require('path').join(__dirname, 'data');
+require('fs').mkdirSync(DATA_DIR, { recursive: true });
+
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
@@ -99,7 +113,7 @@ function scanSets(dir, baseDir = '') {
     return results;
 }
 
-const ZGADNIJ_FILE = path.join(__dirname, 'data', 'data_zgadnij.json');
+const ZGADNIJ_FILE = path.join(DATA_DIR, 'data_zgadnij.json');
 let zgadnijState = {
     activeSetId: null,
     isSetVisible: false,
@@ -209,9 +223,9 @@ app.get('/dashboard', (req, res) => {
 app.get('/admin', (req, res) => {
     res.redirect('/admin.html');
 });
-const PLAYERS_FILE = path.join(__dirname, 'data', 'data_players.json');
-const GRID_FILE = path.join(__dirname, 'data', 'data_grid.json');
-const FAMILIADA_FILE = path.join(__dirname, 'data', 'data_familiada.json');
+const PLAYERS_FILE = path.join(DATA_DIR, 'data_players.json');
+const GRID_FILE = path.join(DATA_DIR, 'data_grid.json');
+const FAMILIADA_FILE = path.join(DATA_DIR, 'data_familiada.json');
 let players = {};
 
 function syncAndGetPlayers() {
@@ -303,7 +317,7 @@ function saveFamiliada() {
     fs.writeFileSync(FAMILIADA_FILE, JSON.stringify(familiadaState, null, 2), 'utf8');
 }
 
-const GORACE_KRZESLO_FILE = path.join(__dirname, 'data', 'data_gorace_krzeslo.json');
+const GORACE_KRZESLO_FILE = path.join(DATA_DIR, 'data_gorace_krzeslo.json');
 let goraceKrzesloState = {
     phase: 'setup', // 'setup', 'active', 'ended'
     playerA: { id: 'p1', name: 'GRACZ A', image: '/Images/logo.png' },
@@ -317,6 +331,9 @@ let goraceKrzesloState = {
     resetTimerOnSkip: false,
     selectedCategory: 'Popkultura i Film',
     currentPhrase: '',
+    currentImage: null,
+    isSkipping: false,
+    skippedPhrase: null,
     usedPhrases: [],
     loser: null,
     overlayVisible: true
@@ -325,10 +342,15 @@ let goraceKrzesloState = {
 if (fs.existsSync(GORACE_KRZESLO_FILE)) {
     try {
         goraceKrzesloState = JSON.parse(fs.readFileSync(GORACE_KRZESLO_FILE, 'utf8'));
+        // Kara za PAS nie może przetrwać restartu serwera (inaczej przyciski zostałyby zablokowane)
+        goraceKrzesloState.isSkipping = false;
+        goraceKrzesloState.skippedPhrase = null;
     } catch (e) {
         console.error("Błąd przy ładowaniu zapisu Gorącego Krzesła.", e);
     }
 }
+
+let gkSkipToken = 0;
 
 function saveGoraceKrzeslo() {
     fs.writeFileSync(GORACE_KRZESLO_FILE, JSON.stringify(goraceKrzesloState, null, 2), 'utf8');
@@ -354,14 +376,28 @@ function drawNextPhrase(categoryName) {
     const pool = categories[categoryName] || [];
     if (pool.length === 0) return "Brak haseł w kategorii";
 
-    const available = pool.filter(p => !goraceKrzesloState.usedPhrases.includes(p));
+    const getPhraseKey = (p) => (typeof p === 'object' && p !== null) ? (p.text || p.haslo || JSON.stringify(p)) : p;
+
+    const available = pool.filter(p => !goraceKrzesloState.usedPhrases.includes(getPhraseKey(p)));
     if (available.length === 0) {
         goraceKrzesloState.usedPhrases = [];
-        return pool[Math.floor(Math.random() * pool.length)];
+        const drawn = pool[Math.floor(Math.random() * pool.length)];
+        goraceKrzesloState.usedPhrases.push(getPhraseKey(drawn));
+        return drawn;
     }
     const drawn = available[Math.floor(Math.random() * available.length)];
-    goraceKrzesloState.usedPhrases.push(drawn);
+    goraceKrzesloState.usedPhrases.push(getPhraseKey(drawn));
     return drawn;
+}
+
+function setDrawnPhrase(drawn) {
+    if (typeof drawn === 'object' && drawn !== null) {
+        goraceKrzesloState.currentPhrase = drawn.text || drawn.haslo || '';
+        goraceKrzesloState.currentImage = drawn.image || drawn.img || drawn.img_url || null;
+    } else {
+        goraceKrzesloState.currentPhrase = drawn || '';
+        goraceKrzesloState.currentImage = null;
+    }
 }
 
 function checkMissingImage(filename, qId) {
@@ -370,7 +406,7 @@ function checkMissingImage(filename, qId) {
         // Obraz zewnętrzny - obsługiwany przez imageCache
         return;
     }
-    const cleanName = filename.replace('img:', '');
+    const cleanName = filename.replace('img:', '').replace(/^(\/)?img_cache\//, '').replace(/^\//, '');
     const imgPath = path.join(__dirname, 'public', 'img_cache', cleanName);
     if (!fs.existsSync(imgPath)) {
         const logsDir = path.join(__dirname, 'logs');
@@ -669,7 +705,7 @@ io.on('connection', (socket) => {
 
     socket.on('zgadnijSetActiveSet', (setId) => {
         zgadnijState.activeSetId = setId;
-        zgadnijState.isSetVisible = false;
+        // Widoczność w OBS bez zmian — nowy zestaw zostaje na ekranie i od razu jest rozmyty
         zgadnijState.isRevealed = false;
         zgadnijState.showAnswers = false; // also hide answers for the new set by default
         zgadnijState.isBlurred = true;
@@ -846,20 +882,6 @@ io.on('connection', (socket) => {
         broadcastZgadnijState();
     });
 
-    socket.on('zgadnijSetScore', ({ playerName, score }) => {
-        zgadnijState.scores[playerName] = score;
-        saveZgadnij();
-        
-        const key = playerName.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-        if (players[key]) {
-            players[key].points = score;
-            savePlayers();
-            io.emit('stateUpdate', players);
-        }
-        
-        broadcastZgadnijState();
-    });
-
     socket.on('zgadnijRescanFiles', () => {
         syncAndGetPlayers();
         io.emit('stateUpdate', players);
@@ -898,24 +920,6 @@ io.on('connection', (socket) => {
         zgadnijState.soundVolume = volume;
         saveZgadnij();
         broadcastZgadnijState();
-    });
-
-    socket.on('setPlayer', (data) => {
-        const { id, name, points = 0, lives = 3 } = data;
-        
-        const existingPlayer = Object.values(players).find(p => p.name.toLowerCase() === name.toLowerCase());
-        if (existingPlayer && existingPlayer.id !== id) {
-            socket.emit('playerError', 'Gracz o tym nicku już istnieje w puli!');
-            return;
-        }
-
-        if (!players[id]) {
-            players[id] = { id, name, points, lives, team: 0 }; // 0 - bez drużyny, 1 - czerwona, 2 - niebieska
-        } else {
-            if (name !== undefined) players[id].name = name;
-        }
-        savePlayers();
-        io.emit('stateUpdate', players);
     });
 
     // Przypisanie gracza do drużyny (Siatka ETP)
@@ -958,18 +962,6 @@ io.on('connection', (socket) => {
             saveFamiliada();
             io.emit('familiadaState', familiadaState);
         }
-    });
-
-    // Reset graczy i punktów
-    socket.on('resetPlayers', () => {
-        players = {};
-        savePlayers();
-        io.emit('stateUpdate', players);
-        
-        familiadaState.teamLeftPlayers = [];
-        familiadaState.teamRightPlayers = [];
-        saveFamiliada();
-        io.emit('familiadaState', familiadaState);
     });
 
     // Wypisanie gracza ze wszystkich drużyn ręcznie
@@ -1021,7 +1013,6 @@ io.on('connection', (socket) => {
     // Wysłanie pytania do OBS
     socket.on('showQuestion', (questionData) => {
         io.emit('showQuestion', questionData);
-        io.emit('displayQuestion', questionData);
     });
 
     // Losowanie pytania z danej kategorii i wysyłanie na strumyk
@@ -1046,7 +1037,6 @@ io.on('connection', (socket) => {
         usedQuestions.add(drawnQuestion.id);
         io.emit('usedQuestionsUpdate', Array.from(usedQuestions));
         io.emit('showQuestion', drawnQuestion);
-        io.emit('displayQuestion', drawnQuestion);
 
         if (drawnQuestion.audio) {
             io.emit('playCustomSound', drawnQuestion.audio);
@@ -1065,7 +1055,6 @@ io.on('connection', (socket) => {
 
             if (autoShow) {
                 io.emit('showQuestion', drawnQuestion);
-                io.emit('displayQuestion', drawnQuestion);
             }
 
             // Zwróć pytanie do panelu admina
@@ -1119,7 +1108,6 @@ io.on('connection', (socket) => {
 
             if (autoShow) {
                 io.emit('showQuestion', drawnQuestion);
-                io.emit('displayQuestion', drawnQuestion);
             }
 
             socket.emit('questionDrawn', drawnQuestion);
@@ -1170,7 +1158,6 @@ io.on('connection', (socket) => {
     // GRID 5x5 Odpowiedź na OBS
     socket.on('showGridCorrectAnswer', (ansText) => {
         io.emit('showGridCorrectAnswerToOBS', ansText);
-        io.emit('displayGridCorrectAnswer', ansText);
         io.emit('playSound', 'good');
     });
 
@@ -1389,14 +1376,26 @@ io.on('connection', (socket) => {
     });
 
     // Pokaż/Ukryj planszę na OBS
+    // Overlay czyta boardVisible ze stanu — trzeba rozesłać cały stan, samo zdarzenie nie wystarczy
     socket.on('familiadaShowBoard', () => {
         familiadaState.boardVisible = true;
-        io.emit('familiadaShow');
+        saveFamiliada();
+        io.emit('familiadaState', familiadaState);
     });
 
     socket.on('familiadaHideBoard', () => {
         familiadaState.boardVisible = false;
-        io.emit('familiadaHide');
+        saveFamiliada();
+        io.emit('familiadaState', familiadaState);
+    });
+
+    // Dźwięki wywoływane z paneli (np. FANFARY w panelu głównym, potwierdzenie w edytorze) -> odtwarzacz audio.html w OBS
+    socket.on('playSound', (type) => {
+        if (typeof type === 'string' && /^[\w-]{1,32}$/.test(type)) io.emit('playSound', type);
+    });
+    socket.on('playCustomSound', (filename) => {
+        // Tylko nazwa pliku z folderu Sound (bez ścieżek)
+        if (typeof filename === 'string' && /^[\w .()-]{1,100}\.(mp3|wav|ogg)$/i.test(filename)) io.emit('playCustomSound', filename);
     });
 
     // Podświetlenie drużyny
@@ -1453,10 +1452,12 @@ io.on('connection', (socket) => {
         goraceKrzesloState.timerRunning = true;
         goraceKrzesloState.activeTurn = 'A';
         goraceKrzesloState.loser = null;
+        goraceKrzesloState.isSkipping = false;
+        goraceKrzesloState.skippedPhrase = null;
         goraceKrzesloState.timerA = goraceKrzesloState.roundTimeLimit;
         goraceKrzesloState.timerB = goraceKrzesloState.roundTimeLimit;
         goraceKrzesloState.currentTimer = goraceKrzesloState.roundTimeLimit;
-        goraceKrzesloState.currentPhrase = drawNextPhrase(goraceKrzesloState.selectedCategory);
+        setDrawnPhrase(drawNextPhrase(goraceKrzesloState.selectedCategory));
         
         saveGoraceKrzeslo();
         broadcastGoraceKrzesloState();
@@ -1464,10 +1465,10 @@ io.on('connection', (socket) => {
     });
 
     socket.on('goraceKrzesloPassTurn', () => {
-        if (goraceKrzesloState.phase !== 'active') return;
+        if (goraceKrzesloState.phase !== 'active' || goraceKrzesloState.isSkipping) return;
         
         // Zgadł / Przekaż turę: losuj nowe hasło, zmień turę A<->B, zostaw timer następnego gracza z jego zapisanym czasem
-        goraceKrzesloState.currentPhrase = drawNextPhrase(goraceKrzesloState.selectedCategory);
+        setDrawnPhrase(drawNextPhrase(goraceKrzesloState.selectedCategory));
         goraceKrzesloState.activeTurn = goraceKrzesloState.activeTurn === 'A' ? 'B' : 'A';
         goraceKrzesloState.currentTimer = goraceKrzesloState.activeTurn === 'A' ? goraceKrzesloState.timerA : goraceKrzesloState.timerB;
         
@@ -1477,49 +1478,41 @@ io.on('connection', (socket) => {
     });
 
     socket.on('goraceKrzesloSkipPhrase', () => {
-        if (goraceKrzesloState.phase !== 'active') return;
+        if (goraceKrzesloState.phase !== 'active' || goraceKrzesloState.isSkipping) return;
         
-        // Pomiń hasło: losuj nowe hasło, tura zostaje u tego samego gracza
-        goraceKrzesloState.currentPhrase = drawNextPhrase(goraceKrzesloState.selectedCategory);
-        if (goraceKrzesloState.resetTimerOnSkip) {
-            if (goraceKrzesloState.activeTurn === 'A') {
-                goraceKrzesloState.timerA = goraceKrzesloState.roundTimeLimit;
+        // Pomiń hasło (kara 2 sekundy z ujawnioną odpowiedzią na ekranie, czas gracza DALEJ BIEGNIE)
+        goraceKrzesloState.isSkipping = true;
+        goraceKrzesloState.skippedPhrase = goraceKrzesloState.currentPhrase;
+        const skipToken = ++gkSkipToken;
+
+        io.emit('playSound', 'wrong');
+        saveGoraceKrzeslo();
+        broadcastGoraceKrzesloState();
+
+        setTimeout(() => {
+            // Ignoruj przeterminowany timeout (np. reset/nowa runda w trakcie 2 s)
+            if (skipToken !== gkSkipToken || !goraceKrzesloState.isSkipping) return;
+            if (goraceKrzesloState.phase === 'active') {
+                goraceKrzesloState.isSkipping = false;
+                goraceKrzesloState.skippedPhrase = null;
+                setDrawnPhrase(drawNextPhrase(goraceKrzesloState.selectedCategory));
+                
+                if (goraceKrzesloState.resetTimerOnSkip) {
+                    if (goraceKrzesloState.activeTurn === 'A') {
+                        goraceKrzesloState.timerA = goraceKrzesloState.roundTimeLimit;
+                    } else {
+                        goraceKrzesloState.timerB = goraceKrzesloState.roundTimeLimit;
+                    }
+                }
+                goraceKrzesloState.currentTimer = goraceKrzesloState.activeTurn === 'A' ? goraceKrzesloState.timerA : goraceKrzesloState.timerB;
+                
+                saveGoraceKrzeslo();
+                broadcastGoraceKrzesloState();
             } else {
-                goraceKrzesloState.timerB = goraceKrzesloState.roundTimeLimit;
+                goraceKrzesloState.isSkipping = false;
+                goraceKrzesloState.skippedPhrase = null;
             }
-        }
-        goraceKrzesloState.currentTimer = goraceKrzesloState.activeTurn === 'A' ? goraceKrzesloState.timerA : goraceKrzesloState.timerB;
-        
-        saveGoraceKrzeslo();
-        broadcastGoraceKrzesloState();
-    });
-
-    socket.on('goraceKrzesloTimerTick', () => {
-        if (!goraceKrzesloState.timerRunning || goraceKrzesloState.phase !== 'active') return;
-        
-        if (goraceKrzesloState.activeTurn === 'A') {
-            if (goraceKrzesloState.timerA > 0) goraceKrzesloState.timerA--;
-            if (goraceKrzesloState.timerA <= 0) {
-                goraceKrzesloState.timerA = 0;
-                goraceKrzesloState.timerRunning = false;
-                goraceKrzesloState.phase = 'ended';
-                goraceKrzesloState.loser = 'A';
-                io.emit('playSound', 'death');
-            }
-        } else {
-            if (goraceKrzesloState.timerB > 0) goraceKrzesloState.timerB--;
-            if (goraceKrzesloState.timerB <= 0) {
-                goraceKrzesloState.timerB = 0;
-                goraceKrzesloState.timerRunning = false;
-                goraceKrzesloState.phase = 'ended';
-                goraceKrzesloState.loser = 'B';
-                io.emit('playSound', 'death');
-            }
-        }
-        goraceKrzesloState.currentTimer = goraceKrzesloState.activeTurn === 'A' ? goraceKrzesloState.timerA : goraceKrzesloState.timerB;
-
-        saveGoraceKrzeslo();
-        broadcastGoraceKrzesloState();
+        }, 2000);
     });
 
     socket.on('goraceKrzesloPauseTimer', () => {
@@ -1532,10 +1525,13 @@ io.on('connection', (socket) => {
         goraceKrzesloState.phase = 'setup';
         goraceKrzesloState.timerRunning = false;
         goraceKrzesloState.loser = null;
+        goraceKrzesloState.isSkipping = false;
+        goraceKrzesloState.skippedPhrase = null;
         goraceKrzesloState.timerA = goraceKrzesloState.roundTimeLimit;
         goraceKrzesloState.timerB = goraceKrzesloState.roundTimeLimit;
         goraceKrzesloState.currentTimer = goraceKrzesloState.roundTimeLimit;
         goraceKrzesloState.currentPhrase = '';
+        goraceKrzesloState.currentImage = null;
         saveGoraceKrzeslo();
         broadcastGoraceKrzesloState();
     });
@@ -1550,6 +1546,16 @@ io.on('connection', (socket) => {
         console.log('Klient odłączony:', socket.id);
     });
 });
+
+// ===== MODUŁY GIER (samodzielne, łączy je tylko wspólna pula graczy) =====
+const gameContext = {
+    app,
+    io,
+    dataDir: DATA_DIR,
+    getPlayers: () => players,
+    savePlayers
+};
+require('./games/muzyka')(gameContext);
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, async () => {

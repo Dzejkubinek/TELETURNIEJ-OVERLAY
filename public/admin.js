@@ -1,7 +1,5 @@
 const socket = io();
 const playersGrid = document.getElementById('playersGrid');
-const addPlayerBtn = document.getElementById('addPlayerBtn');
-const playerNameInput = document.getElementById('playerName');
 const spinWheelBtn = document.getElementById('spinWheelBtn');
 const rouletteResult = document.getElementById('rouletteResult');
 const rouletteWinnerName = document.getElementById('rouletteWinnerName');
@@ -12,6 +10,8 @@ socket.on('stateUpdate', (players) => {
     playersData = players;
     renderPlayers();
 });
+
+socket.on('playerError', (msg) => alert(msg));
 
 if (spinWheelBtn) {
     spinWheelBtn.addEventListener('click', () => {
@@ -29,16 +29,6 @@ socket.on('runPlayerRoulette', (data) => {
         }, 6000);
     }
 });
-
-if (addPlayerBtn) {
-    addPlayerBtn.addEventListener('click', () => {
-        const name = playerNameInput.value.trim();
-        if (!name) return alert('Wpisz nazwę gracza!');
-        const id = name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-        socket.emit('setPlayer', { id, name, points: 0, lives: 3 });
-        playerNameInput.value = '';
-    });
-}
 
 window.updatePoints = function(btn, delta) {
     const card = btn.closest('.player-card');

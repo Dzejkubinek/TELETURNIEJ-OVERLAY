@@ -5,7 +5,11 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node scripts/test.js"
+    "test": "node scripts/test.js",
+    "test:trivia": "node scripts/test_trivia_e2e.js",
+    "check:images": "node scripts/check_images.js",
+    "build:images": "node scripts/build_full_image_and_floor_db.js",
+    "build:music": "node scripts/build_music_db.js"
   },
   "keywords": [],
   "author": "",
@@ -15,5 +19,8 @@
     "express": "^5.2.1",
     "multer": "^1.4.5-lts.1",
     "socket.io": "^4.8.3"
+  },
+  "engines": {
+    "node": ">=20.12"
   }
 }

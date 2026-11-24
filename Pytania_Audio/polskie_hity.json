@@ -1,0 +1,403 @@
+{
+  "_info": "Baza polskich artystów dla trybu Zgadnij Melodię. Generowana przez scripts/build_music_db.js — edytuj listę tam.",
+  "categories": {
+    "Klasyka PRL": [
+      {
+        "name": "Czesław Niemen",
+        "deezerId": 4328841
+      },
+      {
+        "name": "Maryla Rodowicz",
+        "deezerId": 78459
+      },
+      {
+        "name": "Perfect",
+        "deezerId": 156148
+      },
+      {
+        "name": "Lady Pank",
+        "deezerId": 1424511
+      },
+      {
+        "name": "Budka Suflera",
+        "deezerId": 242825
+      },
+      {
+        "name": "Republika",
+        "deezerId": 240909
+      },
+      {
+        "name": "Kombi",
+        "deezerId": 75653
+      },
+      {
+        "name": "Maanam",
+        "deezerId": 211151
+      },
+      {
+        "name": "Krzysztof Krawczyk",
+        "deezerId": 1399641
+      },
+      {
+        "name": "Anna Jantar",
+        "deezerId": 4095250
+      },
+      {
+        "name": "Czerwone Gitary",
+        "deezerId": 243156
+      },
+      {
+        "name": "Skaldowie",
+        "deezerId": 4095235
+      },
+      {
+        "name": "Bajm",
+        "deezerId": 795531
+      },
+      {
+        "name": "Lombard",
+        "deezerId": 245188
+      },
+      {
+        "name": "Seweryn Krajewski",
+        "deezerId": 1043160
+      },
+      {
+        "name": "Urszula",
+        "deezerId": 384234
+      },
+      {
+        "name": "Dżem",
+        "deezerId": 210655
+      },
+      {
+        "name": "Wanda i Banda",
+        "deezerId": 5376596
+      },
+      {
+        "name": "Irena Santor",
+        "deezerId": 1041278
+      },
+      {
+        "name": "Krzysztof Klenczon",
+        "deezerId": 4128212
+      },
+      {
+        "name": "Zbigniew Wodecki",
+        "deezerId": 1701099
+      }
+    ],
+    "Lata 90 i 2000": [
+      {
+        "name": "Kult",
+        "deezerId": 13754
+      },
+      {
+        "name": "T.Love",
+        "deezerId": 214946
+      },
+      {
+        "name": "Hey",
+        "deezerId": 244210
+      },
+      {
+        "name": "Myslovitz",
+        "deezerId": 15996
+      },
+      {
+        "name": "Varius Manx",
+        "deezerId": 215319
+      },
+      {
+        "name": "Ich Troje",
+        "deezerId": 9624
+      },
+      {
+        "name": "Wilki",
+        "deezerId": 210683
+      },
+      {
+        "name": "Kayah",
+        "deezerId": 78441
+      },
+      {
+        "name": "Edyta Górniak",
+        "deezerId": 243492
+      },
+      {
+        "name": "Feel",
+        "deezerId": 382667181
+      },
+      {
+        "name": "Golec uOrkiestra",
+        "deezerId": 4924640
+      },
+      {
+        "name": "Virgin",
+        "deezerId": 3637
+      },
+      {
+        "name": "Sistars",
+        "deezerId": 66175
+      },
+      {
+        "name": "Kasia Kowalska",
+        "deezerId": 75308
+      },
+      {
+        "name": "Andrzej Piaseczny",
+        "deezerId": 247317
+      },
+      {
+        "name": "Łzy",
+        "deezerId": 14872027
+      },
+      {
+        "name": "Enej",
+        "deezerId": 1584266
+      },
+      {
+        "name": "Kasia Cerekwicka",
+        "deezerId": 78463
+      },
+      {
+        "name": "Blue Café",
+        "deezerId": 210644
+      },
+      {
+        "name": "Ania Dąbrowska",
+        "deezerId": 14003
+      },
+      {
+        "name": "Strachy na Lachy",
+        "deezerId": 261578
+      }
+    ],
+    "Współczesny pop": [
+      {
+        "name": "Dawid Podsiadło",
+        "deezerId": 7872340
+      },
+      {
+        "name": "sanah",
+        "deezerId": 2051671
+      },
+      {
+        "name": "Daria Zawiałow",
+        "deezerId": 6047108
+      },
+      {
+        "name": "Kwiat Jabłoni",
+        "deezerId": 52786862
+      },
+      {
+        "name": "Ralph Kaminski",
+        "deezerId": 10104196
+      },
+      {
+        "name": "Margaret",
+        "deezerId": 870388
+      },
+      {
+        "name": "Brodka",
+        "deezerId": 3638
+      },
+      {
+        "name": "Sylwia Grzeszczak",
+        "deezerId": 1362947
+      },
+      {
+        "name": "Viki Gabor",
+        "deezerId": 59956612
+      },
+      {
+        "name": "Kortez",
+        "deezerId": 3266441
+      },
+      {
+        "name": "Organek",
+        "deezerId": 7118907
+      },
+      {
+        "name": "Krzysztof Zalewski",
+        "deezerId": 5323661
+      },
+      {
+        "name": "Mrozu",
+        "deezerId": 903431
+      },
+      {
+        "name": "Natalia Szroeder",
+        "deezerId": 3614631
+      },
+      {
+        "name": "Michał Szpak",
+        "deezerId": 10196508
+      },
+      {
+        "name": "Doda",
+        "deezerId": 76577
+      },
+      {
+        "name": "Ania Karwan",
+        "deezerId": 11907351
+      },
+      {
+        "name": "Vito Bambino",
+        "deezerId": 54499262
+      },
+      {
+        "name": "Bovska",
+        "deezerId": 9903768
+      }
+    ],
+    "Polski rap": [
+      {
+        "name": "Taco Hemingway",
+        "deezerId": 8090229
+      },
+      {
+        "name": "Quebonafide",
+        "deezerId": 5097020
+      },
+      {
+        "name": "Mata",
+        "deezerId": 353802652
+      },
+      {
+        "name": "O.S.T.R.",
+        "deezerId": 904049
+      },
+      {
+        "name": "Paktofonika",
+        "deezerId": 8200
+      },
+      {
+        "name": "Sokół",
+        "deezerId": 2303061
+      },
+      {
+        "name": "Peja",
+        "deezerId": 444176
+      },
+      {
+        "name": "Pezet",
+        "deezerId": 536146
+      },
+      {
+        "name": "Białas",
+        "deezerId": 5811153
+      },
+      {
+        "name": "Kizo",
+        "deezerId": 6576677
+      },
+      {
+        "name": "Bedoes 2115",
+        "deezerId": 187799287
+      },
+      {
+        "name": "Sobel",
+        "deezerId": 4965552
+      },
+      {
+        "name": "Young Leosia",
+        "deezerId": 102537842
+      },
+      {
+        "name": "Żabson",
+        "deezerId": 6262786
+      },
+      {
+        "name": "Szpaku",
+        "deezerId": 13956015
+      },
+      {
+        "name": "Tede",
+        "deezerId": 4095482
+      },
+      {
+        "name": "Kękę",
+        "deezerId": 5333409
+      },
+      {
+        "name": "Malik Montana",
+        "deezerId": 11270412
+      },
+      {
+        "name": "Paluch",
+        "deezerId": 4231291
+      },
+      {
+        "name": "Otsochodzi",
+        "deezerId": 7858492
+      },
+      {
+        "name": "Oki",
+        "deezerId": 12552
+      }
+    ],
+    "Disco polo": [
+      {
+        "name": "Akcent",
+        "deezerId": 86140602
+      },
+      {
+        "name": "Boys",
+        "deezerId": 191525
+      },
+      {
+        "name": "Weekend",
+        "deezerId": 5832867
+      },
+      {
+        "name": "Top One",
+        "deezerId": 1158465
+      },
+      {
+        "name": "Classic",
+        "deezerId": 249171
+      },
+      {
+        "name": "Piękni i Młodzi",
+        "deezerId": 5227300
+      },
+      {
+        "name": "Skaner",
+        "deezerId": 5547631
+      },
+      {
+        "name": "Bayer Full",
+        "deezerId": 3822571
+      },
+      {
+        "name": "Exaited",
+        "deezerId": 2379911
+      },
+      {
+        "name": "Power Play",
+        "deezerId": 101629
+      },
+      {
+        "name": "Defis",
+        "deezerId": 7964764
+      },
+      {
+        "name": "After Party",
+        "deezerId": 398401
+      },
+      {
+        "name": "Mig",
+        "deezerId": 120005552
+      },
+      {
+        "name": "Skolim",
+        "deezerId": 13941819
+      },
+      {
+        "name": "Łobuzy",
+        "deezerId": 8409174
+      }
+    ]
+  }
+}

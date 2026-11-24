@@ -9,7 +9,7 @@ Całość została zaprojektowana w nowoczesnym stylu **ETP Design System v4** (
 ## 🚀 Szybki Start
 
 ### Wymagania
-* [Node.js](https://nodejs.org/) (wersja 18+ lub nowsza)
+* [Node.js](https://nodejs.org/) (wersja 20.12+ lub nowsza — wymagane do wczytywania `.env`)
 * OBS Studio / Streamlabs OBS
 
 ### Instalacja i uruchomienie
@@ -18,14 +18,17 @@ Całość została zaprojektowana w nowoczesnym stylu **ETP Design System v4** (
    ```bash
    npm install
    ```
-3. Uruchom serwer:
+3. Skopiuj `.env.example` jako `.env` i wpisz swój klucz `GROQ_API_KEY` (z https://console.groq.com/keys).
+   Bez klucza wszystko działa, tylko pytania z Open Trivia DB nie będą tłumaczone na polski.
+   Plik `.env` jest w `.gitignore` i nigdy nie trafia do repozytorium.
+4. Uruchom serwer:
    ```bash
    npm start
    # lub
    node server.js
    ```
    *Wskazówka: W systemie Windows możesz po prostu dwukrotnie kliknąć plik `start.bat`.*
-4. Serwer wystartuje pod adresem: **`http://localhost:3000`**
+5. Serwer wystartuje pod adresem: **`http://localhost:3000`**
 
 ---
 
@@ -64,7 +67,14 @@ Całość została zaprojektowana w nowoczesnym stylu **ETP Design System v4** (
 * **Zsynchronizowany Timer**: Licznik czasu z płynną zmianą aktywnej tury (`/gorace-krzeslo-overlay.html`).
 * **Baza Haseł**: Losowanie kolejnych haseł z wybranej kategorii, pomijanie i reset.
 
-### 6. ✏️ Kreator Pytań / Edytor (`/editor.html`)
+### 6. 🎵 Zgadnij Melodię — Polskie Hity (`/muzyka-admin.html`)
+* **Tylko polscy wykonawcy**: ok. 100 artystów w 5 kategoriach (Klasyka PRL, Lata 90 i 2000, Współczesny pop, Polski rap, Disco polo). Fragmenty 30 s z darmowego API Deezer (bez klucza).
+* **Odpowiedzi ABCD**: „Wykonawca – Tytuł”, każda od innego artysty z wybranych kategorii. Overlay nie dostaje poprawnej odpowiedzi, dopóki nie klikniesz „Odkryj”.
+* **Punkty** liczone w grze i dopisywane do globalnej puli graczy. Skróty: `N` losuj, `Spacja` odtwórz/stop, `R` odkryj.
+* **Overlay** (`/muzyka-overlay.html`): w OBS zaznacz *„Steruj dźwiękiem przez OBS”*, żeby fragmenty trafiły na stream.
+* Listę artystów edytujesz w `scripts/build_music_db.js`, potem `npm run build:music` (z `-- --check` pokaże, jakie utwory wejdą do gry).
+
+### 7. ✏️ Kreator Pytań / Edytor (`/editor.html`)
 * Narzędzie do szybkiego tworzenia, edycji i testowania własnych zestawów pytań z podglądem na żywo.
 
 ---
@@ -84,6 +94,7 @@ W OBS Studio dodaj źródło **Browser Source (Źródło Przeglądarki)** i usta
 | **Zgadnij Historia** | `http://localhost:3000/zgadnij-history-overlay.html`| Panel historii rund ze stronicowaniem i rotacją |
 | **Zgadnij Gracze** | `http://localhost:3000/zgadnij-players-overlay.html`| Lista graczy ze statusem typowania w rundzie |
 | **Gorące Krzesło** | `http://localhost:3000/gorace-krzeslo-overlay.html`| Pasek pojedynku 1v1 z timerem i aktualnym hasłem |
+| **Zgadnij Melodię** | `http://localhost:3000/muzyka-overlay.html` | Płyta, odpowiedzi ABCD i wyniki; odtwarza fragmenty (włącz „Steruj dźwiękiem przez OBS”) |
 | **Dźwięki (Audio)** | `http://localhost:3000/audio.html` | Niewidoczne źródło do odtwarzania efektów SFX |
 | **Logo / Branding** | `http://localhost:3000/title-overlay.html` | Przezroczysty pasek tytułowy ETP Games |
 
