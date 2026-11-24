@@ -260,7 +260,10 @@
         "Harry Potter",
         "Gwiezdne Wojny",
         "Matrix",
-        "Królik Bugs",
+        {
+            "text": "Królik Bugs",
+            "image": "/img_cache/hasla/krolik-bugs.png"
+        },
         "Piraci z Karaibów",
         "Shrek",
         "Spider-Man",
@@ -268,9 +271,15 @@
         "Złoty Puchar",
         "Świat według Kiepskich",
         "Ranczo",
-        "Ojciec Mateusz",
+        {
+            "text": "Ojciec Mateusz",
+            "image": "/img_cache/hasla/ojciec-mateusz.jpg"
+        },
         "SpongeBob",
-        "Czerwony Kapturek",
+        {
+            "text": "Czerwony Kapturek",
+            "image": "/img_cache/hasla/czerwony-kapturek.jpg"
+        },
         "Wiedźmin",
         "Gra o Tron",
         "Avatar",
@@ -310,7 +319,10 @@
         "Overwatch",
         "World of Warcraft",
         "Diablo",
-        "Pokemon",
+        {
+            "text": "Pokemon",
+            "image": "/img_cache/hasla/pokemon.png"
+        },
         "Fall Guys",
         "Among Us",
         "Wiedźmin 3: Dziki Gon",
@@ -330,36 +342,117 @@
         "Rocket League"
     ],
     "Jedzenie i Kuchnia": [
-        "Pierogi z mięsem",
-        "Naleśniki z dżemem",
-        "Zapiekanka z pieczarkami",
-        "Pizza Pepperoni",
-        "Frytki z majonezem",
-        "Kotlet Schabowy",
-        "Barszcz Czerwony",
-        "Zupa Ogórkowa",
-        "Kebab w cienkim cieście",
-        "Lody waniliowe",
-        "Burger z bekonem",
-        "Ramen z jajkiem",
-        "Sushi z łososiem",
-        "Pączek z różą",
-        "Gofr z bitą śmietaną",
-        "Placki ziemniaczane",
-        "Bigos staropolski",
-        "Szarlotka na ciepło",
+        {
+            "text": "Pierogi z mięsem",
+            "image": "/img_cache/hasla/pierogi-z-miesem.jpg"
+        },
+        {
+            "text": "Naleśniki z dżemem",
+            "image": "/img_cache/hasla/nalesniki-z-dzemem.jpg"
+        },
+        {
+            "text": "Zapiekanka z pieczarkami",
+            "image": "/img_cache/hasla/zapiekanka-z-pieczarkami.jpg"
+        },
+        {
+            "text": "Pizza Pepperoni",
+            "image": "/img_cache/hasla/pizza-pepperoni.jpg"
+        },
+        {
+            "text": "Frytki z majonezem",
+            "image": "/img_cache/hasla/frytki-z-majonezem.jpg"
+        },
+        {
+            "text": "Kotlet Schabowy",
+            "image": "/img_cache/hasla/kotlet-schabowy.jpg"
+        },
+        {
+            "text": "Barszcz Czerwony",
+            "image": "/img_cache/hasla/barszcz-czerwony.jpg"
+        },
+        {
+            "text": "Zupa Ogórkowa",
+            "image": "/img_cache/hasla/zupa-ogorkowa.png"
+        },
+        {
+            "text": "Kebab w cienkim cieście",
+            "image": "/img_cache/hasla/kebab-w-cienkim-ciescie.jpg"
+        },
+        {
+            "text": "Lody waniliowe",
+            "image": "/img_cache/hasla/lody-waniliowe.jpg"
+        },
+        {
+            "text": "Burger z bekonem",
+            "image": "/img_cache/hasla/burger-z-bekonem.jpg"
+        },
+        {
+            "text": "Ramen z jajkiem",
+            "image": "/img_cache/hasla/ramen-z-jajkiem.jpg"
+        },
+        {
+            "text": "Sushi z łososiem",
+            "image": "/img_cache/hasla/sushi-z-lososiem.jpg"
+        },
+        {
+            "text": "Pączek z różą",
+            "image": "/img_cache/hasla/paczek-z-roza.jpg"
+        },
+        {
+            "text": "Gofr z bitą śmietaną",
+            "image": "/img_cache/hasla/gofr-z-bita-smietana.jpg"
+        },
+        {
+            "text": "Placki ziemniaczane",
+            "image": "/img_cache/hasla/placki-ziemniaczane.jpg"
+        },
+        {
+            "text": "Bigos staropolski",
+            "image": "/img_cache/hasla/bigos-staropolski.jpg"
+        },
+        {
+            "text": "Szarlotka na ciepło",
+            "image": "/img_cache/hasla/szarlotka-na-cieplo.jpg"
+        },
         "Kawa Mrożona",
         "Herbata z cytryną",
-        "Oscypek z żurawiną",
+        {
+            "text": "Oscypek z żurawiną",
+            "image": "/img_cache/hasla/oscypek-z-zurawina.jpg"
+        },
         "Żurek w chlebku",
-        "Gołąbki w sosie pomidorowym",
-        "Sernik z rodzynkami",
-        "Krokiety z kapustą",
-        "Kluski śląskie",
-        "Rosół z makaronem",
-        "Tatar wołowy",
-        "Galareta wieprzowa",
-        "Tiramisu"
+        {
+            "text": "Gołąbki w sosie pomidorowym",
+            "image": "/img_cache/hasla/golabki-w-sosie-pomidorowym.jpg"
+        },
+        {
+            "text": "Sernik z rodzynkami",
+            "image": "/img_cache/hasla/sernik-z-rodzynkami.jpg"
+        },
+        {
+            "text": "Krokiety z kapustą",
+            "image": "/img_cache/hasla/krokiety-z-kapusta.jpg"
+        },
+        {
+            "text": "Kluski śląskie",
+            "image": "/img_cache/hasla/kluski-slaskie.jpg"
+        },
+        {
+            "text": "Rosół z makaronem",
+            "image": "/img_cache/hasla/rosol-z-makaronem.jpg"
+        },
+        {
+            "text": "Tatar wołowy",
+            "image": "/img_cache/hasla/tatar-wolowy.jpg"
+        },
+        {
+            "text": "Galareta wieprzowa",
+            "image": "/img_cache/hasla/galareta-wieprzowa.jpg"
+        },
+        {
+            "text": "Tiramisu",
+            "image": "/img_cache/hasla/tiramisu.jpg"
+        }
     ],
     "Polski Internet i Memy": [
         "Dobre pomarańczowe",
@@ -367,11 +460,20 @@
         "Paweł i Gaweł",
         "Gdzie jest krzyż",
         "Brak słów",
-        "Papaj",
+        {
+            "text": "Papaj",
+            "image": "/img_cache/hasla/papaj.jpg"
+        },
         "Chytry Miś z Zakopanego",
         "Typowy Janusz",
-        "Pieseł",
-        "Nosacz Sundajski",
+        {
+            "text": "Pieseł",
+            "image": "/img_cache/hasla/piesel.jpg"
+        },
+        {
+            "text": "Nosacz Sundajski",
+            "image": "/img_cache/hasla/nosacz-sundajski.jpg"
+        },
         "Włączamy niskie ceny",
         "Co tam sąsiedzie",
         "Jestem hardkorem",
@@ -411,124 +513,424 @@
         "Mądry Polak po szkodzie"
     ],
     "Sport i Rekreacja": [
-        "Piłka Nożna",
-        "Siatkówka",
-        "Koszykówka",
-        "Skoki Narciarskie",
-        "Formuła 1",
-        "Tenis Ziemny",
-        "Boks zawodowy",
-        "Pływanie stylem motylkowym",
-        "Biegi przełajowe",
-        "Jazda na rowerze",
-        "Rzut oszczepem",
-        "Hokej na lodzie",
-        "Szachy szybkie",
-        "Skok wzwyż",
-        "Żeglarstwo",
-        "Pchnięcie kulą",
-        "Wioślarstwo",
-        "Karate",
-        "Judo",
-        "Wspinaczka sportowa",
-        "Snooker",
-        "Badminton",
-        "Tenis stołowy",
-        "Bieg maratoński",
-        "Łyżwiarstwo figurowe"
+        {
+            "text": "Piłka Nożna",
+            "image": "/img_cache/hasla/pilka-nozna.png"
+        },
+        {
+            "text": "Siatkówka",
+            "image": "/img_cache/hasla/siatkowka.jpg"
+        },
+        {
+            "text": "Koszykówka",
+            "image": "/img_cache/hasla/koszykowka.png"
+        },
+        {
+            "text": "Skoki Narciarskie",
+            "image": "/img_cache/hasla/skoki-narciarskie.png"
+        },
+        {
+            "text": "Formuła 1",
+            "image": "/img_cache/hasla/formula-1.jpg"
+        },
+        {
+            "text": "Tenis Ziemny",
+            "image": "/img_cache/hasla/tenis-ziemny.jpg"
+        },
+        {
+            "text": "Boks zawodowy",
+            "image": "/img_cache/hasla/boks-zawodowy.jpg"
+        },
+        {
+            "text": "Pływanie stylem motylkowym",
+            "image": "/img_cache/hasla/plywanie-stylem-motylkowym.jpg"
+        },
+        {
+            "text": "Biegi przełajowe",
+            "image": "/img_cache/hasla/biegi-przelajowe.jpg"
+        },
+        {
+            "text": "Jazda na rowerze",
+            "image": "/img_cache/hasla/jazda-na-rowerze.jpg"
+        },
+        {
+            "text": "Rzut oszczepem",
+            "image": "/img_cache/hasla/rzut-oszczepem.jpg"
+        },
+        {
+            "text": "Hokej na lodzie",
+            "image": "/img_cache/hasla/hokej-na-lodzie.png"
+        },
+        {
+            "text": "Szachy szybkie",
+            "image": "/img_cache/hasla/szachy-szybkie.jpg"
+        },
+        {
+            "text": "Skok wzwyż",
+            "image": "/img_cache/hasla/skok-wzwyz.jpg"
+        },
+        {
+            "text": "Żeglarstwo",
+            "image": "/img_cache/hasla/zeglarstwo.jpg"
+        },
+        {
+            "text": "Pchnięcie kulą",
+            "image": "/img_cache/hasla/pchniecie-kula.jpg"
+        },
+        {
+            "text": "Wioślarstwo",
+            "image": "/img_cache/hasla/wioslarstwo.jpg"
+        },
+        {
+            "text": "Karate",
+            "image": "/img_cache/hasla/karate.jpg"
+        },
+        {
+            "text": "Judo",
+            "image": "/img_cache/hasla/judo.jpg"
+        },
+        {
+            "text": "Wspinaczka sportowa",
+            "image": "/img_cache/hasla/wspinaczka-sportowa.jpg"
+        },
+        {
+            "text": "Snooker",
+            "image": "/img_cache/hasla/snooker.jpg"
+        },
+        {
+            "text": "Badminton",
+            "image": "/img_cache/hasla/badminton.jpg"
+        },
+        {
+            "text": "Tenis stołowy",
+            "image": "/img_cache/hasla/tenis-stolowy.jpg"
+        },
+        {
+            "text": "Bieg maratoński",
+            "image": "/img_cache/hasla/bieg-maratonski.jpg"
+        },
+        {
+            "text": "Łyżwiarstwo figurowe",
+            "image": "/img_cache/hasla/lyzwiarstwo-figurowe.jpg"
+        }
     ],
     "Sławne Postacie i Bajki": [
-        "Myszka Miki",
-        "Kaczor Donald",
-        "Kubuś Puchatek",
-        "Królowa Elżbieta",
-        "Mikołaj Kopernik",
-        "Maria Skłodowska-Curie",
-        "Napoleon Bonaparte",
-        "Juliusz Cezar",
-        "Sherlock Holmes",
+        {
+            "text": "Myszka Miki",
+            "image": "/img_cache/hasla/myszka-miki.png"
+        },
+        {
+            "text": "Kaczor Donald",
+            "image": "/img_cache/hasla/kaczor-donald.png"
+        },
+        {
+            "text": "Kubuś Puchatek",
+            "image": "/img_cache/hasla/kubus-puchatek.jpg"
+        },
+        {
+            "text": "Królowa Elżbieta",
+            "image": "/img_cache/hasla/krolowa-elzbieta.jpg"
+        },
+        {
+            "text": "Mikołaj Kopernik",
+            "image": "/img_cache/hasla/mikolaj-kopernik.jpg"
+        },
+        {
+            "text": "Maria Skłodowska-Curie",
+            "image": "/img_cache/hasla/maria-sklodowska-curie.jpg"
+        },
+        {
+            "text": "Napoleon Bonaparte",
+            "image": "/img_cache/hasla/napoleon-bonaparte.jpg"
+        },
+        {
+            "text": "Juliusz Cezar",
+            "image": "/img_cache/hasla/juliusz-cezar.jpg"
+        },
+        {
+            "text": "Sherlock Holmes",
+            "image": "/img_cache/hasla/sherlock-holmes.jpg"
+        },
         "Zorro",
         "Królewna Śnieżka",
         "Kopciuszek",
         "Pinokio",
         "Piotruś Pan",
         "Tarzan",
-        "Albert Einstein",
-        "Leonardo da Vinci",
-        "Marilyn Monroe",
-        "Bolek i Lolek",
-        "Reksio",
-        "Koziołek Matołek",
-        "Miś Uszatek",
-        "Smok Wawelski",
-        "Pan Twardowski",
-        "Syrenka Warszawska"
+        {
+            "text": "Albert Einstein",
+            "image": "/img_cache/hasla/albert-einstein.jpg"
+        },
+        {
+            "text": "Leonardo da Vinci",
+            "image": "/img_cache/hasla/leonardo-da-vinci.png"
+        },
+        {
+            "text": "Marilyn Monroe",
+            "image": "/img_cache/hasla/marilyn-monroe.jpg"
+        },
+        {
+            "text": "Bolek i Lolek",
+            "image": "/img_cache/hasla/bolek-i-lolek.jpg"
+        },
+        {
+            "text": "Reksio",
+            "image": "/img_cache/hasla/reksio.jpg"
+        },
+        {
+            "text": "Koziołek Matołek",
+            "image": "/img_cache/hasla/koziolek-matolek.jpg"
+        },
+        {
+            "text": "Miś Uszatek",
+            "image": "/img_cache/hasla/mis-uszatek.jpg"
+        },
+        {
+            "text": "Smok Wawelski",
+            "image": "/img_cache/hasla/smok-wawelski.jpg"
+        },
+        {
+            "text": "Pan Twardowski",
+            "image": "/img_cache/hasla/pan-twardowski.jpg"
+        },
+        {
+            "text": "Syrenka Warszawska",
+            "image": "/img_cache/hasla/syrenka-warszawska.png"
+        }
     ],
     "Przedmioty Codziennego Użytku": [
-        "Czajnik elektryczny",
-        "Pilot do telewizora",
-        "Szczoteczka do zębów",
-        "Klucze do mieszkania",
+        {
+            "text": "Czajnik elektryczny",
+            "image": "/img_cache/hasla/czajnik-elektryczny.jpg"
+        },
+        {
+            "text": "Pilot do telewizora",
+            "image": "/img_cache/hasla/pilot-do-telewizora.jpg"
+        },
+        {
+            "text": "Szczoteczka do zębów",
+            "image": "/img_cache/hasla/szczoteczka-do-zebow.jpg"
+        },
+        {
+            "text": "Klucze do mieszkania",
+            "image": "/img_cache/hasla/klucze-do-mieszkania.jpg"
+        },
         "Ładowarka do telefonu",
-        "Parasolka przeciwdeszczowa",
-        "Odkurzacz bezprzewodowy",
-        "Patelnia teflonowa",
-        "Korkociąg do wina",
-        "Latarka kieszonkowa",
-        "Żelazko parowe",
-        "Długopis automatyczny",
-        "Nożyczki kuchenne",
-        "Koc termiczny",
-        "Poduszka ortopedyczna",
-        "Budzik wskazówkowy",
-        "Okulary przeciwsłoneczne",
-        "Zegarek na rękę",
-        "Portfel skórzany",
-        "Kuchenka mikrofalowa"
+        {
+            "text": "Parasolka przeciwdeszczowa",
+            "image": "/img_cache/hasla/parasolka-przeciwdeszczowa.jpg"
+        },
+        {
+            "text": "Odkurzacz bezprzewodowy",
+            "image": "/img_cache/hasla/odkurzacz-bezprzewodowy.jpg"
+        },
+        {
+            "text": "Patelnia teflonowa",
+            "image": "/img_cache/hasla/patelnia-teflonowa.jpg"
+        },
+        {
+            "text": "Korkociąg do wina",
+            "image": "/img_cache/hasla/korkociag-do-wina.jpg"
+        },
+        {
+            "text": "Latarka kieszonkowa",
+            "image": "/img_cache/hasla/latarka-kieszonkowa.jpg"
+        },
+        {
+            "text": "Żelazko parowe",
+            "image": "/img_cache/hasla/zelazko-parowe.jpg"
+        },
+        {
+            "text": "Długopis automatyczny",
+            "image": "/img_cache/hasla/dlugopis-automatyczny.jpg"
+        },
+        {
+            "text": "Nożyczki kuchenne",
+            "image": "/img_cache/hasla/nozyczki-kuchenne.jpg"
+        },
+        {
+            "text": "Koc termiczny",
+            "image": "/img_cache/hasla/koc-termiczny.jpg"
+        },
+        {
+            "text": "Poduszka ortopedyczna",
+            "image": "/img_cache/hasla/poduszka-ortopedyczna.jpg"
+        },
+        {
+            "text": "Budzik wskazówkowy",
+            "image": "/img_cache/hasla/budzik-wskazowkowy.jpg"
+        },
+        {
+            "text": "Okulary przeciwsłoneczne",
+            "image": "/img_cache/hasla/okulary-przeciwsloneczne.jpg"
+        },
+        {
+            "text": "Zegarek na rękę",
+            "image": "/img_cache/hasla/zegarek-na-reke.jpg"
+        },
+        {
+            "text": "Portfel skórzany",
+            "image": "/img_cache/hasla/portfel-skorzany.jpg"
+        },
+        {
+            "text": "Kuchenka mikrofalowa",
+            "image": "/img_cache/hasla/kuchenka-mikrofalowa.jpg"
+        }
     ],
     "Geografia i Miejsca na Świecie": [
-        "Piramidy w Gizie",
-        "Wieża Eiffla",
-        "Wielki Mur Chiński",
-        "Koloseum w Rzymie",
-        "Statua Wolności",
-        "Wodospad Niagara",
-        "Wielki Kanion Kolorado",
-        "Mount Everest",
+        {
+            "text": "Piramidy w Gizie",
+            "image": "/img_cache/hasla/piramidy-w-gizie.jpg"
+        },
+        {
+            "text": "Wieża Eiffla",
+            "image": "/img_cache/IMG_ZAB01.jpg"
+        },
+        {
+            "text": "Wielki Mur Chiński",
+            "image": "/img_cache/hasla/wielki-mur-chinski.jpg"
+        },
+        {
+            "text": "Koloseum w Rzymie",
+            "image": "/img_cache/hasla/koloseum-w-rzymie.jpg"
+        },
+        {
+            "text": "Statua Wolności",
+            "image": "/img_cache/hasla/statua-wolnosci.jpg"
+        },
+        {
+            "text": "Wodospad Niagara",
+            "image": "/img_cache/hasla/wodospad-niagara.jpg"
+        },
+        {
+            "text": "Wielki Kanion Kolorado",
+            "image": "/img_cache/hasla/wielki-kanion-kolorado.jpg"
+        },
+        {
+            "text": "Mount Everest",
+            "image": "/img_cache/hasla/mount-everest.jpg"
+        },
         "Kanał Panamski",
-        "Luwr w Paryżu",
-        "Wawel w Krakowie",
-        "Kopalnia Soli w Wieliczce",
-        "Zamek w Malborku",
-        "Giewont w Tatrach",
-        "Morskie Oko",
-        "Rzeka Wisła",
+        {
+            "text": "Luwr w Paryżu",
+            "image": "/img_cache/hasla/luwr-w-paryzu.jpg"
+        },
+        {
+            "text": "Wawel w Krakowie",
+            "image": "/img_cache/hasla/wawel-w-krakowie.jpg"
+        },
+        {
+            "text": "Kopalnia Soli w Wieliczce",
+            "image": "/img_cache/hasla/kopalnia-soli-w-wieliczce.jpg"
+        },
+        {
+            "text": "Zamek w Malborku",
+            "image": "/img_cache/hasla/zamek-w-malborku.jpg"
+        },
+        {
+            "text": "Giewont w Tatrach",
+            "image": "/img_cache/hasla/giewont-w-tatrach.jpg"
+        },
+        {
+            "text": "Morskie Oko",
+            "image": "/img_cache/hasla/morskie-oko.jpg"
+        },
+        {
+            "text": "Rzeka Wisła",
+            "image": "/img_cache/hasla/rzeka-wisla.jpg"
+        },
         "Pustynia Sahara",
-        "Las Amazoński",
+        {
+            "text": "Las Amazoński",
+            "image": "/img_cache/hasla/las-amazonski.jpg"
+        },
         "Biegun Północny",
-        "Krzywa Wieża w Pizie"
+        {
+            "text": "Krzywa Wieża w Pizie",
+            "image": "/img_cache/hasla/krzywa-wieza-w-pizie.jpg"
+        }
     ],
     "Zwierzęta i Przyroda": [
-        "Niedźwiedź brunatny",
-        "Wilk szary",
-        "Żubr puszczański",
-        "Bocian biały",
-        "Orzeł bielik",
-        "Królik europejski",
-        "Lis rudy",
-        "Ryś euroazjatycki",
-        "Delfin butlonosy",
-        "Płetwal błękitny",
-        "Słoń afrykański",
-        "Żyrafa sawannowa",
-        "Kangur rudy",
-        "Koala australijski",
-        "Panda wielka",
-        "Kameleon jemeński",
-        "Żmija zygzakowata",
-        "Sowa pójdźka",
-        "Pingwin cesarski",
-        "Foka szara"
+        {
+            "text": "Niedźwiedź brunatny",
+            "image": "/img_cache/hasla/niedzwiedz-brunatny.jpg"
+        },
+        {
+            "text": "Wilk szary",
+            "image": "/img_cache/hasla/wilk-szary.jpg"
+        },
+        {
+            "text": "Żubr puszczański",
+            "image": "/img_cache/hasla/zubr-puszczanski.jpg"
+        },
+        {
+            "text": "Bocian biały",
+            "image": "/img_cache/hasla/bocian-bialy.jpg"
+        },
+        {
+            "text": "Orzeł bielik",
+            "image": "/img_cache/hasla/orzel-bielik.jpg"
+        },
+        {
+            "text": "Królik europejski",
+            "image": "/img_cache/hasla/krolik-europejski.jpg"
+        },
+        {
+            "text": "Lis rudy",
+            "image": "/img_cache/hasla/lis-rudy.jpg"
+        },
+        {
+            "text": "Ryś euroazjatycki",
+            "image": "/img_cache/hasla/rys-euroazjatycki.jpg"
+        },
+        {
+            "text": "Delfin butlonosy",
+            "image": "/img_cache/hasla/delfin-butlonosy.jpg"
+        },
+        {
+            "text": "Płetwal błękitny",
+            "image": "/img_cache/hasla/pletwal-blekitny.jpg"
+        },
+        {
+            "text": "Słoń afrykański",
+            "image": "/img_cache/hasla/slon-afrykanski.jpg"
+        },
+        {
+            "text": "Żyrafa sawannowa",
+            "image": "/img_cache/hasla/zyrafa-sawannowa.jpg"
+        },
+        {
+            "text": "Kangur rudy",
+            "image": "/img_cache/hasla/kangur-rudy.jpg"
+        },
+        {
+            "text": "Koala australijski",
+            "image": "/img_cache/hasla/koala-australijski.jpg"
+        },
+        {
+            "text": "Panda wielka",
+            "image": "/img_cache/hasla/panda-wielka.jpg"
+        },
+        {
+            "text": "Kameleon jemeński",
+            "image": "/img_cache/hasla/kameleon-jemenski.jpg"
+        },
+        {
+            "text": "Żmija zygzakowata",
+            "image": "/img_cache/hasla/zmija-zygzakowata.jpg"
+        },
+        {
+            "text": "Sowa pójdźka",
+            "image": "/img_cache/hasla/sowa-pojdzka.jpg"
+        },
+        {
+            "text": "Pingwin cesarski",
+            "image": "/img_cache/hasla/pingwin-cesarski.jpg"
+        },
+        {
+            "text": "Foka szara",
+            "image": "/img_cache/hasla/foka-szara.jpg"
+        }
     ],
     "Muzyka i Polskie Hity": [
         "Autobiografia",
@@ -553,25 +955,76 @@
         "Konik na biegunach"
     ],
     "Zawody i Profesje": [
-        "Strażak",
-        "Policjant",
-        "Lekarz chirurg",
-        "Nauczyciel matematyki",
-        "Pilot samolotu",
-        "Marynarz",
+        {
+            "text": "Strażak",
+            "image": "/img_cache/hasla/strazak.jpg"
+        },
+        {
+            "text": "Policjant",
+            "image": "/img_cache/hasla/policjant.jpg"
+        },
+        {
+            "text": "Lekarz chirurg",
+            "image": "/img_cache/hasla/lekarz-chirurg.jpg"
+        },
+        {
+            "text": "Nauczyciel matematyki",
+            "image": "/img_cache/hasla/nauczyciel-matematyki.jpg"
+        },
+        {
+            "text": "Pilot samolotu",
+            "image": "/img_cache/hasla/pilot-samolotu.jpg"
+        },
+        {
+            "text": "Marynarz",
+            "image": "/img_cache/hasla/marynarz.jpg"
+        },
         "Architekt wnętrz",
         "Programista komputerowy",
-        "Kucharz szef kuchni",
-        "Mechanik samochodowy",
-        "Kosmonauta",
-        "Dentysta",
-        "Fryzjer stylista",
+        {
+            "text": "Kucharz szef kuchni",
+            "image": "/img_cache/hasla/kucharz-szef-kuchni.jpg"
+        },
+        {
+            "text": "Mechanik samochodowy",
+            "image": "/img_cache/hasla/mechanik-samochodowy.jpg"
+        },
+        {
+            "text": "Kosmonauta",
+            "image": "/img_cache/hasla/kosmonauta.jpg"
+        },
+        {
+            "text": "Dentysta",
+            "image": "/img_cache/hasla/dentysta.jpg"
+        },
+        {
+            "text": "Fryzjer stylista",
+            "image": "/img_cache/hasla/fryzjer-stylista.jpg"
+        },
         "Aktor teatralny",
-        "Prawnik adwokat",
-        "Fotograf ślubny",
-        "Dziennikarz śledczy",
-        "Weterynarz",
-        "Górnik w kopalni",
-        "Kierowca ciężarówki"
+        {
+            "text": "Prawnik adwokat",
+            "image": "/img_cache/hasla/prawnik-adwokat.jpg"
+        },
+        {
+            "text": "Fotograf ślubny",
+            "image": "/img_cache/hasla/fotograf-slubny.jpg"
+        },
+        {
+            "text": "Dziennikarz śledczy",
+            "image": "/img_cache/hasla/dziennikarz-sledczy.jpg"
+        },
+        {
+            "text": "Weterynarz",
+            "image": "/img_cache/hasla/weterynarz.jpg"
+        },
+        {
+            "text": "Górnik w kopalni",
+            "image": "/img_cache/hasla/gornik-w-kopalni.jpg"
+        },
+        {
+            "text": "Kierowca ciężarówki",
+            "image": "/img_cache/hasla/kierowca-ciezarowki.jpg"
+        }
     ]
 }

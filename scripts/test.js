@@ -134,7 +134,7 @@ console.log('\n--- 3b. SPÓJNOŚĆ ZDARZEŃ SOCKET.IO ---');
         .map(f => fs.readFileSync(f, 'utf8')).join('\n');
     const front = publicDirs.flatMap(d => listFiles(d, /\.(js|html)$/)).map(f => fs.readFileSync(f, 'utf8')).join('\n');
     const ons = src => new Set([...src.matchAll(/socket\.on\(\s*['"]([\w:-]+)['"]/g)].map(m => m[1]));
-    const emits = src => new Set([...src.matchAll(/(?:socket|io)(?:\.to\([^)]*\))?\.emit\(\s*['"]([\w:-]+)['"]/g)].map(m => m[1]));
+    const emits = src => new Set([...src.matchAll(/(?:socket|io)(?:\.(?:to|except)\([^)]*\))?\.emit\(\s*['"]([\w:-]+)['"]/g)].map(m => m[1]));
     const builtIn = new Set(['connect', 'disconnect', 'connection']);
     const srvOn = ons(srv), srvEmit = emits(srv), fOn = ons(front), fEmit = emits(front);
     [...fEmit].filter(e => !srvOn.has(e)).forEach(e => assert(false, `Panel wysyła "${e}", ale serwer go nie obsługuje`));

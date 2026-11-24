@@ -102,26 +102,35 @@ socket.on('goraceKrzesloStateUpdate', (data) => {
     gkCategoryBadge.textContent = `KATEGORIA: ${state.selectedCategory || 'DOWOLNA'}`;
 
     // Obsługa zdjęcia w formacie "The Floor"
-    if (state.currentImage) {
-        obsPhraseImage.src = state.currentImage;
-        obsPhraseImageBox.style.display = 'block';
-        obsPhraseLabel.textContent = 'ROZPOZNAJ ZE ZDJĘCIA (THE FLOOR):';
+    // Serwer NIE wysyła tu tekstu hasła (widzi go tylko panel prowadzącego) — overlay pokazuje samo zdjęcie
+    const active = state.phase === 'active';
+    if (state.currentImage && active) {
+        if (obsPhraseImage.getAttribute('src') !== state.currentImage) {
+            obsPhraseImageBox.style.display = 'block';
+            obsPhraseImage.src = state.currentImage;
+        }
+        obsPhraseLabel.textContent = 'CO JEST NA ZDJĘCIU?';
     } else {
         obsPhraseImage.removeAttribute('src');
         obsPhraseImageBox.style.display = 'none';
-        obsPhraseLabel.textContent = 'HASŁO DO ODGADNIĘCIA:';
+        obsPhraseLabel.textContent = active ? 'ODGADNIJ HASŁO' : 'GORĄCE KRZESŁA';
     }
 
-    // Obsługa 2-sekundowej kary za PAS z ujawnioną odpowiedzią
-    if (state.isSkipping) {
+    // Odpowiedź na OBS tylko na chwilę: PAS (2 s, czerwony pasek) albo poprawne zgadnięcie (1,5 s, zielony)
+    const revealed = (state.isSkipping && state.skippedPhrase) || (state.isGuessed && state.guessedPhrase);
+    if (revealed) {
+        const guessed = !!(state.isGuessed && state.guessedPhrase);
         obsSkipBanner.classList.remove('hidden');
-        obsSkipAnswer.textContent = state.skippedPhrase || state.currentPhrase || '';
-        obsPhraseContainer.classList.add('skipping-active');
-        obsPhraseText.textContent = state.skippedPhrase || state.currentPhrase || '';
+        obsSkipBanner.classList.toggle('guessed', guessed);
+        obsSkipBanner.querySelector('.gk-skip-kicker').textContent = guessed ? '✅ ZGADŁ! TO BYŁO:' : '⚠️ PAS! ODPOWIEDŹ TO:';
+        obsSkipAnswer.textContent = revealed;
+        obsPhraseContainer.classList.toggle('skipping-active', !guessed);
+        obsPhraseContainer.classList.toggle('guessed-active', guessed);
+        obsPhraseText.textContent = revealed;
     } else {
         obsSkipBanner.classList.add('hidden');
-        obsPhraseContainer.classList.remove('skipping-active');
-        obsPhraseText.textContent = state.currentPhrase || 'OCZEKIWANIE NA START...';
+        obsPhraseContainer.classList.remove('skipping-active', 'guessed-active');
+        obsPhraseText.textContent = active ? '? ? ?' : (state.phase === 'ended' ? 'KONIEC RUNDY' : 'OCZEKIWANIE NA START...');
     }
 
     // Game Over / End Phase (Faza 3)
