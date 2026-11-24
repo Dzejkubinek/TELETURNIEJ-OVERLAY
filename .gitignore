@@ -31,6 +31,7 @@ Pytania_Gorace_Krzesla/Archive/
 Pytania_Gorace_Krzesla/*.json
 
 !Pytania/WZOR_*.json
+!Pytania/BAZA_PYTAN_ZDJECIA.json
 !Pytania_Familiada/WZOR_*.json
 !Pytania_Grid/WZOR_*.json
 !Pytania_Gorace_Krzesla/WZOR_*.json
@@ -53,3 +54,8 @@ public/sets/*
 # Cache obrazów OBS
 public/img_cache/*
 !public/img_cache/.gitkeep
+
+# Sekrety / klucze API
+.env
+.env.*
+!.env.example

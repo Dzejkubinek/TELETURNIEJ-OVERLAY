@@ -192,22 +192,46 @@ window.copyLink = function(btn, type) {
 };
 
 // =======================
-// SEKCJA PYTAŃ
+// SEKCJA PYTAŃ (Lokalne Tekstowe, Ze Zdjęciami & Open Trivia DB + AI)
 // =======================
 const categoryButtonsDiv = document.getElementById('categoryButtons');
+const imageCategoryButtonsDiv = document.getElementById('imageCategoryButtons');
+const apiCategoryButtonsDiv = document.getElementById('apiCategoryButtons');
+
+const sourceLocalBtn = document.getElementById('sourceLocalBtn');
+const sourceImageBtn = document.getElementById('sourceImageBtn');
+const sourceApiBtn = document.getElementById('sourceApiBtn');
+const quickRandomBtn = document.getElementById('quickRandomBtn');
+
+const autoShowObsCheck = document.getElementById('autoShowObsCheck');
+const apiLoader = document.getElementById('apiLoader');
 const currentQuestionInfoDiv = document.getElementById('currentQuestionInfo');
 const showQuestionBtn = document.getElementById('showQuestionBtn');
 const hideQuestionBtn = document.getElementById('hideQuestionBtn');
 const resetQuestionsBtn = document.getElementById('resetQuestionsBtn');
 const difficultySelect = document.getElementById('difficultySelect');
 
+const statBoxTotal = document.getElementById('statBoxTotal');
+const statBoxUsed = document.getElementById('statBoxUsed');
+const statBoxLeft = document.getElementById('statBoxLeft');
+const statBoxImages = document.getElementById('statBoxImages');
+const statImagesCount = document.getElementById('statImagesCount');
+const statBoxApi = document.getElementById('statBoxApi');
+const statApiCount = document.getElementById('statApiCount');
+
 let allQuestionsDataGlobal = [];
 let usedQuestionsGlobal = [];
 let lastDrawnQuestion = null;
+let apiQuestionsDrawnTotal = 0;
+let currentSourceMode = 'local'; // 'local' | 'images' | 'api'
 
 function updateStats() {
-    const total = allQuestionsDataGlobal.length;
-    const used = allQuestionsDataGlobal.filter(q => usedQuestionsGlobal.includes(q.id)).length;
+    const textQuestions = allQuestionsDataGlobal.filter(q => !q.img_url && !q.image && !q.zdjecie);
+    const imageQuestions = allQuestionsDataGlobal.filter(q => !!(q.img_url || q.image || q.zdjecie));
+
+    const pool = (currentSourceMode === 'images') ? imageQuestions : textQuestions;
+    const total = pool.length;
+    const used = pool.filter(q => usedQuestionsGlobal.includes(q.id)).length;
     const left = total - used;
 
     const sT = document.getElementById('statTotal');
@@ -216,6 +240,167 @@ function updateStats() {
     if (sT) sT.textContent = total;
     if (sU) sU.textContent = used;
     if (sL) sL.textContent = left;
+    if (statApiCount) statApiCount.textContent = apiQuestionsDrawnTotal;
+    if (statImagesCount) {
+        const unusedImg = imageQuestions.filter(q => !usedQuestionsGlobal.includes(q.id)).length;
+        statImagesCount.textContent = `${unusedImg} / ${imageQuestions.length}`;
+    }
+}
+
+// Przełączanie źródła pytań (Tekstowe / Ze Zdjęciami / Open Trivia DB + AI)
+function setQuestionSource(mode) {
+    currentSourceMode = mode;
+    sourceLocalBtn?.classList.toggle('active', mode === 'local');
+    sourceImageBtn?.classList.toggle('active', mode === 'images');
+    sourceApiBtn?.classList.toggle('active', mode === 'api');
+
+    if (categoryButtonsDiv) categoryButtonsDiv.style.display = (mode === 'local') ? 'flex' : 'none';
+    if (imageCategoryButtonsDiv) imageCategoryButtonsDiv.style.display = (mode === 'images') ? 'flex' : 'none';
+    if (apiCategoryButtonsDiv) apiCategoryButtonsDiv.style.display = (mode === 'api') ? 'flex' : 'none';
+
+    if (statBoxTotal) statBoxTotal.style.display = (mode === 'api') ? 'none' : 'block';
+    if (statBoxUsed) statBoxUsed.style.display = (mode === 'api') ? 'none' : 'block';
+    if (statBoxLeft) statBoxLeft.style.display = (mode === 'api') ? 'none' : 'block';
+    if (statBoxImages) statBoxImages.style.display = (mode === 'images') ? 'block' : 'none';
+    if (statBoxApi) statBoxApi.style.display = (mode === 'api') ? 'block' : 'none';
+
+    if (quickRandomBtn) {
+        if (mode === 'images') {
+            quickRandomBtn.innerHTML = '<i data-lucide="image"></i> 📸 Losowe ze zdjęciem';
+        } else if (mode === 'api') {
+            quickRandomBtn.innerHTML = '<i data-lucide="sparkles"></i> 🎲 Szybkie z API';
+        } else {
+            quickRandomBtn.innerHTML = '<i data-lucide="shuffle"></i> 🎲 Szybkie losowanie';
+        }
+    }
+
+    if (mode === 'api') {
+        loadApiCategories();
+    }
+
+    updateStats();
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+if (sourceLocalBtn) sourceLocalBtn.onclick = () => setQuestionSource('local');
+if (sourceImageBtn) sourceImageBtn.onclick = () => setQuestionSource('images');
+if (sourceApiBtn) sourceApiBtn.onclick = () => setQuestionSource('api');
+
+// Ładowanie kategorii ze zdjęciami
+function renderImageCategories(imageQuestions) {
+    if (!imageCategoryButtonsDiv) return;
+    imageCategoryButtonsDiv.innerHTML = '';
+
+    const iconMap = {
+        'Co to za miejsce / Zabytki': 'landmark',
+        'Co to za zwierzę': 'paw-print',
+        'Co to za dzieło sztuki / Malarstwo': 'palette',
+        'Co to za flaga / Państwa': 'flag',
+        'Co to za potrawa / Jedzenie': 'utensils',
+        'Kosmos i Astronomia': 'sparkles'
+    };
+
+    const categories = [...new Set(imageQuestions.map(q => q.kategoria || 'Inne'))];
+    categories.unshift('Wszystko (Dowolna kategoria)');
+
+    categories.forEach(cat => {
+        const isAll = cat.startsWith('Wszystko');
+        const catKey = isAll ? 'Wszystko' : cat;
+        const count = isAll ? imageQuestions.length : imageQuestions.filter(q => q.kategoria === cat).length;
+        const iconName = isAll ? 'shuffle' : (iconMap[cat] || 'image');
+
+        const btn = document.createElement('button');
+        btn.className = isAll ? 'btn mint' : 'btn primary';
+        btn.style.display = 'flex';
+        btn.style.alignItems = 'center';
+        btn.style.gap = '8px';
+        btn.style.padding = '10px 14px';
+        btn.style.textAlign = 'left';
+        btn.style.justifyContent = 'flex-start';
+
+        btn.innerHTML = `
+            <i data-lucide="${iconName}"></i>
+            <span>${cat}</span>
+            <span style="margin-left:auto; font-family:var(--font-mono); font-size:11px; opacity:0.75; padding-left:8px;">(${count})</span>
+        `;
+
+        btn.onclick = () => losujPytanieZeZdjeciem(catKey);
+        imageCategoryButtonsDiv.appendChild(btn);
+    });
+
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+// Losowanie pytania ze zdjęciem
+function losujPytanieZeZdjeciem(kategoria = 'Wszystko') {
+    const trudnosc = difficultySelect ? difficultySelect.value : 'Wszystkie';
+    const autoShow = autoShowObsCheck ? autoShowObsCheck.checked : true;
+    socket.emit('drawImageQuestion', { kategoria, trudnosc, autoShow });
+}
+
+// Ładowanie kategorii z Open Trivia DB
+let apiCategoriesLoaded = false;
+function loadApiCategories() {
+    if (apiCategoriesLoaded || !apiCategoryButtonsDiv) return;
+    apiCategoryButtonsDiv.innerHTML = '<span style="font-family: var(--font-mono); color: var(--paper); font-size:11px;">Pobieranie kategorii Open Trivia...</span>';
+
+    fetch('/api/trivia-categories')
+        .then(res => res.json())
+        .then(data => {
+            const categories = data.categories || [];
+            apiCategoryButtonsDiv.innerHTML = '';
+
+            categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = (cat.id === 0) ? 'btn mint' : 'btn primary';
+                btn.style.display = 'flex';
+                btn.style.alignItems = 'center';
+                btn.style.gap = '8px';
+                btn.style.padding = '10px 14px';
+                btn.style.textAlign = 'left';
+                btn.style.justifyContent = 'flex-start';
+
+                const iconName = cat.icon || 'help-circle';
+                btn.innerHTML = `<i data-lucide="${iconName}"></i> <span>${cat.name}</span>`;
+                btn.onclick = () => losujZApi(cat.id);
+                apiCategoryButtonsDiv.appendChild(btn);
+            });
+
+            apiCategoriesLoaded = true;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        })
+        .catch(err => {
+            console.error('Błąd pobierania kategorii Open Trivia:', err);
+            apiCategoryButtonsDiv.innerHTML = '<span>Błąd ładowania kategorii API</span>';
+        });
+}
+
+// Wywołanie losowania pytania z API
+function losujZApi(categoryId = 0) {
+    if (apiLoader) apiLoader.style.display = 'flex';
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+
+    const trudnosc = difficultySelect ? difficultySelect.value : 'Wszystkie';
+    const autoShow = autoShowObsCheck ? autoShowObsCheck.checked : true;
+
+    socket.emit('drawQuestionFromApi', {
+        categoryId,
+        difficulty: trudnosc,
+        autoShow: autoShow
+    });
+}
+
+// Główny przycisk szybkiego losowania
+if (quickRandomBtn) {
+    quickRandomBtn.onclick = () => {
+        if (currentSourceMode === 'images') {
+            losujPytanieZeZdjeciem('Wszystko');
+        } else if (currentSourceMode === 'api') {
+            losujZApi(0);
+        } else {
+            losujPytanie('Wszystko', window.disabledCats || []);
+        }
+    };
 }
 
 socket.on('usedQuestionsUpdate', (usedIds) => {
@@ -228,14 +413,21 @@ fetch('/api/questions')
     .then(data => {
         allQuestionsDataGlobal = data.allLoadedQuestions || [];
 
+        const textQuestions = allQuestionsDataGlobal.filter(q => !q.img_url && !q.image && !q.zdjecie);
+        const imageQuestions = allQuestionsDataGlobal.filter(q => !!(q.img_url || q.image || q.zdjecie));
+
+        // Wygeneruj kategorie ze zdjęciami
+        renderImageCategories(imageQuestions);
+
+        // Wygeneruj kategorie tekstowe
         if (!categoryButtonsDiv) return;
         categoryButtonsDiv.innerHTML = '';
-        if (allQuestionsDataGlobal.length === 0) {
+        if (textQuestions.length === 0) {
             categoryButtonsDiv.innerHTML = '<span>Brak poprawnych pytań w folderze!</span>';
             return;
         }
 
-        const categories = [...new Set(allQuestionsDataGlobal.map(q => q.kategoria || 'Bez Kategorii'))];
+        const categories = [...new Set(textQuestions.map(q => q.kategoria || 'Bez Kategorii'))];
         categories.unshift('Wszystko');
 
         let disabledCats = [];
@@ -293,6 +485,7 @@ fetch('/api/questions')
         });
         
         updateStats();
+        if (typeof lucide !== 'undefined') lucide.createIcons();
     })
     .catch(err => {
         console.error('Błąd pobierania pytań: ', err);
@@ -301,11 +494,19 @@ fetch('/api/questions')
 
 function losujPytanie(kategoria, disabledArray = []) {
     const trudnosc = difficultySelect ? difficultySelect.value : 'Wszystkie';
-    socket.emit('drawQuestion', { kategoria, trudnosc, allLoadedQuestions: allQuestionsDataGlobal, disabledCats: disabledArray });
+    const textQuestions = allQuestionsDataGlobal.filter(q => !q.img_url && !q.image && !q.zdjecie);
+    socket.emit('drawQuestion', { kategoria, trudnosc, allLoadedQuestions: textQuestions, disabledCats: disabledArray });
 }
 
 socket.on('questionDrawn', (q) => {
     lastDrawnQuestion = q;
+    if (apiLoader) apiLoader.style.display = 'none';
+
+    if (q.zrodlo && q.zrodlo.includes('API')) {
+        apiQuestionsDrawnTotal++;
+        if (statApiCount) statApiCount.textContent = apiQuestionsDrawnTotal;
+    }
+
     if (!currentQuestionInfoDiv) return;
     currentQuestionInfoDiv.style.display = 'block';
     currentQuestionInfoDiv.innerHTML = '';
@@ -318,27 +519,86 @@ socket.on('questionDrawn', (q) => {
     card.style.marginTop = '15px';
 
     let correctLetter = q.poprawna;
-    let correctAnswerText = (q.warianty && correctLetter && q.warianty[correctLetter]) ? q.warianty[correctLetter] : 'Brak Opcji lub Opisowa / Ustna';
+    let correctAnswerText = (q.warianty && correctLetter && q.warianty[correctLetter]) ? q.warianty[correctLetter] : (q.poprawna || 'Brak Opcji lub Opisowa / Ustna');
+
+    let badgesHtml = `<span class="quiz-cat" style="margin-bottom:0; margin-right:8px;">${q.kategoria || 'Bez Kategorii'}</span>`;
+    
+    const imgUrl = q.img_url || q.image || q.zdjecie;
+    if (imgUrl) {
+        badgesHtml += `<span class="api-badge" style="background:rgba(255,180,0,0.15); border-color:var(--amber); color:var(--amber); margin-right:8px;"><i data-lucide="image"></i> Zdjęcie</span>`;
+    }
+    if (q.zrodlo) {
+        badgesHtml += `<span class="api-badge" style="margin-right:8px;"><i data-lucide="sparkles"></i> ${q.zrodlo}</span>`;
+    }
+    if (q.trudnosc) {
+        const diffColor = q.trudnosc === 'latwe' ? 'var(--mint)' : (q.trudnosc === 'trudne' ? 'var(--crimson)' : 'var(--amber)');
+        badgesHtml += `<span style="font-family:var(--font-mono); font-size:11px; padding:3px 8px; background:var(--onyx); border:1px solid var(--onyx-line); color:${diffColor}; text-transform:uppercase; font-weight:700;">${q.trudnosc}</span>`;
+    }
+
+    let imagePreviewHtml = '';
+    if (imgUrl) {
+        imagePreviewHtml = `
+            <div style="margin: 12px 0 16px 0; text-align: left;">
+                <div style="font-family:var(--font-mono); font-size:11px; color:var(--paper); margin-bottom:6px; text-transform:uppercase;">📸 Załączone zdjęcie (widoczne na OBS):</div>
+                <img src="${imgUrl}" alt="Podgląd zdjęcia" style="max-height: 200px; max-width: 100%; border: 3px solid var(--mint); border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.6); object-fit: contain; background: #000; display:block;">
+            </div>
+        `;
+    }
+
+    let variantsHtml = '';
+    if (q.warianty && Object.keys(q.warianty).length > 0) {
+        variantsHtml = '<div class="quiz-grid" style="margin: 16px 0;">';
+        for (const [key, val] of Object.entries(q.warianty)) {
+            if (!val) continue;
+            const isCorrect = key === correctLetter;
+            variantsHtml += `
+                <div class="quiz-opt ${isCorrect ? 'correct' : ''}" style="${isCorrect ? 'border-color:var(--mint); background:rgba(23,217,160,0.15);' : ''}">
+                    <span class="letter" style="${isCorrect ? 'background:var(--mint); color:var(--onyx);' : ''}">${key}</span>
+                    <span class="txt">${val} ${isCorrect ? '<b style="color:var(--mint); margin-left:6px;">(DOBRA)</b>' : ''}</span>
+                </div>
+            `;
+        }
+        variantsHtml += '</div>';
+    } else {
+        variantsHtml = `
+            <div class="q-info" style="font-size:15px; font-weight:700; color:var(--bone); margin:14px 0;">
+                Poprawna odpowiedź: <span class="q-correct" style="color:var(--mint); text-decoration:underline;">${correctAnswerText}</span>
+            </div>
+        `;
+    }
+
+    let originalEnHtml = '';
+    if (q.originalQuestion) {
+        originalEnHtml = `<div style="font-family:var(--font-mono); font-size:11.5px; color:var(--paper); margin-bottom:10px; font-style:italic;">EN: ${q.originalQuestion}</div>`;
+    }
 
     card.innerHTML = `
         <div class="q-content">
-            <div style="font-family:var(--font-mono); font-size:12px; color:var(--mint); text-transform:uppercase; font-weight:700; margin-bottom:6px;">TRWA WYŚWIETLANIE: Kategoria ${q.kategoria || 'Bez Kategorii'}</div>
-            <h3 style="font-family:var(--font-display); font-size:22px; color:var(--bone); margin:8px 0 14px 0;">${q.pytanie}</h3>
-            <div class="q-info" style="font-size:15px; font-weight:700; color:var(--bone);">Poprawna odpowiedź: <span class="q-correct" style="color:var(--mint); text-decoration:underline;">${correctLetter ? correctLetter + ' - ' : ''}${correctAnswerText}</span></div>
+            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+                ${badgesHtml}
+            </div>
+            <h3 style="font-family:var(--font-display); font-size:22px; color:var(--bone); margin:6px 0 10px 0; line-height:1.3;">${q.pytanie}</h3>
+            ${originalEnHtml}
+            ${imagePreviewHtml}
+            ${variantsHtml}
         </div>
         <div style="display:flex; gap:10px; margin-top: 15px; flex-wrap:wrap;">
             <button class="btn mint js-btn-stream"><i data-lucide="tv"></i> Pokaż Pytanie na OBS</button>
-            <button class="btn outline js-btn-answer" style="color:var(--mint); border-color:var(--mint);"><i data-lucide="check-circle"></i> Podświetl dobrą (OBS)</button>
+            <button class="btn cobalt js-btn-answer"><i data-lucide="check-circle"></i> Podświetl poprawną (OBS)</button>
+            <button class="btn crimson js-btn-hide"><i data-lucide="eye-off"></i> Schowaj z OBS</button>
         </div>
     `;
 
     card.querySelector('.js-btn-stream').onclick = () => socket.emit('showQuestion', q);
     card.querySelector('.js-btn-answer').onclick = () => socket.emit('showCorrectAnswerClassic', q.poprawna);
+    card.querySelector('.js-btn-hide').onclick = () => socket.emit('hideQuestion');
 
     currentQuestionInfoDiv.appendChild(card);
+    if (typeof lucide !== 'undefined') lucide.createIcons();
 });
 
 socket.on('drawError', (msg) => {
+    if (apiLoader) apiLoader.style.display = 'none';
     alert(msg);
 });
 
