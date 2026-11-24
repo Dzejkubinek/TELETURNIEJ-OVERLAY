@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENTER TALK PLAY - Zgadnij Melodię (OBS Overlay)</title>
+    <link rel="stylesheet" href="muzyka-overlay.css">
+</head>
+<body>
+    <!-- W OBS: źródło Przeglądarka 1920x1080 + zaznacz "Steruj dźwiękiem przez OBS", żeby fragmenty trafiły na stream -->
+    <div id="root" class="mz-root">
+        <div class="mz-bar">
+            <img src="/Images/logo.png" alt="ETP" class="mz-logo" onerror="this.style.display='none'">
+            <div class="mz-title">ENTER TALK PLAY • ZGADNIJ MELODIĘ</div>
+            <div id="roundBadge" class="mz-badge">RUNDA 0 / 0</div>
+        </div>
+
+        <div class="mz-stage">
+            <div id="discBox" class="mz-disc-box">
+                <div id="disc" class="mz-disc">
+                    <img id="cover" class="mz-cover hidden" alt="">
+                    <div class="mz-disc-hole"></div>
+                </div>
+                <div id="eq" class="mz-eq">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <div class="mz-info">
+                <div id="kicker" class="mz-kicker">POLSKIE HITY</div>
+                <div id="headline" class="mz-headline">CO TO ZA UTWÓR?</div>
+                <div id="subline" class="mz-subline"></div>
+                <div class="mz-progress"><div id="progressFill" class="mz-progress-fill"></div></div>
+                <div id="options" class="mz-options"></div>
+            </div>
+        </div>
+
+        <div id="scoreboard" class="mz-scoreboard"></div>
+    </div>
+
+    <audio id="player" preload="auto"></audio>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="muzyka-overlay.js"></script>
+</body>
+</html>

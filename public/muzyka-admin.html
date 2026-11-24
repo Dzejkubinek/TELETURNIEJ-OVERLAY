@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETP GAMES - Zgadnij Melodię</title>
+    <link rel="icon" href="/Images/faviconlow.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,700&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.js"></script>
+    <style>
+        .g-box { border: 2px solid var(--onyx-line); background: var(--onyx-raised-2); padding: 15px; display: flex; flex-direction: column; gap: 15px; }
+        .g-head { font-family: var(--font-label); font-weight: 700; text-transform: uppercase; font-size: 11px; color: var(--paper); display: flex; align-items: center; gap: 6px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip { border: 2px solid var(--onyx-line); background: var(--onyx); color: var(--paper); padding: 6px 12px; cursor: pointer; font-family: var(--font-label); text-transform: uppercase; font-size: 12px; letter-spacing: .04em; user-select: none; }
+        .chip.on { border-color: var(--amber); color: var(--amber); background: var(--amber-glow); }
+        .chip small { color: var(--paper); margin-left: 4px; font-family: var(--font-mono); }
+        .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+        .track-box { background: var(--onyx); border: 2px solid var(--onyx-line); padding: 20px; display: flex; gap: 20px; align-items: center; min-height: 140px; }
+        .track-box img { width: 120px; height: 120px; object-fit: cover; border: 2px solid var(--amber); background: #000; }
+        .track-artist { font-family: var(--font-label); text-transform: uppercase; color: var(--amber); font-size: 14px; letter-spacing: .06em; }
+        .track-title { font-family: var(--font-display); font-weight: 900; font-size: 30px; color: var(--bone); line-height: 1.1; }
+        .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .opt { border: 2px solid var(--onyx-line); background: var(--onyx); padding: 10px 12px; font-size: 14px; color: var(--paper-bright); display: flex; gap: 10px; }
+        .opt b { font-family: var(--font-mono); color: var(--amber); }
+        .opt.correct { border-color: var(--mint); background: var(--mint-glow); }
+        .status { font-family: var(--font-mono); font-size: 13px; color: var(--paper); }
+        .status.err { color: var(--crimson); }
+        .contestant { display: flex; align-items: center; gap: 10px; background: var(--onyx); border: 2px solid var(--onyx-line); padding: 8px 10px; }
+        .contestant img { width: 40px; height: 40px; object-fit: cover; border: 2px solid var(--onyx-line); }
+        .contestant .nm { flex: 1; font-family: var(--font-label); text-transform: uppercase; color: var(--bone); }
+        .contestant .sc { font-family: var(--font-mono); font-size: 20px; color: var(--amber); min-width: 48px; text-align: right; }
+        .contestant .btn { padding: 6px 10px; }
+        .history-row { font-family: var(--font-mono); font-size: 12px; color: var(--paper); border-bottom: 1px dashed var(--onyx-line); padding: 4px 0; }
+        label.inline { font-size: 12px; font-family: var(--font-label); text-transform: uppercase; color: var(--bone); display: flex; align-items: center; gap: 8px; }
+        .hotkeys kbd { background: var(--onyx-raised); border: 1px solid var(--onyx-line); padding: 2px 6px; font-family: var(--font-mono); font-size: 10px; color: var(--bone); }
+        @media (max-width: 900px) { .grid-2, .opts { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav class="appnav">
+      <div class="logo"><span class="mark">E</span>ETP Games <small>Admin</small></div>
+      <div class="tabs">
+        <a href="/admin.html" class="">Admin Graczy</a>
+        <a href="/familiada-admin.html" class="">Familiada</a>
+        <a href="/grid-admin.html" class="">Grid</a>
+        <a href="/zgadnij-admin.html" class="">Zgadnij Czyje</a>
+        <a href="/gorace-krzeslo-admin.html" class="">Gorące Krzesła</a>
+        <a href="/muzyka-admin.html" class="active">Zgadnij Melodię</a>
+        <a href="/editor.html" class="special">Edytor Pytań</a>
+      </div>
+    </nav>
+
+    <section class="mod">
+        <div class="wrap" style="max-width: 1400px;">
+            <div class="mod-head">
+                <div>
+                    <div class="eyebrow" style="color:var(--amber);">06 / Moduł</div>
+                    <h2>Zgadnij Melodię <span style="color:var(--paper); font-size:.5em; font-family:var(--font-label); text-transform:uppercase; letter-spacing:.05em;">— Polskie Hity</span></h2>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <a class="btn ghost" href="/muzyka-overlay.html" target="_blank"><i data-lucide="monitor"></i> Overlay OBS</a>
+                    <button id="btnToggleOverlay" class="btn outline"><i data-lucide="eye"></i> Pokaż / Ukryj OBS</button>
+                </div>
+            </div>
+
+            <div class="g-box" style="margin-bottom:20px;">
+                <div class="g-head"><i data-lucide="settings"></i> Ustawienia gry</div>
+                <div class="field">
+                    <label>KATEGORIE (brak zaznaczenia = wszystkie)</label>
+                    <div id="categoryChips" class="chips"></div>
+                </div>
+                <div class="field">
+                    <label>GRACZE (z globalnej puli — dodajesz ich w Admin Graczy)</label>
+                    <div id="playerChips" class="chips"></div>
+                </div>
+                <div style="display:flex; gap:20px; align-items:flex-end; flex-wrap:wrap;">
+                    <div class="field" style="margin:0;">
+                        <label>DŁUGOŚĆ FRAGMENTU (SEK)</label>
+                        <input type="number" id="inputClip" min="1" max="30" value="10" class="q-select" style="width:120px; margin:0;">
+                    </div>
+                    <div class="field" style="margin:0;">
+                        <label>LICZBA RUND</label>
+                        <input type="number" id="inputRounds" min="1" max="100" value="10" class="q-select" style="width:120px; margin:0;">
+                    </div>
+                    <label class="inline"><input type="checkbox" id="checkShowOptions" checked> Pokazuj odpowiedzi ABCD na OBS</label>
+                    <button id="btnSaveSetup" class="btn mint" style="margin-left:auto;"><i data-lucide="save"></i> Zapisz ustawienia</button>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="g-box">
+                    <div class="g-head" style="justify-content:space-between;">
+                        <span><i data-lucide="music"></i> Runda <span id="roundInfo">0 / 10</span></span>
+                        <span id="statusText" class="status">Wciśnij "Losuj utwór"</span>
+                    </div>
+
+                    <div class="track-box">
+                        <img id="trackCover" src="/Images/logo.png" alt="Okładka">
+                        <div>
+                            <div id="trackArtist" class="track-artist">—</div>
+                            <div id="trackTitle" class="track-title">Brak utworu</div>
+                            <div class="status" style="margin-top:6px;">Odpowiedź widzisz tylko Ty — na OBS pojawi się po "Odkryj".</div>
+                        </div>
+                    </div>
+
+                    <div id="optionsBox" class="opts"></div>
+
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button id="btnNext" class="btn amber" style="flex:2;"><i data-lucide="shuffle"></i> Losuj utwór</button>
+                        <button id="btnPlay" class="btn mint" style="flex:1;"><i data-lucide="play"></i> Odtwórz</button>
+                        <button id="btnPlayLong" class="btn outline" style="flex:1;" title="Dłuższy fragment (podpowiedź)"><i data-lucide="fast-forward"></i> +5 s</button>
+                        <button id="btnStop" class="btn ghost" style="flex:1;"><i data-lucide="square"></i> Stop</button>
+                        <button id="btnReveal" class="btn cobalt" style="flex:1.5;"><i data-lucide="eye"></i> Odkryj</button>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <label class="inline"><input type="checkbox" id="checkMonitor"> Odsłuch w panelu (słyszysz fragment tutaj)</label>
+                        <div class="hotkeys status">
+                            <kbd>N</kbd> losuj <kbd>Spacja</kbd> odtwórz/stop <kbd>R</kbd> odkryj
+                        </div>
+                        <button id="btnReset" class="btn ghost danger"><i data-lucide="rotate-ccw"></i> Reset gry</button>
+                    </div>
+                </div>
+
+                <div class="g-box">
+                    <div class="g-head"><i data-lucide="trophy"></i> Punkty (dopisywane też do globalnej puli)</div>
+                    <div id="contestantsBox" style="display:flex; flex-direction:column; gap:8px;"></div>
+                    <div class="g-head" style="margin-top:10px;"><i data-lucide="history"></i> Historia</div>
+                    <div id="historyBox" style="max-height:260px; overflow:auto;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <audio id="monitorAudio" preload="none"></audio>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="muzyka-admin.js"></script>
+</body>
+</html>

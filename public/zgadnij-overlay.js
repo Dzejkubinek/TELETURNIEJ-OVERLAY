@@ -223,6 +223,17 @@ function renderOverlay() {
         
         // Kolumna 1: Zestaw
         if (activeSet) {
+            // Zmiana zestawu: najpierw natychmiast rozmyj (bez animacji), dopiero potem podmień zdjęcie,
+            // żeby nowy zestaw nie mignął ostry na OBS
+            if (activeSetImg.dataset.setId !== String(activeSet.id)) {
+                activeSetImg.dataset.setId = String(activeSet.id);
+                if (gameState.isBlurred) {
+                    activeSetImg.style.transition = 'none';
+                    activeSetImg.classList.add('blurred');
+                    void activeSetImg.offsetWidth;
+                    requestAnimationFrame(() => { activeSetImg.style.transition = ''; });
+                }
+            }
             activeSetImg.src = activeSet.image;
             activeSetImg.style.display = 'block';
             setPlaceholder.style.display = 'none';

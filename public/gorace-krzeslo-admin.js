@@ -25,6 +25,8 @@ const gkTimerDisplay = document.getElementById('gkTimerDisplay');
 const gkStatusBanner = document.getElementById('gkStatusBanner');
 const gkCurrentPhrase = document.getElementById('gkCurrentPhrase');
 const gkCategoryInfo = document.getElementById('gkCategoryInfo');
+const gkAdminImageBox = document.getElementById('gkAdminImageBox');
+const gkAdminPhraseImage = document.getElementById('gkAdminPhraseImage');
 
 const btnStartRound = document.getElementById('btnStartRound');
 const btnPassTurn = document.getElementById('btnPassTurn');
@@ -150,9 +152,32 @@ function renderState(state) {
         }
     }
 
-    // Phrase & Category
-    gkCurrentPhrase.textContent = state.currentPhrase || 'Wciśnij "START RUNDY"';
+    // Phrase, Image & Category
+    gkCurrentPhrase.textContent = state.isSkipping ? `⚠️ [PAS] ${state.skippedPhrase || state.currentPhrase}` : (state.currentPhrase || 'Wciśnij "START RUNDY"');
     gkCategoryInfo.textContent = `Kategoria: ${state.selectedCategory || '-'}`;
+
+    if (gkAdminPhraseImage && gkAdminImageBox) {
+        if (state.currentImage) {
+            gkAdminPhraseImage.src = state.currentImage;
+            gkAdminImageBox.style.display = 'block';
+        } else {
+            gkAdminPhraseImage.src = '';
+            gkAdminImageBox.style.display = 'none';
+        }
+    }
+
+    // Blokada przycisków w czasie 2-sekundowej kary za PAS
+    if (state.isSkipping) {
+        btnPassTurn.disabled = true;
+        btnSkipPhrase.disabled = true;
+        btnPassTurn.style.opacity = '0.4';
+        btnSkipPhrase.style.opacity = '0.4';
+    } else {
+        btnPassTurn.disabled = false;
+        btnSkipPhrase.disabled = false;
+        btnPassTurn.style.opacity = '1';
+        btnSkipPhrase.style.opacity = '1';
+    }
 
     // Phase & Turns styling
     cardPlayerA.classList.remove('active-turn', 'loser');
@@ -166,8 +191,13 @@ function renderState(state) {
         gkStatusBanner.textContent = '⚙️ FAZA 1: PRZYGOTOWANIE (USTAW GRACZY I CZAS)';
         gkStatusBanner.style.color = '#ffcc00';
     } else if (state.phase === 'active') {
-        gkStatusBanner.textContent = state.timerRunning ? '🔥 RUNDA W TOKU!' : '⏸️ RUNDA WSTRZYMANA (PAUZA)';
-        gkStatusBanner.style.color = state.timerRunning ? '#00ffcc' : '#ff9900';
+        if (state.isSkipping) {
+            gkStatusBanner.textContent = '🚨 KARA ZA PAS: 2 SEKUNDY! (ODPOWIEDŹ NA EKRANIE, CZAS UCIEKA)';
+            gkStatusBanner.style.color = '#ef4444';
+        } else {
+            gkStatusBanner.textContent = state.timerRunning ? '🔥 RUNDA W TOKU!' : '⏸️ RUNDA WSTRZYMANA (PAUZA)';
+            gkStatusBanner.style.color = state.timerRunning ? '#00ffcc' : '#ff9900';
+        }
 
         if (state.activeTurn === 'A') {
             cardPlayerA.classList.add('active-turn');
@@ -257,9 +287,11 @@ document.addEventListener('keydown', (e) => {
 
     if (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyZ') {
         e.preventDefault();
+        if (currentState && currentState.isSkipping) return;
         socket.emit('goraceKrzesloPassTurn');
     } else if (e.code === 'KeyS' || e.code === 'Backspace') {
         e.preventDefault();
+        if (currentState && currentState.isSkipping) return;
         socket.emit('goraceKrzesloSkipPhrase');
     } else if (e.code === 'KeyP') {
         e.preventDefault();

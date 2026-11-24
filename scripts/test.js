@@ -20,21 +20,10 @@ console.log('=============================================\n');
 
 // 1. Walidacja składni wszystkich plików JS
 console.log('--- 1. SPRAWDZANIE SKŁADNI JS ---');
-const jsFiles = [
-    'server.js',
-    'lib/imageCache.js',
-    'lib/triviaApi.js',
-    'public/admin.js',
-    'public/editor.js',
-    'public/familiada-admin.js',
-    'public/grid-admin.js',
-    'public/gorace-krzeslo-admin.js',
-    'public/gorace-krzeslo-overlay.js',
-    'public/zgadnij-admin.js',
-    'public/zgadnij-history-overlay.js',
-    'public/zgadnij-overlay.js',
-    'public/zgadnij-players-overlay.js'
-];
+// Wszystkie pliki JS projektu (wykrywane automatycznie — nowy plik nie zostanie pominięty)
+const jsFiles = ['server.js', ...['lib', 'games', 'public', 'scripts'].filter(dir => fs.existsSync(path.join(ROOT_DIR, dir))).flatMap(dir =>
+    fs.readdirSync(path.join(ROOT_DIR, dir)).filter(f => f.endsWith('.js')).map(f => `${dir}/${f}`)
+)];
 
 jsFiles.forEach(rel => {
     const full = path.join(ROOT_DIR, rel);
@@ -103,10 +92,38 @@ htmlFiles.forEach(file => {
     }
 });
 
+// 3b. Spójność zdarzeń socket.io (każdy emit ma odbiorcę i odwrotnie)
+console.log('\n--- 3b. SPÓJNOŚĆ ZDARZEŃ SOCKET.IO ---');
+{
+    // Strona serwera = server.js + moduły gier z games/
+    const gamesDir = path.join(ROOT_DIR, 'games');
+    const srv = [path.join(ROOT_DIR, 'server.js'), ...(fs.existsSync(gamesDir) ? fs.readdirSync(gamesDir).filter(f => f.endsWith('.js')).map(f => path.join(gamesDir, f)) : [])]
+        .map(f => fs.readFileSync(f, 'utf8')).join('\n');
+    const front = fs.readdirSync(publicDir).filter(f => /\.(js|html)$/.test(f)).map(f => fs.readFileSync(path.join(publicDir, f), 'utf8')).join('\n');
+    const ons = src => new Set([...src.matchAll(/socket\.on\(\s*['"]([\w:-]+)['"]/g)].map(m => m[1]));
+    const emits = src => new Set([...src.matchAll(/(?:socket|io)(?:\.to\([^)]*\))?\.emit\(\s*['"]([\w:-]+)['"]/g)].map(m => m[1]));
+    const builtIn = new Set(['connect', 'disconnect', 'connection']);
+    const srvOn = ons(srv), srvEmit = emits(srv), fOn = ons(front), fEmit = emits(front);
+    [...fEmit].filter(e => !srvOn.has(e)).forEach(e => assert(false, `Panel wysyła "${e}", ale serwer go nie obsługuje`));
+    [...srvOn].filter(e => !builtIn.has(e) && !fEmit.has(e)).forEach(e => assert(false, `Serwer obsługuje "${e}", ale nikt go nie wysyła (martwy kod)`));
+    [...srvEmit].filter(e => !fOn.has(e)).forEach(e => assert(false, `Serwer wysyła "${e}", ale żaden overlay/panel go nie słucha`));
+    [...fOn].filter(e => !builtIn.has(e) && !srvEmit.has(e)).forEach(e => assert(false, `Overlay słucha "${e}", ale serwer go nigdy nie wysyła`));
+    assert(true, `Zdarzenia socket.io spójne (${srvOn.size} obsługiwanych, ${srvEmit.size} wysyłanych)`);
+}
+
 // 4. Testy endpointów HTTP serwera Express
 console.log('\n--- 4. TESTY INTEGRACYJNE HTTP SERWERA ---');
 async function testServer() {
     process.env.PORT = '3098';
+    // Serwer testowy pracuje na KOPII stanu gier, żeby test nie nadpisywał prawdziwych danych w data/
+    const os = require('os');
+    const tmpData = fs.mkdtempSync(path.join(os.tmpdir(), 'etp-test-data-'));
+    const realData = path.join(ROOT_DIR, 'data');
+    if (fs.existsSync(realData)) {
+        fs.readdirSync(realData).filter(f => f.endsWith('.json')).forEach(f => fs.copyFileSync(path.join(realData, f), path.join(tmpData, f)));
+    }
+    process.env.DATA_DIR = tmpData;
+    process.on('exit', () => { try { fs.rmSync(tmpData, { recursive: true, force: true }); } catch (e) {} });
     
     // Uruchom server
     require(path.join(ROOT_DIR, 'server.js'));
@@ -127,6 +144,9 @@ async function testServer() {
         '/zgadnij-history-overlay.html',
         '/zgadnij-players-overlay.html',
         '/gorace-krzeslo-overlay.html',
+        '/muzyka-admin.html',
+        '/muzyka-overlay.html',
+        '/api/muzyka/categories',
         '/overlay.html',
         '/question.html',
         '/title-overlay.html',
