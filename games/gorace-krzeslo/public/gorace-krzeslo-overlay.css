@@ -127,6 +127,17 @@ body, html { width: 100%; height: 100%; overflow: hidden; background: transparen
     box-shadow: 0 0 25px rgba(239, 68, 68, 0.6);
     animation: popIn 0.3s ease-out;
 }
+/* Poprawne zgadnięcie: zielony wariant paska */
+.gk-skip-banner.guessed {
+    background: var(--mint);
+    color: #0f0f11;
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.6);
+}
+.gk-skip-banner.guessed .gk-skip-answer { color: #0f0f11; }
+.gk-phrase-container.guessed-active {
+    border-color: var(--mint);
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.4);
+}
 .gk-skip-kicker {
     font-size: 18px;
     letter-spacing: 1px;

@@ -65,14 +65,37 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     ok(last.usedQuestionsUpdate.includes('TEST_Q1'), 'grid: pytania trafiają do wspólnej pamięci (rdzeń)');
 
     // Gorące krzesła: start, PAS, ukrycie gracza -> odświeżenie (szyna)
+    // Drugie połączenie = panel admina (pełny stan); `s` udaje overlay OBS (stan bez hasła)
+    const adm = io('http://localhost:3086');
+    let admState;
+    adm.on('goraceKrzesloStateUpdate', d => { admState = d; });
+    await new Promise(r => adm.on('connect', r));
+    adm.emit('goraceKrzesloRequestState', { admin: true }); await w(200);
     s.emit('goraceKrzesloSetupDuel', { category: 'The Floor - Flagi Państw', roundTimeLimit: 20 }); await w(150);
     s.emit('goraceKrzesloStartRound'); await w(1300);
     ok(last.goraceKrzesloStateUpdate.state.phase === 'active' && last.goraceKrzesloStateUpdate.state.currentImage, 'krzesła: runda ze zdjęciem');
     ok(last.goraceKrzesloStateUpdate.state.timerA < 20, 'krzesła: zegar tyka');
+    ok(last.goraceKrzesloStateUpdate.state.currentPhrase === null && !last.goraceKrzesloStateUpdate.categories && last.goraceKrzesloStateUpdate.state.usedPhrases.length === 0,
+        'krzesła: overlay NIE dostaje hasła ani bazy haseł');
+    ok(admState && admState.state.currentPhrase && admState.categories, 'krzesła: panel admina dostaje hasło (' + (admState && admState.state.currentPhrase) + ')');
     s.emit('goraceKrzesloSkipPhrase'); await w(200);
     ok(last.goraceKrzesloStateUpdate.state.isSkipping === true, 'krzesła: PAS pokazuje odpowiedź');
+    ok(last.goraceKrzesloStateUpdate.state.skippedPhrase === admState.state.skippedPhrase && !!admState.state.skippedPhrase, 'krzesła: po PAS overlay dostaje odpowiedź na 2 s');
     await w(2100);
     ok(last.goraceKrzesloStateUpdate.state.isSkipping === false, 'krzesła: po 2 s nowe hasło');
+    // Zgadł: hasło na OBS przez 1,5 s, zegary stoją, potem tura przeciwnika
+    const turnBefore = last.goraceKrzesloStateUpdate.state.activeTurn;
+    const phraseBefore = admState.state.currentPhrase;
+    s.emit('goraceKrzesloPassTurn'); await w(150);
+    const g = last.goraceKrzesloStateUpdate.state;
+    ok(g.isGuessed === true && g.guessedPhrase === phraseBefore, 'krzesła: po zgadnięciu overlay pokazuje hasło (' + g.guessedPhrase + ')');
+    const tA = g.timerA, tB = g.timerB;
+    await w(1100);
+    ok(last.goraceKrzesloStateUpdate.state.timerA === tA && last.goraceKrzesloStateUpdate.state.timerB === tB, 'krzesła: w trakcie pokazywania zegary stoją');
+    await w(600);
+    const g2 = last.goraceKrzesloStateUpdate.state;
+    ok(!g2.isGuessed && g2.guessedPhrase === null && g2.activeTurn !== turnBefore && g2.currentPhrase === null, 'krzesła: po 1,5 s tura przeciwnika, hasło znów ukryte');
+    adm.close();
     s.emit('goraceKrzesloResetGame'); await w(150);
     const gkN = last.goraceKrzesloStateUpdate_n, zgN = last.zgadnijStateUpdate_n;
     s.emit('togglePlayerVisibility', pid); await w(200);

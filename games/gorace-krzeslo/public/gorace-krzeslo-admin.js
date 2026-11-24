@@ -153,7 +153,10 @@ function renderState(state) {
     }
 
     // Phrase, Image & Category
-    gkCurrentPhrase.textContent = state.isSkipping ? `⚠️ [PAS] ${state.skippedPhrase || state.currentPhrase}` : (state.currentPhrase || 'Wciśnij "START RUNDY"');
+    const revealing = state.isSkipping || state.isGuessed;
+    gkCurrentPhrase.textContent = state.isSkipping ? `⚠️ [PAS] ${state.skippedPhrase || state.currentPhrase}`
+        : state.isGuessed ? `✅ [ZGADŁ] ${state.guessedPhrase || state.currentPhrase}`
+        : (state.currentPhrase || 'Wciśnij "START RUNDY"');
     gkCategoryInfo.textContent = `Kategoria: ${state.selectedCategory || '-'}`;
 
     if (gkAdminPhraseImage && gkAdminImageBox) {
@@ -166,8 +169,8 @@ function renderState(state) {
         }
     }
 
-    // Blokada przycisków w czasie 2-sekundowej kary za PAS
-    if (state.isSkipping) {
+    // Blokada przycisków, gdy na OBS jest pokazywana odpowiedź (PAS 2 s / zgadnięte 1,5 s)
+    if (revealing) {
         btnPassTurn.disabled = true;
         btnSkipPhrase.disabled = true;
         btnPassTurn.style.opacity = '0.4';
@@ -194,6 +197,9 @@ function renderState(state) {
         if (state.isSkipping) {
             gkStatusBanner.textContent = '🚨 KARA ZA PAS: 2 SEKUNDY! (ODPOWIEDŹ NA EKRANIE, CZAS UCIEKA)';
             gkStatusBanner.style.color = '#ef4444';
+        } else if (state.isGuessed) {
+            gkStatusBanner.textContent = '✅ ZGADŁ! HASŁO NA EKRANIE (ZEGARY STOJĄ), ZARAZ TURA PRZECIWNIKA';
+            gkStatusBanner.style.color = '#17D9A0';
         } else {
             gkStatusBanner.textContent = state.timerRunning ? '🔥 RUNDA W TOKU!' : '⏸️ RUNDA WSTRZYMANA (PAUZA)';
             gkStatusBanner.style.color = state.timerRunning ? '#00ffcc' : '#ff9900';
@@ -287,11 +293,11 @@ document.addEventListener('keydown', (e) => {
 
     if (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyZ') {
         e.preventDefault();
-        if (currentState && currentState.isSkipping) return;
+        if (currentState && (currentState.isSkipping || currentState.isGuessed)) return;
         socket.emit('goraceKrzesloPassTurn');
     } else if (e.code === 'KeyS' || e.code === 'Backspace') {
         e.preventDefault();
-        if (currentState && currentState.isSkipping) return;
+        if (currentState && (currentState.isSkipping || currentState.isGuessed)) return;
         socket.emit('goraceKrzesloSkipPhrase');
     } else if (e.code === 'KeyP') {
         e.preventDefault();
@@ -372,13 +378,13 @@ socket.on('stateUpdate', (playersObj) => {
 
 // Poproś o stan po nawiązaniu połączenia (nie DOMContentLoaded, bo socket może nie być gotowy)
 socket.on('connect', () => {
-    socket.emit('goraceKrzesloRequestState');
+    socket.emit('goraceKrzesloRequestState', { admin: true });
 });
 
 document.addEventListener('DOMContentLoaded', () => {
     initFooterOverlayLinks();
     // Jeśli socket już połączony (np. szybki load), też poproś od razu
     if (socket.connected) {
-        socket.emit('goraceKrzesloRequestState');
+        socket.emit('goraceKrzesloRequestState', { admin: true });
     }
 });
