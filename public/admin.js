@@ -632,13 +632,13 @@ const obsOverlayLinks = [
     { label: "Powered by ETP", url: "/powered-overlay.html" }
 ];
 
-function initFooterOverlayLinks() {
+function initFooterOverlayLinks(gameLinks = []) {
     const container = document.getElementById('obsFooterLinks');
     if (!container) return;
     container.innerHTML = '';
-    
+
     const origin = window.location.origin;
-    obsOverlayLinks.forEach(l => {
+    [...obsOverlayLinks, ...gameLinks].forEach(l => {
         const fullUrl = origin + l.url;
         const div = document.createElement('div');
         div.style.background = 'var(--onyx-raised-2)';
@@ -670,10 +670,13 @@ function initFooterOverlayLinks() {
     });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    initFooterOverlayLinks();
-});
 initFooterOverlayLinks();
+// Overlaye zainstalowanych gier (z manifestów modułów, patrz public/nav.js)
+if (window.ETP_GAMES) {
+    window.ETP_GAMES.then(games => initFooterOverlayLinks(
+        games.flatMap(g => (g.overlays || []).map(o => ({ label: `${g.name}: ${o.name}`, url: o.url })))
+    ));
+}
 
 socket.on('connect', () => {
     socket.emit('requestState');

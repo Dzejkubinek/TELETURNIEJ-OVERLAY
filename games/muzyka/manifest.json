@@ -1,0 +1,9 @@
+{
+  "id": "muzyka",
+  "name": "Zgadnij Melodię",
+  "order": 60,
+  "admin": "/muzyka-admin.html",
+  "overlays": [
+    { "name": "Zgadnij Melodię", "url": "/muzyka-overlay.html", "desc": "Płyta, odpowiedzi ABCD i wyniki; odtwarza fragmenty (włącz „Steruj dźwiękiem przez OBS”)" }
+  ]
+}

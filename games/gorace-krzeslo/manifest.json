@@ -1,0 +1,9 @@
+{
+  "id": "gorace-krzeslo",
+  "name": "Gorące Krzesła",
+  "order": 50,
+  "admin": "/gorace-krzeslo-admin.html",
+  "overlays": [
+    { "name": "Gorące Krzesło", "url": "/gorace-krzeslo-overlay.html", "desc": "Pasek pojedynku 1v1 z timerem i aktualnym hasłem" }
+  ]
+}

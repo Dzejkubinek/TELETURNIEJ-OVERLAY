@@ -1,0 +1,10 @@
+{
+  "id": "grid",
+  "name": "Grid",
+  "order": 30,
+  "admin": "/grid-admin.html",
+  "overlays": [
+    { "name": "Grid Środek", "url": "/grid-overlay.html", "desc": "Główna tablica 5x5 siatki pytań na środku ekranu" },
+    { "name": "Grid Prawa Strona", "url": "/grid-overlay-right.html", "desc": "Boczna tablica siatki pytań" }
+  ]
+}
