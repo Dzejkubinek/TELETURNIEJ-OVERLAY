@@ -3,14 +3,14 @@
  *
  * Samodzielny moduł: własny stan (data/data_muzyka.json), własne zdarzenia socket.io (prefiks "muzyka"),
  * własne endpointy. Z rdzeniem łączy go tylko wspólna pula graczy (ctx.getPlayers / ctx.savePlayers).
- * Podłączenie w server.js:  require('./games/muzyka')(ctx)
+ * Ładowany automatycznie przez rdzeń (server.js wczytuje każdy folder games/<id>/ z index.js i manifest.json).
  *
  * Przebieg rundy: admin losuje utwór -> "Odtwórz" puszcza fragment na overlayu (OBS przechwytuje dźwięk)
  * -> gracze zgadują (ABCD) -> admin przyznaje punkty -> "Odkryj" pokazuje okładkę, wykonawcę i tytuł.
  */
 const fs = require('fs');
 const path = require('path');
-const musicApi = require('../lib/musicApi');
+const musicApi = require('../../lib/musicApi');
 
 const DEFAULT_STATE = {
     phase: 'idle',          // idle | loading | ready | playing | revealed
@@ -28,7 +28,9 @@ const DEFAULT_STATE = {
     error: null
 };
 
-module.exports = function registerMuzyka({ app, io, dataDir, getPlayers, savePlayers }) {
+module.exports = function registerMuzyka(ctx) {
+    const { app, io, dataDir, players: corePlayers, bus } = ctx;
+    const getPlayers = corePlayers.all;
     const STATE_FILE = path.join(dataDir, 'data_muzyka.json');
     let state = { ...DEFAULT_STATE };
     try {
@@ -55,6 +57,9 @@ module.exports = function registerMuzyka({ app, io, dataDir, getPlayers, savePla
         io.emit('muzykaStateUpdate', { state: publicState(), players, categories: musicApi.getCategories() });
         io.to('muzyka-admin').emit('muzykaAdminState', state); // pełny stan (z odpowiedzią) tylko dla paneli admina
     }
+
+    bus.on('players:changed', broadcast);
+    ctx.onRequestState(() => broadcast());
 
     app.get('/api/muzyka/categories', (req, res) => {
         try { res.json({ categories: musicApi.getCategories() }); }
@@ -139,9 +144,7 @@ module.exports = function registerMuzyka({ app, io, dataDir, getPlayers, savePla
             const d = Math.round(+delta) || 0;
             if (!players[playerId] || !d) return;
             state.scores[playerId] = (state.scores[playerId] || 0) + d;
-            players[playerId].points = (players[playerId].points || 0) + d;
-            savePlayers();
-            io.emit('stateUpdate', players);
+            corePlayers.addPoints(playerId, d);
             if (d > 0) {
                 const entry = state.history.find(h => state.current && h.trackId === state.current.trackId);
                 if (entry && !entry.winners.includes(playerId)) entry.winners.push(playerId);

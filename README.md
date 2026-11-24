@@ -102,29 +102,40 @@ W OBS Studio dodaj źródło **Browser Source (Źródło Przeglądarki)** i usta
 
 ---
 
-## 📁 Struktura Folderów i Baz Danych
+## 📁 Struktura: rdzeń + moduły gier
+
+Każda gra jest osobnym modułem w `games/<id>/`. Rdzeń (`server.js`) trzyma wspólną pulę graczy, quiz 1 z 10, edytor pytań i dźwięki, a moduły gier wczytuje automatycznie. Gry nie odwołują się do siebie nawzajem: korzystają tylko z kontekstu rdzenia (gracze, pamięć użytych pytań, szyna zdarzeń). Edycja gracza w panelu dowolnej gry zmienia go globalnie.
 
 ```
 TELETURNIEJ OVERLAY/
-├── server.js                     # Główny serwer Express + Socket.IO
+├── server.js                     # Rdzeń: gracze, 1 z 10, edytor, dźwięki, ładowanie gier
 ├── start.bat                     # Skrypt szybkiego uruchomienia
-├── public/                       # Panele administracyjne, nakładki i style
-│   ├── global.css                # Design System ETP v4 (zmienne, tokeny, reset)
-│   ├── admin.html / admin.js     # Panel 1 z 10
-│   ├── familiada-*.html / *.js   # Panel i nakładka Familiady
-│   ├── grid-*.html / *.js        # Panel i nakładki Siatki 5x5
-│   ├── zgadnij-*.html / *.js     # Panel i nakładki Zgadnij Czyje
-│   ├── gorace-krzeslo-*.html     # Panel i nakładka Gorącego Krzesła
+├── public/                       # Strony rdzenia
+│   ├── global.css                # Design System ETP v4
+│   ├── nav.js                    # Wspólna nawigacja (zakładki z listy zainstalowanych gier)
+│   ├── admin.html / admin.js     # Admin Graczy + 1 z 10
 │   ├── editor.html / editor.js   # Edytor pytań
-│   ├── players/                  # Awatary zawodników
+│   ├── overlay.html, question.html, audio.html, title-overlay.html, powered-overlay.html
+│   ├── players/                  # Awatary zawodników (wspólna pula graczy)
 │   └── sets/                     # Zdjęcia zestawów do Zgadnij Czyje
-├── data/                         # Pliki stanu sesji gry (JSON)
-├── Pytania/                      # Bazy pytań 1 z 10 (JSON)
-├── Pytania_Familiada/            # Bazy pytań Familiady (JSON)
-├── Pytania_Grid/                 # Bazy pytań do Gridu (JSON)
-├── Pytania_Gorace_Krzesla/       # Hasła do Gorącego Krzesła (JSON)
-└── Sound/                        # Efekty dźwiękowe (good, wrong, win, death, roll)
+├── games/                        # Moduły gier (każdy folder = jedna gra)
+│   ├── familiada/                #   index.js (serwer) + manifest.json + public/ (panel, overlay)
+│   ├── grid/
+│   ├── zgadnij/
+│   ├── gorace-krzeslo/
+│   └── muzyka/
+├── lib/                          # imageCache, triviaApi (Open Trivia DB + Groq), musicApi (Deezer)
+├── scripts/                      # Testy i generatory baz (patrz package.json)
+├── data/                         # Stan gier (JSON, nie trafia do repo)
+├── Pytania*/                     # Bazy pytań i haseł poszczególnych trybów
+└── Sound/                        # Efekty dźwiękowe
 ```
+
+### Wydawanie w częściach
+* **Wyłączenie gry:** usuń jej folder z `games/` albo uruchom serwer z listą gier, np. `ETP_GAMES=familiada,muzyka` (Windows: linia `set ETP_GAMES=familiada,muzyka` w `start.bat` przed `node server.js`). Gra znika z menu, z sekcji OBS i z serwera, a reszta działa bez zmian.
+* **Paczka "rdzeń + wybrane gry":** `server.js`, `public/`, `lib/`, `package.json` i wybrane foldery `games/<id>/` (plus ich bazy pytań).
+* **Nowa gra:** folder `games/<id>/` z `manifest.json` (`id`, `name`, `order`, `admin`, `overlays`), `index.js` (`module.exports = function (ctx) {...}`) i `public/`. Kontekst `ctx` udostępnia: `app`, `io`, `bus` (zdarzenia `players:changed`, `player:removed`, `player:unassigned`), `players` (`all`, `addPoints`, `idFromName`), `questions` (`loadDir`, `verifyImages`, `markUsed`), `loadJson` / `saveJson`, `dataDir`, `rootDir` i `onRequestState`.
+* **Testy:** `npm test` sprawdza m.in. manifesty, brak odwołań między grami i uruchomienie rdzenia z jedną grą. `npm run test:games` sprawdza zachowanie każdej gry przez socket.io.
 
 ---
 

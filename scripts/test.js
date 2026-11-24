@@ -20,10 +20,21 @@ console.log('=============================================\n');
 
 // 1. Walidacja składni wszystkich plików JS
 console.log('--- 1. SPRAWDZANIE SKŁADNI JS ---');
+// Struktura: rdzeń (server.js, public/) + moduły gier games/<id>/{index.js, manifest.json, public/}
+const publicDir = path.join(ROOT_DIR, 'public');
+const gamesDir = path.join(ROOT_DIR, 'games');
+const gameIds = fs.existsSync(gamesDir) ? fs.readdirSync(gamesDir).filter(d => fs.existsSync(path.join(gamesDir, d, 'index.js'))) : [];
+// Wszystkie katalogi stron serwowane pod "/" (rdzeń + gry)
+const publicDirs = [publicDir, ...gameIds.map(id => path.join(gamesDir, id, 'public')).filter(d => fs.existsSync(d))];
+const listFiles = (dir, re) => fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => re.test(f)).map(f => path.join(dir, f)) : [];
+
 // Wszystkie pliki JS projektu (wykrywane automatycznie — nowy plik nie zostanie pominięty)
-const jsFiles = ['server.js', ...['lib', 'games', 'public', 'scripts'].filter(dir => fs.existsSync(path.join(ROOT_DIR, dir))).flatMap(dir =>
-    fs.readdirSync(path.join(ROOT_DIR, dir)).filter(f => f.endsWith('.js')).map(f => `${dir}/${f}`)
-)];
+const jsFiles = [
+    path.join(ROOT_DIR, 'server.js'),
+    ...['lib', 'scripts'].flatMap(d => listFiles(path.join(ROOT_DIR, d), /\.js$/)),
+    ...gameIds.map(id => path.join(gamesDir, id, 'index.js')),
+    ...publicDirs.flatMap(d => listFiles(d, /\.js$/))
+].map(f => path.relative(ROOT_DIR, f));
 
 jsFiles.forEach(rel => {
     const full = path.join(ROOT_DIR, rel);
@@ -64,42 +75,44 @@ jsonFiles.forEach(f => {
 
 // 3. Sprawdzanie zasobów w plikach HTML (Images, Scripts, Stylesheets)
 console.log('\n--- 3. SPRAWDZANIE ZASOBÓW STATYCZNYCH W HTML ---');
-const publicDir = path.join(ROOT_DIR, 'public');
-const htmlFiles = fs.readdirSync(publicDir).filter(f => f.endsWith('.html'));
+// Plik może leżeć w public/ rdzenia albo w public/ dowolnej gry (wszystkie są serwowane pod "/")
+const existsInPublic = (url) => publicDirs.some(d => fs.existsSync(path.join(d, url.replace(/^\//, '').split('?')[0])));
+const isLocal = (url) => !/^(https?:)?\/\//.test(url) && !url.startsWith('data:') && !url.startsWith('/socket.io/');
 
-htmlFiles.forEach(file => {
-    const content = fs.readFileSync(path.join(publicDir, file), 'utf8');
-
-    // Sprawdź brakujące lokalne skrypty
-    const scriptRegex = /<script[^>]+src=["']([^"']+)["']/gi;
-    let match;
-    while ((match = scriptRegex.exec(content)) !== null) {
-        const src = match[1];
-        if (!src.startsWith('http') && !src.startsWith('//') && !src.startsWith('/socket.io/')) {
-            const resolved = src.startsWith('/') ? path.join(publicDir, src) : path.join(publicDir, src);
-            assert(fs.existsSync(resolved), `[${file}] Skrypt istnieje: ${src}`);
-        }
+publicDirs.flatMap(d => listFiles(d, /\.html$/)).forEach(full => {
+    const file = path.relative(ROOT_DIR, full);
+    const content = fs.readFileSync(full, 'utf8');
+    for (const [, src] of content.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)) {
+        if (isLocal(src)) assert(existsInPublic(src), `[${file}] Skrypt istnieje: ${src}`);
     }
-
-    // Sprawdź brakujące arkusze stylów
-    const linkRegex = /<link[^>]+href=["']([^"']+)["']/gi;
-    while ((match = linkRegex.exec(content)) !== null) {
-        const href = match[1];
-        if (!href.startsWith('http') && !href.startsWith('//') && !href.startsWith('data:')) {
-            const resolved = href.startsWith('/') ? path.join(publicDir, href) : path.join(publicDir, href);
-            assert(fs.existsSync(resolved), `[${file}] Arkusz styli/ikona istnieje: ${href}`);
-        }
+    for (const [, href] of content.matchAll(/<link[^>]+href=["']([^"']+)["']/gi)) {
+        if (isLocal(href)) assert(existsInPublic(href), `[${file}] Arkusz styli/ikona istnieje: ${href}`);
     }
+});
+
+// 3a. Manifesty gier
+console.log('\n--- 3a. MANIFESTY MODUŁÓW GIER ---');
+gameIds.forEach(id => {
+    const manifestPath = path.join(gamesDir, id, 'manifest.json');
+    assert(fs.existsSync(manifestPath), `[games/${id}] Ma manifest.json`);
+    if (!fs.existsSync(manifestPath)) return;
+    const m = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    assert(m.id === id, `[games/${id}] id w manifeście zgodne z nazwą folderu`);
+    [m.admin, ...(m.overlays || []).map(o => o.url)].filter(Boolean).forEach(url =>
+        assert(fs.existsSync(path.join(gamesDir, id, 'public', url.replace(/^\//, ''))), `[games/${id}] Strona z manifestu istnieje w module: ${url}`));
+    // Gra nie może sięgać do plików innej gry
+    const src = fs.readFileSync(path.join(gamesDir, id, 'index.js'), 'utf8');
+    gameIds.filter(other => other !== id).forEach(other =>
+        assert(!src.includes(`games/${other}`) && !src.includes(`../${other}`), `[games/${id}] Nie importuje modułu ${other}`));
 });
 
 // 3b. Spójność zdarzeń socket.io (każdy emit ma odbiorcę i odwrotnie)
 console.log('\n--- 3b. SPÓJNOŚĆ ZDARZEŃ SOCKET.IO ---');
 {
-    // Strona serwera = server.js + moduły gier z games/
-    const gamesDir = path.join(ROOT_DIR, 'games');
-    const srv = [path.join(ROOT_DIR, 'server.js'), ...(fs.existsSync(gamesDir) ? fs.readdirSync(gamesDir).filter(f => f.endsWith('.js')).map(f => path.join(gamesDir, f)) : [])]
+    // Strona serwera = rdzeń + moduły gier; strona klienta = public/ rdzenia + public/ gier
+    const srv = [path.join(ROOT_DIR, 'server.js'), ...gameIds.map(id => path.join(gamesDir, id, 'index.js'))]
         .map(f => fs.readFileSync(f, 'utf8')).join('\n');
-    const front = fs.readdirSync(publicDir).filter(f => /\.(js|html)$/.test(f)).map(f => fs.readFileSync(path.join(publicDir, f), 'utf8')).join('\n');
+    const front = publicDirs.flatMap(d => listFiles(d, /\.(js|html)$/)).map(f => fs.readFileSync(f, 'utf8')).join('\n');
     const ons = src => new Set([...src.matchAll(/socket\.on\(\s*['"]([\w:-]+)['"]/g)].map(m => m[1]));
     const emits = src => new Set([...src.matchAll(/(?:socket|io)(?:\.to\([^)]*\))?\.emit\(\s*['"]([\w:-]+)['"]/g)].map(m => m[1]));
     const builtIn = new Set(['connect', 'disconnect', 'connection']);
@@ -165,7 +178,9 @@ async function testServer() {
         '/api/grid-questions',
         '/api/familiada-questions',
         '/api/gorace-krzeslo-categories',
-        '/api/trivia-categories'
+        '/api/trivia-categories',
+        '/api/games',
+        '/nav.js'
     ];
 
     for (const urlPath of testUrls) {
@@ -194,6 +209,35 @@ async function testServer() {
                 resolve();
             });
         });
+    }
+
+    // 5. Wydanie w częściach: rdzeń + tylko wybrana gra (osobny proces z ETP_GAMES)
+    console.log('\n--- 5. WYDANIE W CZĘŚCIACH (ETP_GAMES) ---');
+    if (gameIds.length > 1) {
+        const only = gameIds.includes('gorace-krzeslo') ? 'gorace-krzeslo' : gameIds[0];
+        const other = gameIds.find(id => id !== only);
+        const otherAdmin = JSON.parse(fs.readFileSync(path.join(gamesDir, other, 'manifest.json'), 'utf8')).admin;
+        const child = require('child_process').spawn(process.execPath, [path.join(ROOT_DIR, 'server.js')], {
+            env: { ...process.env, PORT: '3097', ETP_GAMES: only },
+            stdio: 'ignore'
+        });
+        const get = (url) => new Promise(resolve => {
+            http.get(`http://localhost:3097${url}`, res => {
+                let data = '';
+                res.on('data', c => data += c);
+                res.on('end', () => resolve({ status: res.statusCode, data }));
+            }).on('error', () => resolve({ status: 0, data: '' }));
+        });
+        let games = null;
+        for (let i = 0; i < 30 && !games; i++) {
+            await new Promise(r => setTimeout(r, 200));
+            const r = await get('/api/games');
+            if (r.status === 200) games = JSON.parse(r.data).games;
+        }
+        assert(games && games.length === 1 && games[0].id === only, `Tylko gra "${only}" wczytana (${games ? games.map(g => g.id).join(',') : 'serwer nie wystartował'})`);
+        assert((await get('/admin.html')).status === 200, 'Panel graczy (rdzeń) działa bez pozostałych gier');
+        assert((await get(otherAdmin)).status === 404, `Panel wyłączonej gry "${other}" nie jest serwowany (${otherAdmin})`);
+        child.kill();
     }
 
     console.log('\n=============================================');

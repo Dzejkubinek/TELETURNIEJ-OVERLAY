@@ -70,15 +70,7 @@
 <body>
     <nav class="appnav">
       <div class="logo"><span class="mark">E</span>ETP Games <small>Admin</small></div>
-      <div class="tabs">
-        <a href="/admin.html" class="active">Admin Graczy</a>
-        <a href="/familiada-admin.html" class="">Familiada</a>
-        <a href="/grid-admin.html" class="">Grid</a>
-        <a href="/zgadnij-admin.html" class="">Zgadnij Czyje</a>
-        <a href="/gorace-krzeslo-admin.html" class="">Gorące Krzesła</a>
-        <a href="/muzyka-admin.html" class="">Zgadnij Melodię</a>
-        <a href="/editor.html" class="special">Edytor Pytań</a>
-      </div>
+      <div class="tabs"><a href="/admin.html" class="active">Admin Graczy</a><a href="/editor.html" class="special">Edytor Pytań</a></div>
     </nav>
 
     <section class="mod">
@@ -267,10 +259,10 @@
             <div class="p-row" style="flex-direction:column; align-items:stretch; gap:6px;">
                 <div class="lbl" style="text-align:center;">Dołącz do drużyny</div>
                 <div style="display:flex; gap:6px;">
-                    <button class="btn outline" style="flex:1; padding: 6px 4px; font-size:9.5px;" onclick="assignToGame(this, 'familiada', 'left')">FAM A</button>
-                    <button class="btn outline" style="flex:1; padding: 6px 4px; font-size:9.5px;" onclick="assignToGame(this, 'familiada', 'right')">FAM B</button>
-                    <button class="btn crimson" style="flex:1; padding: 6px 4px; font-size:9.5px;" onclick="assignToGame(this, 'grid', 1)">GRID CZERW</button>
-                    <button class="btn cobalt" style="flex:1; padding: 6px 4px; font-size:9.5px;" onclick="assignToGame(this, 'grid', 2)">GRID NIEB</button>
+                    <button data-game="familiada" class="btn outline" style="flex:1; padding: 6px 4px; font-size:9.5px;" onclick="assignToGame(this, 'familiada', 'left')">FAM A</button>
+                    <button data-game="familiada" class="btn outline" style="flex:1; padding: 6px 4px; font-size:9.5px;" onclick="assignToGame(this, 'familiada', 'right')">FAM B</button>
+                    <button data-game="grid" class="btn crimson" style="flex:1; padding: 6px 4px; font-size:9.5px;" onclick="assignToGame(this, 'grid', 1)">GRID CZERW</button>
+                    <button data-game="grid" class="btn cobalt" style="flex:1; padding: 6px 4px; font-size:9.5px;" onclick="assignToGame(this, 'grid', 2)">GRID NIEB</button>
                 </div>
             </div>
 
@@ -299,7 +291,8 @@
   <div class="fine">Hard-Edge Noir · System Designu v2.0 · Enter Talk Play</div>
 </footer>
 
-<script src="/socket.io/socket.io.js"></script>
+<script src="/nav.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>

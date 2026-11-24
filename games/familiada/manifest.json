@@ -1,0 +1,9 @@
+{
+  "id": "familiada",
+  "name": "Familiada",
+  "order": 20,
+  "admin": "/familiada-admin.html",
+  "overlays": [
+    { "name": "Familiada Tablica", "url": "/familiada-overlay.html", "desc": "Tablica familiady z odpowiedziami i krzyżykami błędów" }
+  ]
+}
