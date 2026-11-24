@@ -20,8 +20,9 @@ console.log('=============================================\n');
 
 // 1. Walidacja składni wszystkich plików JS
 console.log('--- 1. SPRAWDZANIE SKŁADNI JS ---');
-// Struktura: rdzeń (server.js, public/) + moduły gier games/<id>/{index.js, manifest.json, public/}
-const publicDir = path.join(ROOT_DIR, 'public');
+// Struktura: rdzeń src/ (server.js, lib/, public/) + treści content/ + moduły gier games/<id>/{index.js, manifest.json, public/, content/}
+const SERVER = path.join(ROOT_DIR, 'src', 'server.js');
+const publicDir = path.join(ROOT_DIR, 'src', 'public');
 const gamesDir = path.join(ROOT_DIR, 'games');
 const gameIds = fs.existsSync(gamesDir) ? fs.readdirSync(gamesDir).filter(d => fs.existsSync(path.join(gamesDir, d, 'index.js'))) : [];
 // Wszystkie katalogi stron serwowane pod "/" (rdzeń + gry)
@@ -30,9 +31,9 @@ const listFiles = (dir, re) => fs.existsSync(dir) ? fs.readdirSync(dir).filter(f
 
 // Wszystkie pliki JS projektu (wykrywane automatycznie — nowy plik nie zostanie pominięty)
 const jsFiles = [
-    path.join(ROOT_DIR, 'server.js'),
-    ...['lib', 'scripts'].flatMap(d => listFiles(path.join(ROOT_DIR, d), /\.js$/)),
-    ...gameIds.map(id => path.join(gamesDir, id, 'index.js')),
+    SERVER,
+    ...[path.join(ROOT_DIR, 'src', 'lib'), path.join(ROOT_DIR, 'scripts')].flatMap(d => listFiles(d, /\.js$/)),
+    ...gameIds.flatMap(id => listFiles(path.join(gamesDir, id), /\.js$/)),
     ...publicDirs.flatMap(d => listFiles(d, /\.js$/))
 ].map(f => path.relative(ROOT_DIR, f));
 
@@ -99,6 +100,14 @@ publicDirs.flatMap(d => listFiles(d, /\.html$/)).forEach(full => {
     });
 }
 
+// 3-ter. Porządek w katalogu głównym — tylko ustalona struktura projektu
+{
+    const allowed = new Set(['.git', '.gitignore', '.env', '.env.example', 'node_modules', 'package.json', 'package-lock.json',
+        'README.md', 'start.bat', 'src', 'games', 'content', 'data', 'scripts', 'docs', 'Z palca']);
+    fs.readdirSync(ROOT_DIR).forEach(name =>
+        assert(allowed.has(name), `Katalog główny: "${name}" ${allowed.has(name) ? 'na swoim miejscu' : '— nie pasuje do struktury (przenieś do src/, content/, games/<gra>/content/, docs/ albo usuń)'}`));
+}
+
 // 3a. Manifesty gier
 console.log('\n--- 3a. MANIFESTY MODUŁÓW GIER ---');
 gameIds.forEach(id => {
@@ -107,6 +116,8 @@ gameIds.forEach(id => {
     if (!fs.existsSync(manifestPath)) return;
     const m = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
     assert(m.id === id, `[games/${id}] id w manifeście zgodne z nazwą folderu`);
+    (m.content || []).forEach(c =>
+        assert(fs.existsSync(path.join(gamesDir, id, c.path)), `[games/${id}] Folder z treścią istnieje: ${c.path}`));
     [m.admin, ...(m.overlays || []).map(o => o.url)].filter(Boolean).forEach(url =>
         assert(fs.existsSync(path.join(gamesDir, id, 'public', url.replace(/^\//, ''))), `[games/${id}] Strona z manifestu istnieje w module: ${url}`));
     // Gra nie może sięgać do plików innej gry
@@ -119,7 +130,7 @@ gameIds.forEach(id => {
 console.log('\n--- 3b. SPÓJNOŚĆ ZDARZEŃ SOCKET.IO ---');
 {
     // Strona serwera = rdzeń + moduły gier; strona klienta = public/ rdzenia + public/ gier
-    const srv = [path.join(ROOT_DIR, 'server.js'), ...gameIds.map(id => path.join(gamesDir, id, 'index.js'))]
+    const srv = [SERVER, ...gameIds.flatMap(id => listFiles(path.join(gamesDir, id), /\.js$/))]
         .map(f => fs.readFileSync(f, 'utf8')).join('\n');
     const front = publicDirs.flatMap(d => listFiles(d, /\.(js|html)$/)).map(f => fs.readFileSync(f, 'utf8')).join('\n');
     const ons = src => new Set([...src.matchAll(/socket\.on\(\s*['"]([\w:-]+)['"]/g)].map(m => m[1]));
@@ -148,7 +159,7 @@ async function testServer() {
     process.on('exit', () => { try { fs.rmSync(tmpData, { recursive: true, force: true }); } catch (e) {} });
     
     // Uruchom server
-    require(path.join(ROOT_DIR, 'server.js'));
+    require(SERVER);
     await new Promise(r => setTimeout(r, 1500));
 
     const testUrls = [
@@ -226,7 +237,7 @@ async function testServer() {
         const only = gameIds.includes('gorace-krzeslo') ? 'gorace-krzeslo' : gameIds[0];
         const other = gameIds.find(id => id !== only);
         const otherAdmin = JSON.parse(fs.readFileSync(path.join(gamesDir, other, 'manifest.json'), 'utf8')).admin;
-        const child = require('child_process').spawn(process.execPath, [path.join(ROOT_DIR, 'server.js')], {
+        const child = require('child_process').spawn(process.execPath, [SERVER], {
             env: { ...process.env, PORT: '3097', ETP_GAMES: only },
             stdio: 'ignore'
         });

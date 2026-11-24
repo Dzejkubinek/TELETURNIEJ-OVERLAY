@@ -4,8 +4,27 @@
   "order": 40,
   "admin": "/zgadnij-admin.html",
   "overlays": [
-    { "name": "Zgadnij Zestaw", "url": "/zgadnij-overlay.html", "desc": "Główny kadr z prezentacją zestawu zdjęć" },
-    { "name": "Zgadnij Historia", "url": "/zgadnij-history-overlay.html", "desc": "Panel historii rund ze stronicowaniem i rotacją" },
-    { "name": "Zgadnij Gracze", "url": "/zgadnij-players-overlay.html", "desc": "Lista graczy ze statusem typowania w rundzie" }
+    {
+      "name": "Zgadnij Zestaw",
+      "url": "/zgadnij-overlay.html",
+      "desc": "Główny kadr z prezentacją zestawu zdjęć"
+    },
+    {
+      "name": "Zgadnij Historia",
+      "url": "/zgadnij-history-overlay.html",
+      "desc": "Panel historii rund ze stronicowaniem i rotacją"
+    },
+    {
+      "name": "Zgadnij Gracze",
+      "url": "/zgadnij-players-overlay.html",
+      "desc": "Lista graczy ze statusem typowania w rundzie"
+    }
+  ],
+  "content": [
+    {
+      "name": "Zgadnij Czyje - zestawy (zdjęcia)",
+      "path": "content/zestawy",
+      "info": "Podfolder = kategoria, plik = Właściciel__opis.jpg (np. zabka/Marvo__hot-dog.jpg)."
+    }
   ]
 }

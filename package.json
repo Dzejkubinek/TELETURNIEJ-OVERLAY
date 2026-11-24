@@ -2,15 +2,16 @@
   "name": "teleturniej-overlay",
   "version": "2.0.0",
   "description": "ETP Games v2.0 - Interaktywny System Teleturniejowy & OBS Overlays",
-  "main": "server.js",
+  "main": "src/server.js",
   "scripts": {
-    "start": "node server.js",
+    "start": "node src/server.js",
     "test": "node scripts/test.js",
+    "test:games": "node scripts/test_games_e2e.js",
     "test:trivia": "node scripts/test_trivia_e2e.js",
     "check:images": "node scripts/check_images.js",
+    "skroty": "node scripts/skroty_z_palca.js",
     "build:images": "node scripts/build_full_image_and_floor_db.js",
-    "build:music": "node scripts/build_music_db.js",
-    "test:games": "node scripts/test_games_e2e.js"
+    "build:music": "node scripts/build_music_db.js"
   },
   "keywords": [],
   "author": "",

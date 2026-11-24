@@ -24,10 +24,8 @@ Całość została zaprojektowana w nowoczesnym stylu **ETP Design System v4** (
 4. Uruchom serwer:
    ```bash
    npm start
-   # lub
-   node server.js
    ```
-   *Wskazówka: W systemie Windows możesz po prostu dwukrotnie kliknąć plik `start.bat`.*
+   *W Windows wystarczy dwuklik na `start.bat`: sprawdzi Node.js, przy pierwszym uruchomieniu zainstaluje zależności, utworzy folder **Z palca** i otworzy panel.*
 5. Serwer wystartuje pod adresem: **`http://localhost:3000`**
 
 ---
@@ -35,7 +33,7 @@ Całość została zaprojektowana w nowoczesnym stylu **ETP Design System v4** (
 ## 🕹️ Moduły i Tryby Rozgrywki
 
 ### 1. 🏆 1 z 10 / Teleturniej Klasyczny (`/admin.html`)
-* **Baza Pytań**: Rekurencyjne ładowanie tysięcy pytań z folderu `Pytania/`, filtrowanie po kategoriach i trudności.
+* **Baza Pytań**: Rekurencyjne ładowanie tysięcy pytań z folderu `content/pytania/`, filtrowanie po kategoriach i trudności.
 * **Sterowanie Odpowiedziami**: Podświetlanie prawidłowej opcji (`A/B/C/D`) w kolorze miętowym na nakładce OBS.
 * **Zarządzanie Graczami**: Dodawanie zawodników, naliczanie punktów, odejmowanie żyć z automatycznymi dźwiękami.
 * **Ukrywanie Graczy**: Nieaktywni/odpadający gracze są przenoszeni na koniec listy w formie kompaktowych kafelków z ikonami Lucide.
@@ -54,7 +52,7 @@ Całość została zaprojektowana w nowoczesnym stylu **ETP Design System v4** (
 * **Zarządzanie Składami**: Przypisywanie zawodników do lewej i prawej drużyny.
 
 ### 4. 🕵️ Zgadnij Czyje (`/zgadnij-admin.html`)
-* **Zestawy Graczy**: Wczytywanie zestawów tematycznych ze zdjęciami z folderu `public/sets/`.
+* **Zestawy Graczy**: Wczytywanie zestawów tematycznych ze zdjęciami z folderu `games/zgadnij/content/zestawy/` (podfolder = kategoria, plik = `Właściciel__opis.jpg`).
 * **Typowanie w Czasie Rzeczywistym**: Wybór zawodników i ich typów bez możliwości wybrania samego siebie.
 * **Bezpieczna Historia OBS**: 
   - W trakcie gry nakładka historii pokazuje rundy i typy z ukrytym właścicielem (`Właściciel: Ukryte`).
@@ -102,49 +100,51 @@ W OBS Studio dodaj źródło **Browser Source (Źródło Przeglądarki)** i usta
 
 ---
 
-## 📁 Struktura: rdzeń + moduły gier
-
-Każda gra jest osobnym modułem w `games/<id>/`. Rdzeń (`server.js`) trzyma wspólną pulę graczy, quiz 1 z 10, edytor pytań i dźwięki, a moduły gier wczytuje automatycznie. Gry nie odwołują się do siebie nawzajem: korzystają tylko z kontekstu rdzenia (gracze, pamięć użytych pytań, szyna zdarzeń). Edycja gracza w panelu dowolnej gry zmienia go globalnie.
+## 📁 Struktura projektu
 
 ```
 TELETURNIEJ OVERLAY/
-├── server.js                     # Rdzeń: gracze, 1 z 10, edytor, dźwięki, ładowanie gier
-├── start.bat                     # Skrypt szybkiego uruchomienia
-├── public/                       # Strony rdzenia
-│   ├── global.css                # Design System ETP v4
-│   ├── nav.js                    # Wspólna nawigacja (zakładki z listy zainstalowanych gier)
-│   ├── admin.html / admin.js     # Admin Graczy + 1 z 10
-│   ├── editor.html / editor.js   # Edytor pytań
-│   ├── overlay.html, question.html, audio.html, title-overlay.html, powered-overlay.html
-│   ├── players/                  # Awatary zawodników (wspólna pula graczy)
-│   └── sets/                     # Zdjęcia zestawów do Zgadnij Czyje
-├── games/                        # Moduły gier (każdy folder = jedna gra)
-│   ├── familiada/                #   index.js (serwer) + manifest.json + public/ (panel, overlay)
-│   ├── grid/
-│   ├── zgadnij/
-│   ├── gorace-krzeslo/
-│   └── muzyka/
-├── lib/                          # imageCache, triviaApi (Open Trivia DB + Groq), musicApi (Deezer)
-├── scripts/                      # Testy i generatory baz (patrz package.json)
-├── data/                         # Stan gier (JSON, nie trafia do repo)
-├── Pytania*/                     # Bazy pytań i haseł poszczególnych trybów
-└── Sound/                        # Efekty dźwiękowe
+├── Z palca/                 ← skróty do folderów, które uzupełniasz ręcznie + "CO GDZIE WRZUCAĆ.txt"
+├── start.bat                ← uruchomienie jednym kliknięciem
+│
+├── src/                     KOD RDZENIA
+│   ├── server.js            gracze, quiz 1 z 10, edytor pytań, dźwięki, ładowanie gier
+│   ├── lib/                 imageCache (zdjęcia z Wikimedia), triviaApi (Open Trivia DB + Groq)
+│   └── public/              panele i overlaye rdzenia, global.css, nav.js, Images/
+│
+├── content/                 TREŚCI RDZENIA
+│   ├── gracze/              zdjęcia graczy (plik = nick, np. Marvo.jpg)
+│   ├── pytania/             pytania 1 z 10 (.json, ABCD i TAK/NIE)
+│   ├── obrazki-pytan/       zdjęcia do pytań (adres w pytaniu: /img_cache/<plik>)
+│   └── dzwieki/             efekty dźwiękowe
+│
+├── games/                   MODUŁY GIER — każdy folder to kompletna gra
+│   ├── familiada/           index.js · manifest.json · public/ · content/pytania/
+│   ├── grid/                index.js · manifest.json · public/ · content/pytania/
+│   ├── zgadnij/             index.js · manifest.json · public/ · content/zestawy/
+│   ├── gorace-krzeslo/      index.js · manifest.json · public/ · content/hasla/
+│   └── muzyka/              index.js · manifest.json · public/ · content/ · musicApi.js
+│
+├── data/                    stan gier i logi (tworzone w trakcie działania, poza repo)
+├── scripts/                 testy, generatory baz, skróty "Z palca"
+└── docs/                    makiety i notatki (poza repo)
 ```
 
+### 📂 Folder „Z palca”
+Skróty do wszystkich folderów, do których wrzucasz pliki ręcznie: zdjęcia graczy, pytania 1 z 10 i obrazki do nich, dźwięki, pytania Familiady i Gridu, hasła Gorących Krzeseł, zestawy Zgadnij Czyje i listę artystów. W środku jest też `CO GDZIE WRZUCAĆ.txt` z gotowymi wzorami plików.
+Folder tworzy się sam przy każdym starcie `start.bat` (albo `npm run skroty`). Skróty gier biorą się z pola `content` w `games/<gra>/manifest.json`, więc nowa gra sama doda swoje.
+Po dodaniu zdjęć graczy kliknij **Skanuj folder** w Admin Graczy. Nowe pytania i hasła widać po odświeżeniu panelu (F5).
+
 ### Wydawanie w częściach
-* **Wyłączenie gry:** usuń jej folder z `games/` albo uruchom serwer z listą gier, np. `ETP_GAMES=familiada,muzyka` (Windows: linia `set ETP_GAMES=familiada,muzyka` w `start.bat` przed `node server.js`). Gra znika z menu, z sekcji OBS i z serwera, a reszta działa bez zmian.
-* **Paczka "rdzeń + wybrane gry":** `server.js`, `public/`, `lib/`, `package.json` i wybrane foldery `games/<id>/` (plus ich bazy pytań).
-* **Nowa gra:** folder `games/<id>/` z `manifest.json` (`id`, `name`, `order`, `admin`, `overlays`), `index.js` (`module.exports = function (ctx) {...}`) i `public/`. Kontekst `ctx` udostępnia: `app`, `io`, `bus` (zdarzenia `players:changed`, `player:removed`, `player:unassigned`), `players` (`all`, `addPoints`, `idFromName`), `questions` (`loadDir`, `verifyImages`, `markUsed`), `loadJson` / `saveJson`, `dataDir`, `rootDir` i `onRequestState`.
-* **Testy:** `npm test` sprawdza m.in. manifesty, brak odwołań między grami i uruchomienie rdzenia z jedną grą. `npm run test:games` sprawdza zachowanie każdej gry przez socket.io.
+* **Wyłączenie gry:** usuń jej folder z `games/` albo ustaw listę gier, np. `set ETP_GAMES=familiada,muzyka` w `start.bat`. Gra znika z menu, z sekcji OBS i z serwera, a reszta działa bez zmian.
+* **Paczka „rdzeń + wybrane gry”:** `src/`, `content/`, `scripts/`, `package.json`, `start.bat` i wybrane foldery `games/<gra>/` (gra zabiera ze sobą swoje treści z `content/`).
+* **Nowa gra:** folder `games/<id>/` z `manifest.json` (`id`, `name`, `order`, `admin`, `overlays`, `content`), `index.js` (`module.exports = function (ctx) {...}`), `public/` i `content/`. Kontekst `ctx` udostępnia: `app`, `io`, `bus` (zdarzenia `players:changed`, `player:removed`, `player:unassigned`), `players` (`all`, `addPoints`, `idFromName`), `questions` (`loadDir`, `verifyImages`, `markUsed`), `images` (`ensureCached`, `localPath`), `serveStatic`, `loadJson` / `saveJson`, `dataDir`, `rootDir` i `onRequestState`.
+* **Testy:** `npm test` sprawdza m.in. porządek w katalogu głównym, manifesty, brak odwołań między grami, nieużywane pliki i uruchomienie rdzenia z jedną grą. `npm run test:games` sprawdza zachowanie każdej gry przez socket.io.
 
 ---
 
-## 🛡️ Bezpieczeństwo i Prywatność Danych (.gitignore)
-Plik `.gitignore` został skonfigurowany w taki sposób, aby wrażliwe i produkcyjne dane nie trafiały do repozytorium:
-* Zdjęcia i awatary graczy są ignorowane (zachowany jest wzorzec testowy).
-* Zestawy zdjęć są ignorowane (z wyjątkiem folderu `Testowa/`).
-* Duże archiwa i bazy pytań są ignorowane (szablony `WZOR_*.json` są zachowane).
-* Pliki stanu gry w folderze `data/` są ignorowane, zapobiegając nadpisywaniu stanu sesji.
+## 🛡️ Prywatność danych
+Do repozytorium trafiają tylko kod, wzory i przykłady. Poza repo zostają: zdjęcia graczy, Twoje pytania, hasła i zestawy, obrazki do pytań, stan gier (`data/`), folder `Z palca`, `docs/` oraz `.env` z kluczami.
 
 ---
 

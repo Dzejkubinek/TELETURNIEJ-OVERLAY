@@ -4,7 +4,22 @@
   "order": 30,
   "admin": "/grid-admin.html",
   "overlays": [
-    { "name": "Grid Środek", "url": "/grid-overlay.html", "desc": "Główna tablica 5x5 siatki pytań na środku ekranu" },
-    { "name": "Grid Prawa Strona", "url": "/grid-overlay-right.html", "desc": "Boczna tablica siatki pytań" }
+    {
+      "name": "Grid Środek",
+      "url": "/grid-overlay.html",
+      "desc": "Główna tablica 5x5 siatki pytań na środku ekranu"
+    },
+    {
+      "name": "Grid Prawa Strona",
+      "url": "/grid-overlay-right.html",
+      "desc": "Boczna tablica siatki pytań"
+    }
+  ],
+  "content": [
+    {
+      "name": "Grid - pytania",
+      "path": "content/pytania",
+      "info": "Pliki .json: [{\"id\":\"moje_001\",\"kategoria\":\"Matematyka\",\"trudnosc\":\"latwe\",\"typ\":\"OTWARTE\",\"pytanie\":\"Ile wynosi 7 x 8?\",\"poprawna\":\"56\"}] (pytanie ze zdjęciem: dodaj \"img_url\")."
+    }
   ]
 }

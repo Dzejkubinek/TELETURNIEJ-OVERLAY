@@ -4,13 +4,13 @@
  * Deezer API: darmowe, bez klucza, 30-sekundowe fragmenty MP3. Linki do fragmentów są podpisane
  * i wygasają, dlatego listy utworów trzymamy w pamięci tylko przez kilkanaście minut i pobieramy je
  * na bieżąco przy losowaniu rundy.
- * Baza artystów (z ID Deezera): Pytania_Audio/polskie_hity.json (generuje scripts/build_music_db.js).
+ * Baza artystów (z ID Deezera): games/muzyka/content/polskie_hity.json (generuje scripts/build_music_db.js).
  */
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
-const DB_FILE = path.join(__dirname, '..', 'Pytania_Audio', 'polskie_hity.json');
+const DB_FILE = path.join(__dirname, 'content', 'polskie_hity.json');
 const TRACKS_TTL_MS = 15 * 60 * 1000;
 const TOP_TRACKS_PER_ARTIST = 10; // tylko największe hity, żeby dało się je rozpoznać
 const SKIP_TITLE = /\b(remix|live|instrumental|karaoke|acoustic|akustycznie|intro|outro|skit|sped up|slowed)\b/i;

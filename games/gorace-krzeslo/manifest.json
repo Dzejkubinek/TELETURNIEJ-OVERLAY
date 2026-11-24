@@ -4,6 +4,17 @@
   "order": 50,
   "admin": "/gorace-krzeslo-admin.html",
   "overlays": [
-    { "name": "Gorące Krzesło", "url": "/gorace-krzeslo-overlay.html", "desc": "Pasek pojedynku 1v1 z timerem i aktualnym hasłem" }
+    {
+      "name": "Gorące Krzesło",
+      "url": "/gorace-krzeslo-overlay.html",
+      "desc": "Pasek pojedynku 1v1 z timerem i aktualnym hasłem"
+    }
+  ],
+  "content": [
+    {
+      "name": "Gorące Krzesła - hasła",
+      "path": "content/hasla",
+      "info": "hasla.json: {\"Nazwa kategorii\": [\"hasło\", \"hasło\", {\"text\":\"hasło ze zdjęciem\",\"image\":\"/img_cache/plik.jpg\"}]}. Gdy brak hasla.json, używany jest WZOR_HASLA.json."
+    }
   ]
 }

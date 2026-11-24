@@ -8,7 +8,7 @@ process.env.PORT = '3086';
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'gm-'));
 const realData = path.join(ROOT, 'data');
 if (fs.existsSync(realData)) for (const f of fs.readdirSync(realData).filter(f => f.endsWith('.json'))) fs.copyFileSync(path.join(realData, f), path.join(process.env.DATA_DIR, f));
-require(path.join(ROOT, 'server.js'));
+require(path.join(ROOT, 'src', 'server.js'));
 const io = require('socket.io-client');
 const w = ms => new Promise(r => setTimeout(r, ms));
 let fails = 0;

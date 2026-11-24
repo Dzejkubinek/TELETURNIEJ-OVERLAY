@@ -71,7 +71,7 @@ function render() {
         c => `${esc(c.name)}<small>${c.artists}</small>`);
     renderChips(playerChips, allPlayers.map(p => ({ ...p, key: p.id })), selectedPlayers,
         p => esc(p.name));
-    if (!allPlayers.length) playerChips.innerHTML = '<span class="status">Brak graczy — dodaj zdjęcia graczy w folderze public/players.</span>';
+    if (!allPlayers.length) playerChips.innerHTML = '<span class="status">Brak graczy — dodaj zdjęcia graczy (Z palca → Gracze - zdjęcia) i kliknij „Skanuj folder” w Admin Graczy.</span>';
 
     $('roundInfo').textContent = `${s.round} / ${s.totalRounds}`;
 

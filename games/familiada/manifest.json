@@ -4,6 +4,17 @@
   "order": 20,
   "admin": "/familiada-admin.html",
   "overlays": [
-    { "name": "Familiada Tablica", "url": "/familiada-overlay.html", "desc": "Tablica familiady z odpowiedziami i krzyżykami błędów" }
+    {
+      "name": "Familiada Tablica",
+      "url": "/familiada-overlay.html",
+      "desc": "Tablica familiady z odpowiedziami i krzyżykami błędów"
+    }
+  ],
+  "content": [
+    {
+      "name": "Familiada - pytania",
+      "path": "content/pytania",
+      "info": "Pliki .json: [{\"id\":\"moje_001\",\"question\":\"Więcej niż jedno zwierzę to...?\",\"answers\":[{\"text\":\"Stado\",\"points\":36},{\"text\":\"Wataha\",\"points\":10}]}]"
+    }
   ]
 }
