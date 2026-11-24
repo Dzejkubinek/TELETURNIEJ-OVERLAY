@@ -74,7 +74,7 @@
         <div class="kicker" id="qKicker">KATEGORIA</div>
         <h3 id="qContent">Treść pytania</h3>
         <div id="qImageBox" style="display:none; margin: 20px auto 10px auto; text-align:center;">
-            <img id="qImage" src="" alt="Zdjęcie do pytania" onerror="this.parentElement.style.display='none'" style="max-height: 440px; max-width: 100%; border: 3px solid var(--amber); border-radius: 4px; box-shadow: var(--shadow-hard-md); object-fit: contain; background: #000; display: inline-block;">
+            <img id="qImage" alt="Zdjęcie do pytania" onerror="this.parentElement.style.display='none'" style="max-height: 440px; max-width: 100%; border: 3px solid var(--amber); border-radius: 4px; box-shadow: var(--shadow-hard-md); object-fit: contain; background: #000; display: inline-block;">
         </div>
         <div id="qVariants" class="quiz-grid" style="margin-top: 35px;">
             <!-- Warianty generowane tutaj -->
@@ -110,7 +110,7 @@
                 qImage.src = imgUrl;
                 qImageBox.style.display = 'block';
             } else {
-                qImage.src = '';
+                qImage.removeAttribute('src');
                 qImageBox.style.display = 'none';
             }
 
@@ -122,11 +122,13 @@
             if (hasVariants) {
                 qVariants.style.display = 'grid';
                 for (const [key, val] of Object.entries(q.warianty)) {
-                    if (!val) continue;
+                    // TAK/NIE: warianty mają puste opisy ({Tak:"", Nie:""}) — pokazujemy samą nazwę
+                    const isYesNo = !val;
+                    const letter = isYesNo ? (/^tak$/i.test(key) ? '✓' : (/^nie$/i.test(key) ? '✗' : key)) : key;
                     const opt = document.createElement('div');
                     opt.className = 'quiz-opt';
                     opt.id = 'opt-' + key;
-                    opt.innerHTML = `<span class="letter">${key}</span><span class="txt">${val}</span>`;
+                    opt.innerHTML = `<span class="letter">${letter}</span><span class="txt">${isYesNo ? key.toUpperCase() : val}</span>`;
                     qVariants.appendChild(opt);
                 }
             } else {
@@ -139,7 +141,7 @@
         socket.on('hideQuestion', () => {
             qCard.classList.remove('show');
             if (qImageBox) qImageBox.style.display = 'none';
-            if (qImage) qImage.src = '';
+            if (qImage) qImage.removeAttribute('src');
         });
 
         function revealCorrectAnswer(ans) {

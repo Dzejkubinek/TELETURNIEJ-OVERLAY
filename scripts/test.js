@@ -90,6 +90,15 @@ publicDirs.flatMap(d => listFiles(d, /\.html$/)).forEach(full => {
     }
 });
 
+// 3-bis. Martwe pliki: każdy JS/CSS w katalogach stron musi być załadowany przez jakąś stronę
+{
+    const allHtml = publicDirs.flatMap(d => listFiles(d, /\.html$/)).map(f => fs.readFileSync(f, 'utf8')).join('\n');
+    publicDirs.flatMap(d => listFiles(d, /\.(js|css)$/)).forEach(f => {
+        const name = path.basename(f);
+        assert(new RegExp(`(src|href)=["'][^"']*\\b${name.replace(/\./g, '\\.')}["']`).test(allHtml), `Plik jest używany przez stronę: ${path.relative(ROOT_DIR, f)}`);
+    });
+}
+
 // 3a. Manifesty gier
 console.log('\n--- 3a. MANIFESTY MODUŁÓW GIER ---');
 gameIds.forEach(id => {
