@@ -65,16 +65,15 @@ const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' } });
 
 app.use(cors());
-// Nagłówki cache dla przeglądarki i OBS
-app.use((req, res, next) => {
-    if (/^\/(img_cache|Images|sounds|Sounds)\//.test(req.url)) {
-        res.setHeader('Cache-Control', 'public, max-age=86400, immutable');
-    } else if (req.url.endsWith('.css') || req.url.endsWith('.js')) {
-        res.setHeader('Cache-Control', 'public, max-age=3600');
+// Cache: obrazki i dźwięki na dobę; HTML/JS/CSS zawsze sprawdzane (ETag), żeby po aktualizacji
+// panele i overlaye w OBS od razu dostawały nowy kod, a nie wersję sprzed godziny
+const STATIC_OPTIONS = {
+    setHeaders: (res, filePath) => {
+        const ext = path.extname(filePath).toLowerCase();
+        res.setHeader('Cache-Control', ['.html', '.js', '.css', '.json'].includes(ext) ? 'no-cache' : 'public, max-age=86400');
     }
-    next();
-});
-app.use(express.static(PUBLIC_DIR, { maxAge: '1h' }));
+};
+app.use(express.static(PUBLIC_DIR, STATIC_OPTIONS));
 
 // Dźwięki z folderu Sound + aliasy nazw używanych w starszych panelach
 const SOUND_ALIASES = {
@@ -89,11 +88,11 @@ app.use(['/sounds', '/Sounds'], (req, res, next) => {
     const target = SOUND_ALIASES[requested.toLowerCase()] || requested;
     const fullPath = path.join(SOUNDS_DIR, target);
     if (fullPath.startsWith(SOUNDS_DIR) && fs.existsSync(fullPath) && !fs.statSync(fullPath).isDirectory()) {
-        return res.sendFile(fullPath);
+        return res.sendFile(fullPath, { maxAge: '1d' });
     }
     next();
 });
-app.use(['/sounds', '/Sounds'], express.static(SOUNDS_DIR));
+app.use(['/sounds', '/Sounds'], express.static(SOUNDS_DIR, STATIC_OPTIONS));
 app.use(express.json());
 
 app.get('/', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'admin.html')));
@@ -488,7 +487,7 @@ for (const id of fs.existsSync(GAMES_DIR) ? fs.readdirSync(GAMES_DIR).sort() : [
     if (manifest.enabled === false || (enabledFilter && !enabledFilter.has(manifest.id || id))) continue;
     try {
         const publicDir = path.join(dir, 'public');
-        if (fs.existsSync(publicDir)) app.use(express.static(publicDir, { maxAge: '1h' }));
+        if (fs.existsSync(publicDir)) app.use(express.static(publicDir, STATIC_OPTIONS));
         require(dir)(gameContext);
         installedGames.push({ id: manifest.id || id, name: manifest.name || id, order: manifest.order || 100, admin: manifest.admin, overlays: manifest.overlays || [] });
     } catch (e) {

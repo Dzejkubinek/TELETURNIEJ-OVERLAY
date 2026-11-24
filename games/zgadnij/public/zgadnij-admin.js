@@ -245,7 +245,7 @@ function updateUI() {
     if (gameState.isSetVisible) {
         visibilityBadge.textContent = "OBS: Widoczny";
         visibilityBadge.classList.add('visible');
-        toggleObsVisibilityBtn.innerHTML = '<i data-lucide="tv-off"></i> Ukryj z OBS';
+        toggleObsVisibilityBtn.innerHTML = '<i data-lucide="monitor-off"></i> Ukryj z OBS';
         toggleObsVisibilityBtn.className = 'btn crimson';
         toggleObsVisibilityBtn.style.flex = '1';
     } else {

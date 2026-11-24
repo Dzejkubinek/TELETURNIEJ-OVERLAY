@@ -13,6 +13,35 @@ socket.on('stateUpdate', (players) => {
 
 socket.on('playerError', (msg) => alert(msg));
 
+// Dodawanie gracza (ksywka + zdjęcie) — zapis do public/players przez rdzeń
+const uploadPlayerForm = document.getElementById('uploadPlayerForm');
+if (uploadPlayerForm) {
+    uploadPlayerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const status = document.getElementById('uploadStatus');
+        const name = document.getElementById('newPlayerName').value.trim();
+        const file = document.getElementById('newPlayerImage').files[0];
+        if (!name || !file) return;
+        // Nazwa musi być przed plikiem — serwer nadaje plikowi nazwę gracza
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('image', file);
+        status.textContent = 'Wysyłanie…';
+        try {
+            const res = await fetch('/api/zgadnij/upload-player', { method: 'POST', body: formData });
+            const data = await res.json();
+            if (!data.success) throw new Error(data.message || 'błąd serwera');
+            status.textContent = `Dodano: ${name}`;
+            status.style.color = 'var(--mint)';
+            uploadPlayerForm.reset();
+        } catch (err) {
+            status.textContent = `Błąd: ${err.message}`;
+            status.style.color = 'var(--crimson)';
+        }
+        setTimeout(() => { status.textContent = ''; status.style.color = ''; }, 4000);
+    });
+}
+
 if (spinWheelBtn) {
     spinWheelBtn.addEventListener('click', () => {
         socket.emit('startPlayerRoulette');
@@ -539,12 +568,14 @@ socket.on('questionDrawn', (q) => {
     if (q.warianty && Object.keys(q.warianty).length > 0) {
         variantsHtml = '<div class="quiz-grid" style="margin: 16px 0;">';
         for (const [key, val] of Object.entries(q.warianty)) {
-            if (!val) continue;
             const isCorrect = key === correctLetter;
+            // TAK/NIE: puste opisy wariantów — pokazujemy samą nazwę
+            const letter = val ? key : (/^tak$/i.test(key) ? '✓' : (/^nie$/i.test(key) ? '✗' : key));
+            const label = val || key.toUpperCase();
             variantsHtml += `
                 <div class="quiz-opt ${isCorrect ? 'correct' : ''}" style="${isCorrect ? 'border-color:var(--mint); background:rgba(23,217,160,0.15);' : ''}">
-                    <span class="letter" style="${isCorrect ? 'background:var(--mint); color:var(--onyx);' : ''}">${key}</span>
-                    <span class="txt">${val} ${isCorrect ? '<b style="color:var(--mint); margin-left:6px;">(DOBRA)</b>' : ''}</span>
+                    <span class="letter" style="${isCorrect ? 'background:var(--mint); color:var(--onyx);' : ''}">${letter}</span>
+                    <span class="txt">${label} ${isCorrect ? '<b style="color:var(--mint); margin-left:6px;">(DOBRA)</b>' : ''}</span>
                 </div>
             `;
         }

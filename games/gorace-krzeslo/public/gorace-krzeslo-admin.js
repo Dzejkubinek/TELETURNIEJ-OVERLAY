@@ -161,7 +161,7 @@ function renderState(state) {
             gkAdminPhraseImage.src = state.currentImage;
             gkAdminImageBox.style.display = 'block';
         } else {
-            gkAdminPhraseImage.src = '';
+            gkAdminPhraseImage.removeAttribute('src');
             gkAdminImageBox.style.display = 'none';
         }
     }

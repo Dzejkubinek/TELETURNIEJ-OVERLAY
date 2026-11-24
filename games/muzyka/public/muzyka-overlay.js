@@ -19,8 +19,10 @@ socket.on('muzykaStateUpdate', ({ state, players }) => {
 
     const c = state.current;
     const revealed = state.phase === 'revealed' && c && c.title;
-    $('cover').classList.toggle('hidden', !revealed || !c.cover);
-    if (revealed && c.cover && $('cover').src !== c.cover) $('cover').src = c.cover;
+    const cover = $('cover');
+    if (revealed && c.cover && cover.src !== c.cover) cover.src = c.cover;
+    // Okładka, która się nie wczytała, zostaje ukryta (widać samą płytę)
+    cover.classList.toggle('hidden', !revealed || !c.cover || cover.dataset.failed === c.cover);
 
     if (revealed) {
         $('kicker').textContent = 'TO BYŁ UTWÓR';

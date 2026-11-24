@@ -61,6 +61,32 @@ module.exports = function registerMuzyka(ctx) {
     bus.on('players:changed', broadcast);
     ctx.onRequestState(() => broadcast());
 
+    // Fragment / okładka utworu (z pamięci serwera; obsługa Range dla elementu <audio>)
+    app.get('/api/muzyka/media/:trackId/:kind', async (req, res) => {
+        const { trackId, kind } = req.params;
+        if (!/^\d{1,15}$/.test(trackId) || !['audio', 'cover'].includes(kind)) return res.status(400).end();
+        try {
+            const { buf, type } = await musicApi.getMedia(trackId, kind);
+            res.setHeader('Content-Type', type);
+            res.setHeader('Accept-Ranges', 'bytes');
+            res.setHeader('Cache-Control', 'public, max-age=3600');
+            const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+            if (range) {
+                const start = range[1] ? parseInt(range[1]) : 0;
+                const end = range[2] ? Math.min(parseInt(range[2]), buf.length - 1) : buf.length - 1;
+                if (start > end || start >= buf.length) return res.status(416).setHeader('Content-Range', `bytes */${buf.length}`).end();
+                res.status(206).setHeader('Content-Range', `bytes ${start}-${end}/${buf.length}`);
+                res.setHeader('Content-Length', end - start + 1);
+                return res.end(buf.subarray(start, end + 1));
+            }
+            res.setHeader('Content-Length', buf.length);
+            res.end(buf);
+        } catch (e) {
+            console.warn('[MUZYKA]', e.message);
+            res.status(502).json({ error: e.message });
+        }
+    });
+
     app.get('/api/muzyka/categories', (req, res) => {
         try { res.json({ categories: musicApi.getCategories() }); }
         catch (e) { res.status(500).json({ error: e.message }); }
@@ -91,8 +117,18 @@ module.exports = function registerMuzyka(ctx) {
             state.error = null;
             broadcast();
             try {
-                state.current = await musicApi.drawRound(state.categories, state.usedTrackIds);
-                state.usedTrackIds.push(state.current.trackId);
+                const drawn = await musicApi.drawRound(state.categories, state.usedTrackIds);
+                // Overlay i panel dostają media z localhost (serwer pobiera je z Deezera z ponowieniami)
+                const id = drawn.trackId;
+                state.current = {
+                    ...drawn,
+                    preview: `/api/muzyka/media/${id}/audio`,
+                    cover: drawn.cover ? `/api/muzyka/media/${id}/cover` : null
+                };
+                // Pobierz z wyprzedzeniem, żeby "Odtwórz" zagrało od razu
+                musicApi.getMedia(id, 'audio', drawn.preview).catch(e => console.warn('[MUZYKA]', e.message));
+                if (drawn.cover) musicApi.getMedia(id, 'cover', drawn.cover).catch(() => {});
+                state.usedTrackIds.push(id);
                 state.round += 1;
                 state.phase = 'ready';
                 const { trackId, artist, title } = state.current;

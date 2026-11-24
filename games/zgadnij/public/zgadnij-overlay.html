@@ -47,31 +47,31 @@
             <!-- Lewy -->
             <div class="z-player-side" id="leftSide">
                 <div class="z-player-box">
-                    <img src="" class="z-player-avatar" id="leftAvatar">
+                    <img class="z-player-avatar" id="leftAvatar">
                     <div class="z-player-name" id="leftName">GRACZ</div>
                 </div>
                 <div class="z-guess-box" id="leftGuessBox">
                     <div class="z-guess-label">Wskazuje na:</div>
-                    <img src="" class="z-guess-avatar" id="leftGuessAvatar" style="display:none;">
+                    <img class="z-guess-avatar" id="leftGuessAvatar" style="display:none;">
                     <div class="z-player-name" id="leftGuessName" style="color:var(--onyx-line-soft);">?</div>
                 </div>
             </div>
             
             <!-- Srodek -->
             <div class="z-center">
-                <img src="" class="z-image" id="activeSetImage">
+                <img class="z-image" id="activeSetImage">
                 <div class="z-owner-reveal" id="ownerReveal">To zestaw: <span id="ownerRevealName"></span>!</div>
             </div>
             
             <!-- Prawy -->
             <div class="z-player-side" id="rightSide">
                 <div class="z-player-box">
-                    <img src="" class="z-player-avatar" id="rightAvatar">
+                    <img class="z-player-avatar" id="rightAvatar">
                     <div class="z-player-name" id="rightName">GRACZ</div>
                 </div>
                 <div class="z-guess-box" id="rightGuessBox">
                     <div class="z-guess-label">Wskazuje na:</div>
-                    <img src="" class="z-guess-avatar" id="rightGuessAvatar" style="display:none;">
+                    <img class="z-guess-avatar" id="rightGuessAvatar" style="display:none;">
                     <div class="z-player-name" id="rightGuessName" style="color:var(--onyx-line-soft);">?</div>
                 </div>
             </div>
@@ -189,11 +189,22 @@
                     playSound(sfxWhoosh, state.soundVolume, state.soundEnabled);
                     lastSetId = currentSet.id;
                 }
-                activeSetImage.src = currentSet.image;
+                // Nowy zestaw: najpierw natychmiast rozmyj (bez animacji), dopiero potem podmień zdjęcie,
+                // żeby nowy zestaw nie mignął ostry na OBS
+                if(activeSetImage.dataset.setId !== currentSet.id) {
+                    activeSetImage.dataset.setId = currentSet.id;
+                    if(state.isBlurred) {
+                        activeSetImage.style.transition = 'none';
+                        activeSetImage.classList.add('blurred');
+                        void activeSetImage.offsetWidth;
+                        requestAnimationFrame(() => { activeSetImage.style.transition = ''; });
+                    }
+                }
+                if(activeSetImage.getAttribute('src') !== currentSet.image) activeSetImage.src = currentSet.image;
                 if(state.isBlurred) activeSetImage.classList.add('blurred');
                 else activeSetImage.classList.remove('blurred');
             } else {
-                activeSetImage.src = '';
+                activeSetImage.removeAttribute('src');
                 lastSetId = null;
             }
             

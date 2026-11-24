@@ -107,7 +107,7 @@ socket.on('goraceKrzesloStateUpdate', (data) => {
         obsPhraseImageBox.style.display = 'block';
         obsPhraseLabel.textContent = 'ROZPOZNAJ ZE ZDJĘCIA (THE FLOOR):';
     } else {
-        obsPhraseImage.src = '';
+        obsPhraseImage.removeAttribute('src');
         obsPhraseImageBox.style.display = 'none';
         obsPhraseLabel.textContent = 'HASŁO DO ODGADNIĘCIA:';
     }
