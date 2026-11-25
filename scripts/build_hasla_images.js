@@ -87,7 +87,14 @@ const COMMONS = {
     'Ładowarka do telefonu': "File:Micro USB phone charger.jpg",
     'Kanał Panamski': "File:Container Ship Enters Miraflores Locks - Panama Canal.jpg",
     'Pustynia Sahara': "File:Tunisia-3658 - Here come the rides...... (7847620450).jpg",
-    'Biegun Północny': "File:North Pole Expedition by Indian Navy, 9 April 2008.jpg"
+    'Biegun Północny': "File:North Pole Expedition by Indian Navy, 9 April 2008.jpg",
+    // słabe trafienia z Wikipedii (stary obraz, sędzia zamiast adwokata, mapa) — podmienione
+    'Kucharz szef kuchni': "File:Chef Kene.jpg",
+    'Prawnik adwokat': "File:1001 Swiss lawyer standing in front of the Federal Supreme Court of Switzerland Photo by Giles Laurent.jpg",
+    'Nauczyciel matematyki': "File:Killie Rick and Colin McCabe.jpg",
+    'Pan Twardowski': "File:Ignacy Gierdziejewski, Pan Twardowski.jpg",
+    'Marynarz': "File:US Navy 051003-N-9866B-002 A Sailor waits for his time to be evaluated during a Service Dress Blues uniform inspection on the flight deck of the amphibious assault ship USS Peleliu (LHA 5).jpg",
+    'Smok Wawelski': "File:Krakowdragon.jpg"
 };
 
 // Zdjęcia już obecne w bazie (sprawdzone) — zamiast pobierania
@@ -244,10 +251,10 @@ const HINTS = {
     'Włączamy niskie ceny': null, 'Co tam sąsiedzie': null, 'Jestem hardkorem': null, 'Nie wiem ale się domyślam': null,
     'Pan Paweł': null, 'Magia Świąt': null, 'Grażyna daj spokój': null, 'To uczucie gdy': null, 'Sigma male': null,
     // Sport
-    'Piłka Nożna': 'pl:Piłka nożna', 'Siatkówka': 'pl:Piłka siatkowa', 'Koszykówka': 'pl:Koszykówka',
-    'Skoki Narciarskie': 'pl:Skoki narciarskie', 'Formuła 1': 'en:Formula One', 'Tenis Ziemny': 'pl:Tenis',
+    'Piłka Nożna': 'en:Association football', 'Siatkówka': 'pl:Piłka siatkowa', 'Koszykówka': 'en:Basketball',
+    'Skoki Narciarskie': 'en:Ski jumping', 'Formuła 1': 'en:Formula One', 'Tenis Ziemny': 'pl:Tenis',
     'Boks zawodowy': 'pl:Boks', 'Pływanie stylem motylkowym': 'en:Butterfly stroke', 'Biegi przełajowe': 'en:Cross country running',
-    'Jazda na rowerze': 'en:Cycling', 'Rzut oszczepem': 'pl:Rzut oszczepem', 'Hokej na lodzie': 'pl:Hokej na lodzie',
+    'Jazda na rowerze': 'en:Cycling', 'Rzut oszczepem': 'pl:Rzut oszczepem', 'Hokej na lodzie': 'en:Ice hockey',
     'Szachy szybkie': 'en:Fast chess', 'Skok wzwyż': 'pl:Skok wzwyż', 'Żeglarstwo': 'en:Sailing', 'Pchnięcie kulą': 'pl:Pchnięcie kulą',
     'Wioślarstwo': 'en:Rowing (sport)', 'Karate': 'en:Karate', 'Judo': 'en:Judo', 'Wspinaczka sportowa': 'en:Sport climbing',
     'Snooker': 'en:Snooker', 'Badminton': 'en:Badminton', 'Tenis stołowy': 'en:Table tennis', 'Bieg maratoński': 'en:Marathon',
