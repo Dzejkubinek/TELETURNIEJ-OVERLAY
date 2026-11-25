@@ -28,23 +28,67 @@ const SKIP_CATEGORIES = new Set(['Przysłowia i Powiedzenia', 'Muzyka i Polskie 
 // lub okładce) albo trafienie było błędne. Hasło zostaje tekstowe.
 const NO_IMAGE = new Set([
     // plakaty filmów z tytułem
-    'Władca Pierścieni', 'Harry Potter', 'Gwiezdne Wojny', 'Matrix', 'Piraci z Karaibów', 'Shrek', 'Spider-Man', 'Batman',
-    'Świat według Kiepskich', 'SpongeBob', 'Wiedźmin', 'Gra o Tron', 'Avatar', 'Park Jurajski', 'Szczęki', 'Titanic',
-    'Forrest Gump', 'Pulp Fiction', 'Incepcja', 'Interstellar', 'Avengers', 'Gladiator', 'Kiler', 'Chłopaki nie płaczą',
+    'SpongeBob', 'Park Jurajski',
+    'Pulp Fiction', 'Incepcja', 'Interstellar', 'Gladiator', 'Kiler', 'Chłopaki nie płaczą',
     'Dzień Świra', 'Psy', 'Jak rozpętałem II wojnę światową', 'Miś', 'Sami swoi', 'Znachor',
     // okładki / logo gier z tytułem
-    'Minecraft', 'League of Legends', 'Counter-Strike', 'Fortnite', 'Grand Theft Auto', 'Super Mario Bros', 'Tetris', 'Pac-Man',
-    'Cyberpunk 2077', 'The Sims', 'Roblox', 'Valorant', 'FIFA / EA FC', 'Dark Souls', 'Overwatch', 'World of Warcraft', 'Diablo',
-    'Fall Guys', 'Among Us', 'Wiedźmin 3: Dziki Gon', 'Red Dead Redemption 2', 'God of War', 'Elden Ring', 'Apex Legends',
-    'Need for Speed', 'Mortal Kombat', 'Call of Duty', 'Gothic', 'Heroes of Might and Magic III', 'Portal', 'Half-Life', 'Skyrim',
+    'League of Legends', 'Counter-Strike', 'Grand Theft Auto',
+    'Cyberpunk 2077', 'The Sims', 'Roblox', 'Valorant', 'FIFA / EA FC', 'Overwatch', 'World of Warcraft', 'Diablo',
+    'Fall Guys', 'Among Us', 'Red Dead Redemption 2', 'Elden Ring', 'Apex Legends',
+    'Need for Speed', 'Call of Duty', 'Gothic', 'Heroes of Might and Magic III',
     'Baldur\'s Gate 3', 'Rocket League',
     // plakaty / logo postaci z napisem
-    'Zorro', 'Królewna Śnieżka', 'Kopciuszek', 'Pinokio', 'Piotruś Pan', 'Tarzan',
+    'Kopciuszek',
     // błędne trafienia
-    'Złoty Puchar', 'Ranczo', 'Kawa Mrożona', 'Herbata z cytryną', 'Chytry Miś z Zakopanego', 'Ładowarka do telefonu',
+    'Złoty Puchar', 'Herbata z cytryną', 'Chytry Miś z Zakopanego',
     // mapy / zdjęcia nie pokazujące hasła
-    'Kanał Panamski', 'Pustynia Sahara', 'Biegun Północny', 'Architekt wnętrz', 'Programista komputerowy'
+    'Architekt wnętrz', 'Programista komputerowy'
 ]);
+
+// Plakaty i okładki zdradzają tytuł, więc dla tych haseł wybrany ręcznie plik z Wikimedia Commons
+// (cosplay, rekwizyt, plan filmowy, miejsce) — pokazuje hasło bez napisu. Każdy obejrzany na podglądzie.
+const COMMONS = {
+    'Władca Pierścieni': "File:Hobbiton Movie Set, Matamata.jpg",
+    'Harry Potter': "File:Platform934 in 2013.JPG",
+    'Gwiezdne Wojny': "File:Darth Vader at Galaxy’s Edge (cropped).jpg",
+    'Matrix': "File:Digital rain animation big letters shine.gif",
+    'Piraci z Karaibów': "File:Cosplay of Jack Sparrow at GalaxyCon Richmond 2020 (49667267761).jpg",
+    'Shrek': "File:Comic-Con 2010 - Shrek and Fiona costumes (4878078665).jpg",
+    'Spider-Man': "File:San Diego Comic-Con 2014 (14775082193).jpg",
+    'Batman': "File:Cosplay of Batman at Florida Supercon 2013 (9364594115).jpg",
+    'Wiedźmin': "File:Cosplay of Geralt of Rivia at AVAExpo.jpg",
+    'Gra o Tron': "File:Trono de Hierro, CIFP Carlos III (20200909 085438).jpg",
+    'Avatar': "File:MCM Expo - Navii (4651433412).jpg",
+    'Szczęki': "File:Bruce Mechanical Shark Universal Studios Hollywood.jpg",
+    'Titanic': "File:RMS Titanic 3.jpg",
+    'Forrest Gump': "File:TomHanksForrestGump94 chopped.jpg",
+    'Avengers': "File:Avengers cosplays Dragon Con 2012.jpg",
+    'Ranczo': "File:Jeruzal Kościół.JPG",
+    'Świat według Kiepskich': "File:Kiepscy.JPG",
+    'Tetris': "File:FixedTetrominoes.png",
+    'Pac-Man': "File:Anime Expo 2010 - LA - Pac-Man and ghost (4836634093).jpg",
+    'Super Mario Bros': "File:Mario and Luigi.jpg",
+    'Minecraft': "File:Creeper Cosplayer at MegaCon 2012.jpg",
+    'Portal': "File:Weighted Companion Cube (1996206525).jpg",
+    'Half-Life': "File:Gordon Freeman Cosplay 3.jpg",
+    'Skyrim': "File:RPC 2012 Day 01 Dovahkiin Cosplayer.jpg",
+    'Mortal Kombat': "File:Cosplay of Sub-Zero and Scorpion at San Diego Comic Con 2022.jpg",
+    'Fortnite': "File:Fortnite cosplay at E3 2018.jpg",
+    'Wiedźmin 3: Dziki Gon': "File:Ciri Cosplay (The Witcher 3 Wild Hunt) • 2.jpg",
+    'God of War': "File:Kratos cosplayer.jpg",
+    'Dark Souls': "File:London Comic Con 2015 cosplay (18057177341).jpg",
+    'Zorro': "File:Two children dressed as Zorro, (1968), Carnival party, Copparo (Ferrara), Italy.jpg",
+    'Królewna Śnieżka': "File:Snow White in Disneyland 2012.jpg",
+    'Pinokio': "File:Pinocchio - the tale of a puppet (1911) (14576920760).jpg",
+    'Piotruś Pan': "File:The Peter Pan Statue in Kensington Gardens, London 2018-10-24.jpg",
+    'Tarzan': "File:Johnny Weissmuller Tarzan yell.jpg",
+    'Kawa Mrożona': "File:Iced White Mocha in a Glass Jug.jpg",
+    'Żurek w chlebku': "File:Żurek w chlebie z jajkiem i białą kiełbasą (4).jpg",
+    'Ładowarka do telefonu': "File:Micro USB phone charger.jpg",
+    'Kanał Panamski': "File:Container Ship Enters Miraflores Locks - Panama Canal.jpg",
+    'Pustynia Sahara': "File:Tunisia-3658 - Here come the rides...... (7847620450).jpg",
+    'Biegun Północny': "File:North Pole Expedition by Indian Navy, 9 April 2008.jpg"
+};
 
 // Zdjęcia już obecne w bazie (sprawdzone) — zamiast pobierania
 const LOCAL = {
@@ -316,6 +360,12 @@ async function wikiSearch(lang, q) {
     const p = pages.find(x => x.thumbnail && !(x.pageprops && 'disambiguation' in x.pageprops));
     return p ? { url: p.thumbnail.source, source: `${lang}:${p.title} (wyszukiwanie)` } : null;
 }
+// Konkretny plik z Commons (miniatura 960 px; pobieranie i tak schodzi do standardowych 500 px)
+async function commonsFile(title) {
+    const j = await getJson(`https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url&iiurlwidth=960&titles=${encodeURIComponent(title)}`);
+    const ii = j.query && j.query.pages && j.query.pages[0] && j.query.pages[0].imageinfo;
+    return ii ? { url: ii[0].thumburl || ii[0].url, source: `commons:${title}` } : null;
+}
 async function deezerCover(q) {
     const j = await getJson(`https://api.deezer.com/search?limit=1&q=${encodeURIComponent(q)}`);
     const t = j.data && j.data[0];
@@ -325,6 +375,7 @@ async function deezerCover(q) {
 async function findImage(phrase, category) {
     if (NO_IMAGE.has(phrase)) return null;
     if (LOCAL[phrase]) return { local: LOCAL[phrase], source: 'lokalne' };
+    if (COMMONS[phrase]) return commonsFile(COMMONS[phrase]);
     if (SONGS[phrase] || (CATEGORY_CFG[category] || {}).deezer) return deezerCover(SONGS[phrase] || phrase);
     if (phrase in HINTS) {
         if (HINTS[phrase] === null) return null; // świadomie bez zdjęcia

@@ -256,21 +256,51 @@
         }
     ],
     "Popkultura i Film": [
-        "Władca Pierścieni",
-        "Harry Potter",
-        "Gwiezdne Wojny",
-        "Matrix",
+        {
+            "text": "Władca Pierścieni",
+            "image": "/img_cache/hasla/wladca-pierscieni.jpg"
+        },
+        {
+            "text": "Harry Potter",
+            "image": "/img_cache/hasla/harry-potter.jpg"
+        },
+        {
+            "text": "Gwiezdne Wojny",
+            "image": "/img_cache/hasla/gwiezdne-wojny.jpg"
+        },
+        {
+            "text": "Matrix",
+            "image": "/img_cache/hasla/matrix.gif"
+        },
         {
             "text": "Królik Bugs",
             "image": "/img_cache/hasla/krolik-bugs.png"
         },
-        "Piraci z Karaibów",
-        "Shrek",
-        "Spider-Man",
-        "Batman",
+        {
+            "text": "Piraci z Karaibów",
+            "image": "/img_cache/hasla/piraci-z-karaibow.jpg"
+        },
+        {
+            "text": "Shrek",
+            "image": "/img_cache/hasla/shrek.jpg"
+        },
+        {
+            "text": "Spider-Man",
+            "image": "/img_cache/hasla/spider-man.jpg"
+        },
+        {
+            "text": "Batman",
+            "image": "/img_cache/hasla/batman.jpg"
+        },
         "Złoty Puchar",
-        "Świat według Kiepskich",
-        "Ranczo",
+        {
+            "text": "Świat według Kiepskich",
+            "image": "/img_cache/hasla/swiat-wedlug-kiepskich.jpg"
+        },
+        {
+            "text": "Ranczo",
+            "image": "/img_cache/hasla/ranczo.jpg"
+        },
         {
             "text": "Ojciec Mateusz",
             "image": "/img_cache/hasla/ojciec-mateusz.jpg"
@@ -280,17 +310,38 @@
             "text": "Czerwony Kapturek",
             "image": "/img_cache/hasla/czerwony-kapturek.jpg"
         },
-        "Wiedźmin",
-        "Gra o Tron",
-        "Avatar",
+        {
+            "text": "Wiedźmin",
+            "image": "/img_cache/hasla/wiedzmin.jpg"
+        },
+        {
+            "text": "Gra o Tron",
+            "image": "/img_cache/hasla/gra-o-tron.jpg"
+        },
+        {
+            "text": "Avatar",
+            "image": "/img_cache/hasla/avatar.jpg"
+        },
         "Park Jurajski",
-        "Szczęki",
-        "Titanic",
-        "Forrest Gump",
+        {
+            "text": "Szczęki",
+            "image": "/img_cache/hasla/szczeki.jpg"
+        },
+        {
+            "text": "Titanic",
+            "image": "/img_cache/hasla/titanic.jpg"
+        },
+        {
+            "text": "Forrest Gump",
+            "image": "/img_cache/hasla/forrest-gump.jpg"
+        },
         "Pulp Fiction",
         "Incepcja",
         "Interstellar",
-        "Avengers",
+        {
+            "text": "Avengers",
+            "image": "/img_cache/hasla/avengers.jpg"
+        },
         "Gladiator",
         "Kiler",
         "Chłopaki nie płaczą",
@@ -302,20 +353,38 @@
         "Znachor"
     ],
     "Gry i Gaming": [
-        "Minecraft",
+        {
+            "text": "Minecraft",
+            "image": "/img_cache/hasla/minecraft.jpg"
+        },
         "League of Legends",
         "Counter-Strike",
-        "Fortnite",
+        {
+            "text": "Fortnite",
+            "image": "/img_cache/hasla/fortnite.jpg"
+        },
         "Grand Theft Auto",
-        "Super Mario Bros",
-        "Tetris",
-        "Pac-Man",
+        {
+            "text": "Super Mario Bros",
+            "image": "/img_cache/hasla/super-mario-bros.jpg"
+        },
+        {
+            "text": "Tetris",
+            "image": "/img_cache/hasla/tetris.png"
+        },
+        {
+            "text": "Pac-Man",
+            "image": "/img_cache/hasla/pac-man.jpg"
+        },
         "Cyberpunk 2077",
         "The Sims",
         "Roblox",
         "Valorant",
         "FIFA / EA FC",
-        "Dark Souls",
+        {
+            "text": "Dark Souls",
+            "image": "/img_cache/hasla/dark-souls.jpg"
+        },
         "Overwatch",
         "World of Warcraft",
         "Diablo",
@@ -325,19 +394,37 @@
         },
         "Fall Guys",
         "Among Us",
-        "Wiedźmin 3: Dziki Gon",
+        {
+            "text": "Wiedźmin 3: Dziki Gon",
+            "image": "/img_cache/hasla/wiedzmin-3-dziki-gon.jpg"
+        },
         "Red Dead Redemption 2",
-        "God of War",
+        {
+            "text": "God of War",
+            "image": "/img_cache/hasla/god-of-war.jpg"
+        },
         "Elden Ring",
         "Apex Legends",
         "Need for Speed",
-        "Mortal Kombat",
+        {
+            "text": "Mortal Kombat",
+            "image": "/img_cache/hasla/mortal-kombat.jpg"
+        },
         "Call of Duty",
         "Gothic",
         "Heroes of Might and Magic III",
-        "Portal",
-        "Half-Life",
-        "Skyrim",
+        {
+            "text": "Portal",
+            "image": "/img_cache/hasla/portal.jpg"
+        },
+        {
+            "text": "Half-Life",
+            "image": "/img_cache/hasla/half-life.jpg"
+        },
+        {
+            "text": "Skyrim",
+            "image": "/img_cache/hasla/skyrim.jpg"
+        },
         "Baldur's Gate 3",
         "Rocket League"
     ],
@@ -414,13 +501,19 @@
             "text": "Szarlotka na ciepło",
             "image": "/img_cache/hasla/szarlotka-na-cieplo.jpg"
         },
-        "Kawa Mrożona",
+        {
+            "text": "Kawa Mrożona",
+            "image": "/img_cache/hasla/kawa-mrozona.jpg"
+        },
         "Herbata z cytryną",
         {
             "text": "Oscypek z żurawiną",
             "image": "/img_cache/hasla/oscypek-z-zurawina.jpg"
         },
-        "Żurek w chlebku",
+        {
+            "text": "Żurek w chlebku",
+            "image": "/img_cache/hasla/zurek-w-chlebku.jpg"
+        },
         {
             "text": "Gołąbki w sosie pomidorowym",
             "image": "/img_cache/hasla/golabki-w-sosie-pomidorowym.jpg"
@@ -651,12 +744,27 @@
             "text": "Sherlock Holmes",
             "image": "/img_cache/hasla/sherlock-holmes.jpg"
         },
-        "Zorro",
-        "Królewna Śnieżka",
+        {
+            "text": "Zorro",
+            "image": "/img_cache/hasla/zorro.jpg"
+        },
+        {
+            "text": "Królewna Śnieżka",
+            "image": "/img_cache/hasla/krolewna-sniezka.jpg"
+        },
         "Kopciuszek",
-        "Pinokio",
-        "Piotruś Pan",
-        "Tarzan",
+        {
+            "text": "Pinokio",
+            "image": "/img_cache/hasla/pinokio.jpg"
+        },
+        {
+            "text": "Piotruś Pan",
+            "image": "/img_cache/hasla/piotrus-pan.jpg"
+        },
+        {
+            "text": "Tarzan",
+            "image": "/img_cache/hasla/tarzan.jpg"
+        },
         {
             "text": "Albert Einstein",
             "image": "/img_cache/hasla/albert-einstein.jpg"
@@ -715,7 +823,10 @@
             "text": "Klucze do mieszkania",
             "image": "/img_cache/hasla/klucze-do-mieszkania.jpg"
         },
-        "Ładowarka do telefonu",
+        {
+            "text": "Ładowarka do telefonu",
+            "image": "/img_cache/hasla/ladowarka-do-telefonu.jpg"
+        },
         {
             "text": "Parasolka przeciwdeszczowa",
             "image": "/img_cache/hasla/parasolka-przeciwdeszczowa.jpg"
@@ -810,7 +921,10 @@
             "text": "Mount Everest",
             "image": "/img_cache/hasla/mount-everest.jpg"
         },
-        "Kanał Panamski",
+        {
+            "text": "Kanał Panamski",
+            "image": "/img_cache/hasla/kanal-panamski.jpg"
+        },
         {
             "text": "Luwr w Paryżu",
             "image": "/img_cache/hasla/luwr-w-paryzu.jpg"
@@ -839,12 +953,18 @@
             "text": "Rzeka Wisła",
             "image": "/img_cache/hasla/rzeka-wisla.jpg"
         },
-        "Pustynia Sahara",
+        {
+            "text": "Pustynia Sahara",
+            "image": "/img_cache/hasla/pustynia-sahara.jpg"
+        },
         {
             "text": "Las Amazoński",
             "image": "/img_cache/hasla/las-amazonski.jpg"
         },
-        "Biegun Północny",
+        {
+            "text": "Biegun Północny",
+            "image": "/img_cache/hasla/biegun-polnocny.jpg"
+        },
         {
             "text": "Krzywa Wieża w Pizie",
             "image": "/img_cache/hasla/krzywa-wieza-w-pizie.jpg"
