@@ -608,7 +608,7 @@
     "Sport i Rekreacja": [
         {
             "text": "Piłka Nożna",
-            "image": "/img_cache/hasla/pilka-nozna.png"
+            "image": "/img_cache/hasla/pilka-nozna.jpg"
         },
         {
             "text": "Siatkówka",
@@ -616,11 +616,11 @@
         },
         {
             "text": "Koszykówka",
-            "image": "/img_cache/hasla/koszykowka.png"
+            "image": "/img_cache/hasla/koszykowka.jpg"
         },
         {
             "text": "Skoki Narciarskie",
-            "image": "/img_cache/hasla/skoki-narciarskie.png"
+            "image": "/img_cache/hasla/skoki-narciarskie.jpg"
         },
         {
             "text": "Formuła 1",
@@ -652,7 +652,7 @@
         },
         {
             "text": "Hokej na lodzie",
-            "image": "/img_cache/hasla/hokej-na-lodzie.png"
+            "image": "/img_cache/hasla/hokej-na-lodzie.jpg"
         },
         {
             "text": "Szachy szybkie",
