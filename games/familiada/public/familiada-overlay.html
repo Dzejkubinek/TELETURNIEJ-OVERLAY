@@ -296,6 +296,15 @@
             80% { transform: translate(8px, -2px); }
         }
     </style>
+    <!-- ETPLIADA v3 — wygląd overlayu (docs/ETPLIADA_DESIGN.md); cofnięcie: usuń ten blok -->
+    <style>
+        .f-team { box-shadow: var(--shadow-overlay); }
+        .f-team.red .score { text-shadow: 0 0 20px rgba(217, 26, 42, .3); }
+        .f-team.blue .score { text-shadow: 0 0 20px rgba(76, 130, 190, .3); }
+        .f-pool { box-shadow: 0 0 25px rgba(23, 217, 160, 0.15), var(--shadow-overlay); }
+        .f-question-bar { box-shadow: var(--shadow-overlay); }
+        .f-board { box-shadow: var(--shadow-overlay-lg); gap: 10px; }
+    </style>
 </head>
 <body class="transparent-bg">
 

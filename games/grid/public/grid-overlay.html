@@ -5,26 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OBS - Grid 5×5</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,700&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
     <style>
-        :root {
-            --onyx: #121110;
-            --onyx-raised: #1A1817;
-            --onyx-raised-2: #201D1B;
-            --onyx-line: #322E2A;
-            --bone: #ECE7DC;
-            --paper: #A79E8E;
-            --crimson: #D91A2A;
-            --cobalt: #1D3557;
-            --cobalt-bright: #4C82BE;
-            --mint: #17D9A0;
-            --amber: #F2B705;
-            --shadow-hard: 6px 6px 0 rgba(0,0,0,.85);
-            --shadow-hard-sm: 4px 4px 0 rgba(0,0,0,.85);
-            --font-display: 'Fraunces', Georgia, serif;
-            --font-label: 'Oswald', 'Arial Narrow', sans-serif;
-            --font-mono: 'JetBrains Mono', Consolas, monospace;
-        }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             background: transparent !important;
@@ -225,6 +207,11 @@
             display: block;
             margin-bottom: 4px;
         }
+    </style>
+    <!-- ETPLIADA v3 — wygląd overlayu (docs/ETPLIADA_DESIGN.md); cofnięcie: usuń ten blok -->
+    <style>
+        .grid5 { width: 100%; max-width: 680px; margin: 0 auto; justify-self: center; }
+        .cell { border: 0; transition: background-color .25s ease, color .25s ease; }
     </style>
 </head>
 <body>
