@@ -68,6 +68,18 @@
             100% { transform: translateY(0); opacity: 1; }
         }
     </style>
+    <!-- ETPLIADA v3 — wygląd overlayu (docs/ETPLIADA_DESIGN.md); cofnięcie: usuń ten blok -->
+    <style>
+        .question-card {
+            border: 2px solid var(--amber);
+            box-shadow: var(--shadow-overlay-lg), 0 0 0 1px rgba(242, 183, 5, .15);
+            background: rgba(18, 17, 16, .92);
+            padding: 32px 28px;
+        }
+        .question-card .kicker { margin-bottom: 12px; }
+        .quiz-opt { box-shadow: 0 2px 8px rgba(0, 0, 0, .3); border-width: 1.5px; }
+        .quiz-grid { gap: 10px; }
+    </style>
 </head>
 <body>
     <div class="question-card" id="qCard">

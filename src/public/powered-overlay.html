@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OBS - Promocja ETP</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="global.css">
     <link rel="icon" href="/Images/faviconlow.png">
     <style>
         body {
@@ -79,6 +79,20 @@
             50% { transform: translateY(-3px); }
             100% { transform: translateY(0px); }
         }
+    </style>
+    <!-- ETPLIADA v3 — wygląd overlayu (docs/ETPLIADA_DESIGN.md); cofnięcie: usuń ten blok -->
+    <style>
+        body { font-family: var(--font-label); }
+        .powered-container {
+            background: rgba(26, 24, 23, .95);
+            border: 2px solid var(--onyx-line);
+            border-left: 4px solid var(--mint);
+            box-shadow: var(--shadow-overlay);
+        }
+        .powered-text { border-right: 2px solid var(--onyx-line); }
+        .powered-text span { font-family: var(--font-mono); color: var(--paper); font-size: 12px; letter-spacing: .14em; }
+        .powered-text strong { color: var(--bone); letter-spacing: .05em; text-shadow: none; }
+        .etp-logo { filter: none; }
     </style>
 </head>
 
